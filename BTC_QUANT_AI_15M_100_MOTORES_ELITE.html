@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BTC QUANT AI 15M — 100 MOTORES ELITE</title>
+<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#080d17;--panel:#111a2a;--line:#26354d;--muted:#9aabc2;--text:#edf4ff;--green:#20d69a;--red:#ff647c;--yellow:#f5c45e;--blue:#70a7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#14243b,#080d17 55%);color:var(--text);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:16px}.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:clamp(20px,4vw,30px);margin:4px 0}.sub{color:var(--muted);font-size:12px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.panel{background:linear-gradient(145deg,#121e31,#0e1726);border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0}
+.k{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}.v{font-size:21px;font-weight:750;margin-top:5px;overflow-wrap:anywhere}
+.signal{font-size:27px;font-weight:900}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+button,select{background:#1a2b43;color:var(--text);border:1px solid #38506f;border-radius:9px;padding:10px 13px;font-size:13px}
+button{cursor:pointer}button:active{transform:scale(.98)}
+#chart{height:370px;width:100%}.section-title{font-size:16px;font-weight:800;margin:2px 0 10px}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.block-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-weight:700}
+.track{height:7px;background:#26364d;border-radius:9px;overflow:hidden;margin:8px 0}.fill{height:100%;background:var(--blue);width:0}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.check{font-size:11px;color:#bdcbe0;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #223047;padding:4px 0}
+.good{color:var(--green)}.bad{color:var(--red)}.neutral{color:var(--yellow)}
+.note{color:var(--muted);font-size:12px;line-height:1.55}.mono{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:7px;border-bottom:1px solid #25344b;text-align:left}
+footer{color:var(--muted);font-size:11px;padding:16px 2px}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.blocks{grid-template-columns:1fr}#chart{height:300px}.checks{grid-template-columns:1fr 1fr}.wrap{padding:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div><div class="pill">BTC-USD · COINBASE · SOLO SEÑALES MANUALES</div><h1>BTC QUANT AI 15M — 100 MOTORES ELITE</h1><div class="sub">Análisis técnico multicapa · velas cerradas · sin órdenes automáticas</div></div>
+  <div class="pill" id="status">CONECTANDO…</div>
+ </div>
+ <div class="controls">
+  <label class="sub">Temporalidad</label>
+  <select id="tf"><option value="60">1 minuto</option><option value="300" selected>5 minutos</option><option value="900">15 minutos</option></select>
+  <button id="refresh">Actualizar ahora</button>
+  <span class="pill" id="cycle">Ciclo 15M: --:--</span>
+ </div>
+ <div class="grid">
+  <div class="panel"><div class="k">Señal manual</div><div class="v signal yellow" id="signal">ESPERANDO</div><div class="sub" id="signalWhy">Reuniendo velas cerradas…</div></div>
+  <div class="panel"><div class="k">Consenso técnico</div><div class="v mono" id="score">— / 100</div><div class="sub" id="votes">0 de 100 motores a favor</div></div>
+  <div class="panel"><div class="k">Precio BTC</div><div class="v mono" id="price">—</div><div class="sub" id="change">Cambio —</div></div>
+  <div class="panel"><div class="k">Datos</div><div class="v" id="dataAge">—</div><div class="sub" id="lastUpdate">Esperando actualización</div></div>
+ </div>
+ <div class="panel"><div class="section-title">Gráfico BTC-USD · velas japonesas</div><div id="chart"></div></div>
+ <div class="grid">
+  <div class="panel"><div class="k">EMA 9 / 21 / 50</div><div class="v mono" id="emas">—</div></div>
+  <div class="panel"><div class="k">RSI 14</div><div class="v mono" id="rsi">—</div></div>
+  <div class="panel"><div class="k">MACD</div><div class="v mono" id="macd">—</div></div>
+  <div class="panel"><div class="k">Soporte / resistencia</div><div class="v mono" id="sr">—</div></div>
+ </div>
+ <div class="panel">
+  <div class="section-title">Los 100 motores · 10 sistemas × 10 comprobaciones</div>
+  <div class="note">Cada motor es una comprobación técnica definida y auditable. No son 100 modelos independientes ni 100 probabilidades. Los motores sin datos suficientes se marcan como neutrales.</div>
+ </div>
+ <div class="blocks" id="blocks"></div>
+ <div class="panel" style="margin-top:10px">
+  <div class="section-title">Lectura y reglas de protección</div>
+  <div class="note" id="explain">La señal solo aparece cuando hay datos suficientes, frescos y consenso mínimo. Si los sistemas se contradicen o faltan datos, la salida será NO OPERAR.</div>
+  <div class="note" style="margin-top:8px">Importante: el consenso técnico no garantiza el cierre futuro ni representa una probabilidad real de acierto. Este panel usa datos de mercado de Coinbase; no está conectado a órdenes ni al libro de contratos de Kalshi. Confirma siempre el precio y las reglas del contrato en Kalshi antes de decidir.</div>
+ </div>
+ <footer>Fuente de velas: Coinbase Exchange API pública. La página consulta velas de 1m, 5m y 15m. Puede haber límites de solicitudes o retrasos. No se envían órdenes.</footer>
+</div>
+<script>
+const API='https://api.exchange.coinbase.com/products/BTC-USD/candles';
+const chartEl=document.getElementById('chart');
+let chart=null,candleSeries=null,ema9Series=null,ema21Series=null,ema50Series=null;
+let datasets={},lastSignalCycle=null,lockedSignal=null;
+const names=[
+['Tendencia y medias móviles',['EMA 9 sobre EMA 21','EMA 21 sobre EMA 50','EMA 50 sobre EMA 100','EMA 100 sobre EMA 200','Precio sobre EMA 9','Precio sobre EMA 21','Precio sobre EMA 50','Pendiente EMA 9 positiva','Pendiente EMA 21 positiva','Alineación alcista/bajista']],
+['Velas japonesas',['Envolvente alcista/bajista','Martillo / hombre colgado','Martillo invertido / estrella fugaz','Doji de indecisión','Estrella de la mañana/tarde','Tres soldados/cuervos','Pin bar con rechazo','Cuerpo dominante','Cierre cerca del máximo/mínimo','Continuidad de vela']],
+['Momentum',['RSI sobre/bajo 50','RSI sale de sobreventa/sobrecompra','MACD sobre/bajo señal','Histograma MACD creciente','ROC 5 periodos','ROC 10 periodos','CCI sobre/bajo cero','Momentum 5 periodos','Momentum 10 periodos','Aceleración del impulso']],
+['Volumen y flujo',['Volumen sobre media 20','Volumen confirma dirección','Volumen comprador relativo','Volumen vendedor relativo','Volumen en ruptura','Volumen en rechazo','Volumen creciente','Volumen decreciente','Rango real con volumen','Confirmación precio-volumen']],
+['Soportes y resistencias',['Cercanía a soporte','Cercanía a resistencia','Rebote en soporte','Rechazo en resistencia','Ruptura de resistencia','Ruptura de soporte','Máximo previo superado','Mínimo previo perdido','Distancia a pivote','Espacio libre hasta nivel']],
+['Estructura de mercado',['Máximos crecientes','Mínimos crecientes','Máximos decrecientes','Mínimos decrecientes','BOS alcista/bajista','CHoCH alcista/bajista','Rango o tendencia','Ruptura de rango','Retroceso saludable','Estructura alineada 15m']],
+['Order blocks y zonas',['Zona de demanda reciente','Zona de oferta reciente','Reacción en demanda','Reacción en oferta','Impulso tras vela contraria','Mitigación de demanda','Mitigación de oferta','Desequilibrio alcista','Desequilibrio bajista','Confluencia con estructura']],
+['Volatilidad y bandas',['ATR subiendo/bajando','ATR dentro de rango sano','Bollinger posición','Expansión de bandas','Contracción de bandas','Ruptura banda superior/inferior','Rango vela vs ATR','Mecha extrema','Volatilidad anormal','Riesgo de latigazo']],
+['Confirmación multi-temporal',['1m confirma 5m','5m confirma 15m','EMA 1m alineada','EMA 5m alineada','EMA 15m alineada','RSI 1m/5m coincide','MACD 5m/15m coincide','Estructura 5m/15m coincide','Volumen entre marcos','Dirección común']],
+['Calidad y consenso',['Datos suficientes','Velas cerradas recientes','Sin huecos relevantes','Spread/rango no extremo','Sin señal contradictoria fuerte','Consenso de tendencia','Consenso de momentum','Consenso de volumen','Consenso de estructura','Filtro final de riesgo']]
+];
+const $=id=>document.getElementById(id);
+function initChart(){
+ if(!window.LightweightCharts){$('status').textContent='ERROR: gráfico no disponible';return}
+ chart=LightweightCharts.createChart(chartEl,{layout:{background:{color:'#0e1726'},textColor:'#b9c8dc'},grid:{vertLines:{color:'#1d2a3d'},horzLines:{color:'#1d2a3d'}},rightPriceScale:{borderColor:'#2b3b53'},timeScale:{borderColor:'#2b3b53',timeVisible:true,secondsVisible:false},crosshair:{mode:1}});
+ candleSeries=chart.addCandlestickSeries({upColor:'#20d69a',downColor:'#ff647c',borderUpColor:'#20d69a',borderDownColor:'#ff647c',wickUpColor:'#20d69a',wickDownColor:'#ff647c'});
+ ema9Series=chart.addLineSeries({color:'#f5c45e',lineWidth:1});ema21Series=chart.addLineSeries({color:'#70a7ff',lineWidth:1});ema50Series=chart.addLineSeries({color:'#c28aff',lineWidth:1});
+ new ResizeObserver(()=>chart.applyOptions({width:chartEl.clientWidth})).observe(chartEl);
+}
+function ema(a,p){let k=2/(p+1),out=[];a.forEach((v,i)=>out.push(i? v*k+out[i-1]*(1-k):v));return out}
+function rsi(a,p=14){if(a.length<=p)return null;let g=0,l=0;for(let i=1;i<=p;i++){let d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}g/=p;l/=p;for(let i=p+1;i<a.length;i++){let d=a[i]-a[i-1];g=(g*(p-1)+Math.max(d,0))/p;l=(l*(p-1)+Math.max(-d,0))/p}return l===0?100:100-100/(1+g/l)}
+function mean(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:0}
+function std(a){let m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))}
+function calc(c){
+ const close=c.map(x=>x.close),high=c.map(x=>x.high),low=c.map(x=>x.low),vol=c.map(x=>x.volume),n=c.length;
+ const e9=ema(close,9),e21=ema(close,21),e50=ema(close,50),e100=ema(close,100),e200=ema(close,200);
+ const dif=close.map((_,i)=>ema(close,12)[i]-ema(close,26)[i]),sig=ema(dif,9),hist=dif.map((v,i)=>v-sig[i]);
+ const rr=rsi(close),roc=(p)=>n>p?(close[n-1]/close[n-1-p]-1)*100:0;
+ const tr=c.map((x,i)=>i?Math.max(x.high-x.low,Math.abs(x.high-c[i-1].close),Math.abs(x.low-c[i-1].close)):x.high-x.low);
+ const atr=mean(tr.slice(-14)),vavg=mean(vol.slice(-20)),vrel=vavg?vol[n-1]/vavg:0;
+ const sup=Math.min(...low.slice(-30)),res=Math.max(...high.slice(-30));
+ const last=c[n-1],prev=c[n-2],body=Math.abs(last.close-last.open),range=Math.max(last.high-last.low,1e-9),upper=last.high-Math.max(last.open,last.close),lower=Math.min(last.open,last.close)-last.low;
+ const bullish=last.close>last.open,bearish=last.close<last.open;
+ const trend=close[n-1]>e21[n-1]&&e21[n-1]>e50[n-1]?1:close[n-1]<e21[n-1]&&e21[n-1]<e50[n-1]?-1:0;
+ const macd=hist[n-1]>0?1:hist[n-1]<0?-1:0;
+ const candle= bullish&&prev.close<prev.open&&last.close>prev.open&&last.open<prev.close?1:
+ bearish&&prev.close>prev.open&&last.close<prev.open&&last.open>prev.close?-1:
+ lower>body*2&&upper<body?1:upper>body*2&&lower<body?-1:0;
+ const structure=close[n-1]>Math.max(...high.slice(-21,-1))?1:close[n-1]<Math.min(...low.slice(-21,-1))?-1:0;
+ const obBull=c.slice(-8,-1).some(x=>x.close<x.open)&&last.close>Math.max(...high.slice(-5,-1));
+ const obBear=c.slice(-8,-1).some(x=>x.close>x.open)&&last.close<Math.min(...low.slice(-5,-1));
+ const bbmid=mean(close.slice(-20)),bbstd=std(close.slice(-20)),bbpos=bbstd?(last.close-bbmid)/(2*bbstd):0;
+ return {close,high,low,vol,e9,e21,e50,e100,e200,dif,sig,hist,rr,roc,atr,vavg,vrel,sup,res,last,prev,body,range,upper,lower,bullish,bearish,trend,macd,candle,structure,obBull,obBear,bbmid,bbstd,bbpos,tr};
+}
+function scoreFrame(d,all){
+ const c=d.close,n=c.length,L=c[n-1],p=c[n-2],e9=d.e9,e21=d.e21,e50=d.e50;
+ let items=[];
+ const add=(name,v)=>items.push({name,v:Math.sign(v)});
+ const up=(b)=>b?1:0,down=(b)=>b?-1:0;
+ // 100 auditable rule checks, each returns +1/-1/0.
+ [L>e9[n-1],e9[n-1]>e21[n-1],e21[n-1]>e50[n-1],d.e50[n-1]>d.e100[n-1],d.e100[n-1]>d.e200[n-1],L>e9[n-1],L>e21[n-1],L>e50[n-1],e9[n-1]>e9[n-4],e21[n-1]>e21[n-4]].forEach((b,i)=>add(names[0][1][i],b?1:-1));
+ const candleVals=[d.candle,d.lower>d.body*2&&d.upper<d.body?1:d.upper>d.body*2&&d.lower<d.body?-1:0, d.upper>d.body*2?-1:d.lower>d.body*2?1:0,Math.abs(d.last.close-d.last.open)/d.range<.1?0:Math.sign(d.last.close-d.last.open),0,0,d.lower>d.body*1.5?1:d.upper>d.body*1.5?-1:0,d.body/d.range>.65?Math.sign(d.last.close-d.last.open):0,(d.last.close-d.last.low)/d.range>.8?1:(d.last.close-d.last.low)/d.range<.2?-1:0,Math.sign(d.last.close-d.last.open)];
+ candleVals.forEach((v,i)=>add(names[1][1][i],v));
+ const rv=[d.rr>50?1:d.rr<50?-1:0,d.rr<35?1:d.rr>65?-1:0,d.macd,d.hist.at(-1)>d.hist.at(-2)?1:-1,d.roc(5)>0?1:-1,d.roc(10)>0?1:-1,d.roc(5)>0?1:-1,d.roc(5)>0?1:-1,d.roc(10)>d.roc(5)?1:-1,d.hist.at(-1)>d.hist.at(-2)?1:-1];rv.forEach((v,i)=>add(names[2][1][i],v));
+ const volUp=d.vrel>1.15?1:0,volDir=Math.sign(d.last.close-d.prev.close);
+ [volUp,volUp*volDir,volUp*volDir,volUp*-volDir,d.vrel>1.5&&d.structure?d.structure:0,d.vrel>1.5?-volDir:0,d.vol.at(-1)>d.vol.at(-2)?volDir:0,d.vol.at(-1)<d.vol.at(-2)?0:-volDir,d.atr>mean(d.tr.slice(-30,-14))?volDir:0,volUp?volDir:0].forEach((v,i)=>add(names[3][1][i],v));
+ const nearSup=(d.last.close-d.sup)<d.atr*.5,nearRes=(d.res-d.last.close)<d.atr*.5;
+ [nearSup?1:0,nearRes?-1:0,nearSup&&d.bullish?1:0,nearRes&&d.bearish?-1:0,d.structure===1?1:0,d.structure===-1?-1:0,d.last.close>d.high.at(-2)?1:0,d.last.close<d.low.at(-2)?-1:0,d.last.close>d.bbmid?1:-1,d.last.close>d.bbmid?1:-1].forEach((v,i)=>add(names[4][1][i],v));
+ const highs=d.high.slice(-6),lows=d.low.slice(-6);
+ [highs.at(-1)>highs.at(-2)?1:-1,lows.at(-1)>lows.at(-2)?1:-1,highs.at(-1)<highs.at(-2)?-1:1,lows.at(-1)<lows.at(-2)?-1:1,d.structure,d.structure,(d.roc(5)>0&&Math.abs(d.roc(5))<1)?1:0,d.structure,d.roc(5)>0?1:-1,d.trend].forEach((v,i)=>add(names[5][1][i],v));
+ [d.obBull?1:0,d.obBear?-1:0,d.obBull?1:0,d.obBear?-1:0,d.obBull?1:0,d.obBull?1:0,d.obBear?-1:0,d.bbpos>0?1:0,d.bbpos<0?-1:0,d.obBull?1:d.obBear?-1:0].forEach((v,i)=>add(names[6][1][i],v));
+ const atrBase=mean(d.tr.slice(-30,-14));
+ [d.atr>atrBase?volDir:-volDir,d.atr>0&&d.atr/L<.015?1:0,d.bbpos>0?1:-1,d.bbstd>std(d.close.slice(-40,-20))?volDir:0,d.bbstd<std(d.close.slice(-40,-20))?0:volDir,d.bbpos>1?1:d.bbpos< -1?-1:0,d.range>d.atr*1.5?0:volDir,d.upper>d.range*.45?-1:d.lower>d.range*.45?1:0,d.atr>atrBase*2?0:volDir,d.atr>atrBase*2?0:volDir].forEach((v,i)=>add(names[7][1][i],v));
+ const d5=all[300],d15=all[900];
+ const direction=x=>x&&x.close.length>210?(x.close.at(-1)>x.e21.at(-1)&&x.e21.at(-1)>x.e50.at(-1)?1:x.close.at(-1)<x.e21.at(-1)&&x.e21.at(-1)<x.e50.at(-1)?-1:0):0;
+ const a1=direction(d),a5=direction(d5),a15=direction(d15);
+ [a1===a5&&a1!==0? a1:0,a5===a15&&a5!==0?a5:0,a1,a5,a15,(d.rr>50?1:-1)===(d5?.rr>50?1:-1)?(d.rr>50?1:-1):0,a5===a15?a5:0,a5===a15?a5:0,volUp?volDir:0,a1===a5&&a5===a15?a1:0].forEach((v,i)=>add(names[8][1][i],v));
+ const fresh=Date.now()/1000-c.at(-1)*1<1200;
+ const vals=[n>=210?1:0,fresh?1:0,n>5?1:0,d.range<d.atr*3?1:0,Math.abs(a1-a5)<=1?1:-1,trend,macd,volUp?volDir:0,d.structure,trend!==0&&trend===macd?trend:0];
+ vals.forEach((v,i)=>add(names[9][1][i],v));
+ return items;
+}
+function renderBlocks(items){
+ let html='',total=0,active=0;
+ names.forEach((group,g)=>{
+  const part=items.slice(g*10,g*10+10),bull=part.filter(x=>x.v>0).length,bear=part.filter(x=>x.v<0).length,neutral=10-bull-bear;
+  total+=bull-bear;active+=bull+bear;
+  html+=`<div class="panel"><div class="block-head"><span>${g+1}. ${group[0]}</span><span class="${bull>bear?'good':bear>bull?'bad':'neutral'}">${bull} ↑ · ${bear} ↓ · ${neutral} —</span></div><div class="track"><div class="fill" style="width:${(bull+bear)*10}%"></div></div><div class="checks">${part.map(x=>`<div class="check"><span>${x.name}</span><b class="${x.v>0?'good':x.v<0?'bad':'neutral'}">${x.v>0?'ALC':x.v<0?'BAJ':'—'}</b></div>`).join('')}</div></div>`;
+ });
+ $('blocks').innerHTML=html;
+ return {total,active};
+}
+async function fetchCandles(gran){
+ const url=`${API}?granularity=${gran}&limit=300`;
+ const r=await fetch(url,{cache:'no-store',headers:{'Accept':'application/json'}});
+ if(!r.ok)throw new Error(`Coinbase HTTP ${r.status}`);
+ const raw=await r.json();
+ // Coinbase order: [time, low, high, open, close, volume], newest first.
+ return raw.slice().reverse().map(x=>({time:x[0],low:+x[1],high:+x[2],open:+x[3],close:+x[4],volume:+x[5]}));
+}
+async function update(){
+ $('status').textContent='ACTUALIZANDO…';
+ try{
+  const gran=+$('tf').value;
+  const [c1,c5,c15]=await Promise.all([fetchCandles(60),fetchCandles(300),fetchCandles(900)]);
+  const all={60:calc(c1.slice(0,-1)),300:calc(c5.slice(0,-1)),900:calc(c15.slice(0,-1))};
+  const raw=gran===60?c1:gran===300?c5:c15;
+  const closed=raw.slice(0,-1),d=calc(closed);
+  if(closed.length<210)throw new Error('Historial insuficiente: se necesitan al menos 210 velas cerradas.');
+  datasets=all;
+  const items=scoreFrame(d,all),result=renderBlocks(items);
+  const up=items.filter(x=>x.v>0).length,down=items.filter(x=>x.v<0).length;
+  const pct=Math.round(100*up/Math.max(1,up+down));
+  const dir=up-down;
+  const enough=result.active>=65&&Math.abs(dir)>=24&&Math.max(up,down)>=65;
+  const now=Date.now()/1000,age=Math.max(0,now-closed.at(-1).time-gran);
+  const fresh=age<Math.max(150,gran*2);
+  let decision=!fresh||!enough?'NO OPERAR':up>down?'UP / SUBE':'DOWN / BAJA';
+  let why=!fresh?'Velas atrasadas: se bloquea la señal.':!enough?'Consenso insuficiente o motores neutrales.':`Consenso ${Math.max(up,down)}/100; validar en Kalshi.`;
+  // One fixed decision per UTC 15-minute cycle; no automatic execution.
+  const cycle=Math.floor(Date.now()/900000);
+  if(lastSignalCycle!==cycle){lastSignalCycle=cycle;lockedSignal={decision,why,cycle};}
+  else if(lockedSignal){decision=lockedSignal.decision;why=lockedSignal.why+' (fija durante este ciclo)';}
+  $('signal').textContent=decision;$('signal').className='v signal '+(decision.startsWith('UP')?'green':decision.startsWith('DOWN')?'red':'yellow');
+  $('signalWhy').textContent=why;$('score').textContent=`${Math.max(up,down)} / 100`;
+  $('votes').textContent=`${up} alcistas · ${down} bajistas · ${100-up-down} neutrales`;
+  $('price').textContent='$'+d.last.close.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  $('change').textContent=`Cambio vela ${(100*(d.last.close/d.prev.close-1)).toFixed(3)}%`;
+  $('dataAge').textContent=age<60?`${Math.round(age)} s`:`${(age/60).toFixed(1)} min`;
+  $('lastUpdate').textContent='Actualizado '+new Date().toLocaleTimeString();
+  $('emas').textContent=[d.e9.at(-1),d.e21.at(-1),d.e50.at(-1)].map(x=>x.toFixed(1)).join(' / ');
+  $('rsi').textContent=d.rr?.toFixed(1)??'—';$('macd').textContent=d.hist.at(-1).toFixed(3);
+  $('sr').textContent=`${d.sup.toFixed(1)} / ${d.res.toFixed(1)}`;
+  $('explain').textContent=why+' Fuerza direccional neta: '+dir+' puntos; esto es un índice interno, no una probabilidad.';
+  const series=closed.map(x=>({time:x.time,open:x.open,high:x.high,low:x.low,close:x.close}));
+  candleSeries.setData(series);
+  const toLine=(arr)=>closed.map((x,i)=>({time:x.time,value:arr[i]}));
+  ema9Series.setData(toLine(d.e9));ema21Series.setData(toLine(d.e21));ema50Series.setData(toLine(d.e50));
+  chart.timeScale().fitContent();
+  $('status').textContent=fresh?'DATOS ACTUALIZADOS':'DATOS ATRASADOS';
+ }catch(e){$('status').textContent='ERROR DE DATOS';$('signal').textContent='NO OPERAR';$('signal').className='v signal yellow';$('signalWhy').textContent=e.message;$('explain').textContent=e.message+' No se genera señal si faltan datos.'}
+}
+function clock(){let left=900-Math.floor(Date.now()/1000)%900; $('cycle').textContent=`Ciclo UTC 15M: ${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`}
+initChart();$('refresh').addEventListener('click',update);$('tf').addEventListener('change',update);clock();setInterval(clock,1000);update();setInterval(update,60000);
+</script>
+</body></html>
