@@ -120,6 +120,7 @@ function calc(c){
 }
 function scoreFrame(d,all){
  const c=d.close,n=c.length,L=c[n-1],p=c[n-2],e9=d.e9,e21=d.e21,e50=d.e50;
+ const trend=d.trend, volDir=Math.sign(d.last.close-d.prev.close);
  let items=[];
  const add=(name,v)=>items.push({name,v:Math.sign(v)});
  const up=(b)=>b?1:0,down=(b)=>b?-1:0;
@@ -141,7 +142,7 @@ function scoreFrame(d,all){
  const direction=x=>x&&x.close.length>210?(x.close.at(-1)>x.e21.at(-1)&&x.e21.at(-1)>x.e50.at(-1)?1:x.close.at(-1)<x.e21.at(-1)&&x.e21.at(-1)<x.e50.at(-1)?-1:0):0;
  const a1=direction(d),a5=direction(d5),a15=direction(d15);
  [a1===a5&&a1!==0? a1:0,a5===a15&&a5!==0?a5:0,a1,a5,a15,(d.rr>50?1:-1)===(d5?.rr>50?1:-1)?(d.rr>50?1:-1):0,a5===a15?a5:0,a5===a15?a5:0,volUp?volDir:0,a1===a5&&a5===a15?a1:0].forEach((v,i)=>add(names[8][1][i],v));
- const fresh=Date.now()/1000-c.at(-1)*1<1200;
+ const candleSeconds=d.last.time-d.prev.time; const fresh=(Date.now()/1000-d.last.time-Math.max(60,candleSeconds))<1200;
  const vals=[n>=210?1:0,fresh?1:0,n>5?1:0,d.range<d.atr*3?1:0,Math.abs(a1-a5)<=1?1:-1,trend,macd,volUp?volDir:0,d.structure,trend!==0&&trend===macd?trend:0];
  vals.forEach((v,i)=>add(names[9][1][i],v));
  return items;
