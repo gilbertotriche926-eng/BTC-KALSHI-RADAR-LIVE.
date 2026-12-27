@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b14">
+<title>BTC QUANT AI 15M PRO</title>
+<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+:root{--bg:#080b14;--panel:#111827;--panel2:#0d1422;--line:#263247;--txt:#eef3ff;--muted:#8d9ab2;--green:#25dda0;--red:#ff5578;--yellow:#f5c45c;--blue:#62b8ff;--purple:#c084fc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#17243b 0,#080b14 48%);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 12px calc(18px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 2px 12px}h1{font-size:19px;margin:0;letter-spacing:.5px} .sub{font-size:11px;color:var(--muted);margin-top:4px}.pill{border:1px solid #29405a;border-radius:20px;padding:7px 10px;color:var(--green);font-size:11px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.card{background:linear-gradient(145deg,#141d2d,#0d1421);border:1px solid var(--line);border-radius:15px;padding:13px;margin-bottom:10px;box-shadow:0 8px 24px #0003}.wide{grid-column:1/-1}.label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.big{font-size:27px;font-weight:800;letter-spacing:-1px;margin-top:6px}.small{font-size:12px;color:var(--muted);margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}.blue{color:var(--blue)}
+.signal{display:flex;justify-content:space-between;align-items:center;gap:12px}.signalWord{font-size:28px;font-weight:900;margin-top:5px}.confidence{font-size:28px;font-weight:850}.meter{height:7px;background:#263247;border-radius:8px;overflow:hidden;margin-top:8px}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5c45c,#25dda0);border-radius:8px}
+#chart{height:330px;width:100%;margin-top:8px}.charthead{display:flex;justify-content:space-between;align-items:center}.tag{font-size:10px;border-radius:8px;padding:5px 7px;background:#202b40;color:#bdc9df;margin:3px 3px 0 0;display:inline-block}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.level{background:#0b1220;border:1px solid #25334a;border-radius:10px;padding:9px}.level b{display:block;font-size:14px;margin-top:4px}
+.rowline{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #202b3c;font-size:12px}.rowline:last-child{border:0}.status{font-size:12px;line-height:1.5;color:var(--muted)}button{border:1px solid #34445d;background:#182338;color:#eaf1ff;border-radius:10px;padding:10px 12px;font-weight:700}button:active{transform:scale(.98)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.foot{font-size:10px;color:#718099;line-height:1.5;text-align:center;padding:10px 8px}
+@media(min-width:700px){body{max-width:900px;margin:auto}.big{font-size:32px}#chart{height:420px}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>₿ BTC QUANT AI <span class="green">15M PRO</span></h1><div class="sub">ANÁLISIS TÉCNICO · SOLO SEÑALES MANUALES</div></div>
+ <div class="pill" id="connection">CONECTANDO…</div>
+</header>
+
+<div class="grid">
+ <section class="card"><div class="label">BTC / USD</div><div class="big" id="price">—</div><div class="small" id="priceAge">Esperando datos de Coinbase</div></section>
+ <section class="card"><div class="label">Cierre estimado 15M</div><div class="big" id="estimate">—</div><div class="small" id="range">Rango probable: —</div></section>
+ <section class="card wide">
+  <div class="signal"><div><div class="label">Decisión del sistema</div><div class="signalWord yellow" id="signal">ESPERAR</div><div class="small" id="signalReason">Analizando velas cerradas…</div></div><div style="text-align:right"><div class="label">Confianza calculada</div><div class="confidence" id="confidence">—</div><div class="small">Umbral requerido: 80%</div></div></div>
+  <div class="meter"><span id="confidenceBar"></span></div>
+  <div class="small" id="contract">Contrato actual: —</div>
+ </section>
+</div>
+
+<section class="card">
+ <div class="charthead"><div><div class="label">Gráfico BTC · velas 1 minuto</div><div class="small">EMA 9 / 21 / 50</div></div><div class="pill" id="candleStatus">—</div></div>
+ <div id="chart"></div>
+ <div><span class="tag">EMA 9</span><span class="tag">EMA 21</span><span class="tag">EMA 50</span><span class="tag">Soporte / resistencia</span></div>
+</section>
+
+<section class="card">
+ <div class="label">Odds & niveles técnicos</div>
+ <div class="levels">
+  <div class="level"><div class="label">Resistencia</div><b class="red" id="resistance">—</b></div>
+  <div class="level"><div class="label">Soporte</div><b class="green" id="support">—</b></div>
+  <div class="level"><div class="label">EMA 9 / 21</div><b id="ema921">—</b></div>
+  <div class="level"><div class="label">EMA 50</div><b id="ema50">—</b></div>
+ </div>
+ <div style="margin-top:12px"><div class="rowline"><span>Probabilidad direccional estimada</span><b id="odds">—</b></div><div class="rowline"><span>RSI 14</span><b id="rsi">—</b></div><div class="rowline"><span>MACD (12,26,9)</span><b id="macd">—</b></div><div class="rowline"><span>Fuerza técnica</span><b id="strength">—</b></div><div class="rowline"><span>Order block alcista / bajista</span><b id="blocks">—</b></div></div>
+</section>
+
+<section class="card">
+ <div class="label">Control de datos y seguridad</div>
+ <div class="rowline"><span>Fuente</span><b>Coinbase · BTC-USD</b></div>
+ <div class="rowline"><span>Velas cerradas</span><b id="closedCount">—</b></div>
+ <div class="rowline"><span>Última vela</span><b id="lastCandle">—</b></div>
+ <div class="rowline"><span>Modo</span><b class="green">LECTURA · SIN ÓRDENES</b></div>
+ <div class="status" id="diagnostic" style="margin-top:9px">El sistema solo evaluará datos suficientes y recientes. No se fuerza ninguna señal.</div>
+ <div class="actions"><button id="refresh">Actualizar ahora</button><button id="pause">Pausar actualización</button></div>
+</section>
+<div class="foot">Herramienta experimental de análisis; no predice el cierre exacto ni garantiza resultados. La confianza es una puntuación técnica interna, no una probabilidad validada de ganar. Verifica siempre el mercado antes de operar. No ejecuta órdenes.</div>
+
+<script>
+(() => {
+const API='https://kalshi-radar-proxy-15m.iyor-cordoba.workers.dev/candles?product_id=BTC-USD&granularity=60&limit=1800';
+const $=id=>document.getElementById(id);
+let chart, candleSeries, ema9Series, ema21Series, ema50Series, timer=null, paused=false;
+let lockedContract=null, lockedSignal=null;
+const fmt=n=>Number.isFinite(n)?'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+function initChart(){
+ if(!window.LightweightCharts){$('diagnostic').textContent='No se pudo cargar la librería del gráfico. Revisa tu conexión.';return}
+ chart=LightweightCharts.createChart($('chart'),{layout:{background:{color:'transparent'},textColor:'#9eabc1'},grid:{vertLines:{color:'#182235'},horzLines:{color:'#182235'}},rightPriceScale:{borderColor:'#263247'},timeScale:{borderColor:'#263247',timeVisible:true,secondsVisible:false},crosshair:{mode:0}});
+ candleSeries=chart.addCandlestickSeries({upColor:'#25dda0',downColor:'#ff5578',borderUpColor:'#25dda0',borderDownColor:'#ff5578',wickUpColor:'#25dda0',wickDownColor:'#ff5578'});
+ ema9Series=chart.addLineSeries({color:'#62b8ff',lineWidth:2});ema21Series=chart.addLineSeries({color:'#c084fc',lineWidth:2});ema50Series=chart.addLineSeries({color:'#f5c45c',lineWidth:2});
+ new ResizeObserver(()=>chart.applyOptions({width:$('chart').clientWidth})).observe($('chart'));
+}
+function ema(values,period){let out=[],k=2/(period+1),v=null;for(let i=0;i<values.length;i++){v=v===null?values[i]:values[i]*k+v*(1-k);out.push(v)}return out}
+function rsi(values,p=14){if(values.length<=p)return null;let gains=0,loss=0;for(let i=values.length-p;i<values.length;i++){let d=values[i]-values[i-1];if(d>0)gains+=d;else loss-=d}if(loss===0)return 100;return 100-100/(1+(gains/p)/(loss/p))}
+function macd(values){let a=ema(values,12),b=ema(values,26),m=a.map((v,i)=>v-b[i]),s=ema(m,9);return {m:m[m.length-1],s:s[s.length-1]}}
+function parseCandles(payload){
+ let raw=Array.isArray(payload)?payload:(payload.candles||payload.data||payload.results||[]);
+ return raw.map(x=>{
+  if(Array.isArray(x)){return {time:Number(x[0]),low:+x[1],high:+x[2],open:+x[3],close:+x[4],volume:+x[5]}}
+  return {time:Number(x.time??x.timestamp??x.start),open:+x.open,high:+x.high,low:+x.low,close:+x.close,volume:+(x.volume||0)}
+ }).filter(x=>x.time&&[x.open,x.high,x.low,x.close].every(Number.isFinite)).sort((a,b)=>a.time-b.time);
+}
+function aggregate15(data){let map=new Map();for(const c of data){let t=Math.floor(c.time/900)*900;if(!map.has(t))map.set(t,{time:t,open:c.open,high:c.high,low:c.low,close:c.close,volume:c.volume});else{let v=map.get(t);v.high=Math.max(v.high,c.high);v.low=Math.min(v.low,c.low);v.close=c.close;v.volume+=c.volume}}return [...map.values()]}
+function fmtTime(t){return new Date(t*1000).toLocaleTimeString('es-US',{hour:'2-digit',minute:'2-digit'})}
+function evaluate(c){
+ const closes=c.map(x=>x.close),last=c[c.length-1],e9=ema(closes,9),e21=ema(closes,21),e50=ema(closes,50),rr=rsi(closes),mm=macd(closes);
+ let score=0,votes=0;
+ if(e9.at(-1)>e21.at(-1)){score+=1;votes++}else{score-=1;votes++}
+ if(e21.at(-1)>e50.at(-1)){score+=1;votes++}else{score-=1;votes++}
+ if(last.close>e9.at(-1)){score+=1;votes++}else{score-=1;votes++}
+ if(mm.m>mm.s){score+=1;votes++}else{score-=1;votes++}
+ if(rr!==null){if(rr>=52&&rr<72){score+=1;votes++}else if(rr<48&&rr>28){score-=1;votes++}else votes++}
+ const direction=score>0?'UP':score<0?'DOWN':'FLAT';
+ const agreement=Math.round(Math.abs(score)/Math.max(votes,1)*100);
+ const confidence=Math.min(96,Math.max(50,50+agreement*.46));
+ const recent=c.slice(-30),support=Math.min(...recent.map(x=>x.low)),resistance=Math.max(...recent.map(x=>x.high));
+ const atr=recent.reduce((s,x)=>s+(x.high-x.low),0)/recent.length;
+ const target=last.close+(direction==='UP'?1:direction==='DOWN'?-1:0)*atr*1.25;
+ const rangeLow=target-atr*.65,rangeHigh=target+atr*.65;
+ const bullish=recent.slice(-12).find((x,i,a)=>i>0&&x.close>x.open&&a[i-1].close<a[i-1].open);
+ const bearish=recent.slice(-12).find((x,i,a)=>i>0&&x.close<x.open&&a[i-1].close>a[i-1].open);
+ return {last,e9,e21,e50,rr,mm,score,votes,direction,confidence,support,resistance,atr,target,rangeLow,rangeHigh,bullish,bearish};
+}
+function render(data){
+ const now=Math.floor(Date.now()/1000),closed=data.filter(x=>x.time+60<=now-2);
+ if(closed.length<60){$('connection').textContent='DATOS INSUFICIENTES';$('diagnostic').textContent='Se necesitan al menos 60 velas cerradas para evaluar. No se emite señal.';return}
+ const newest=closed.at(-1),age=now-(newest.time+60);
+ $('connection').textContent=age<=150?'CONECTADO':'DATOS ATRASADOS';
+ $('connection').style.color=age<=150?'var(--green)':'var(--red)';
+ $('candleStatus').textContent=age<=150?'VELAS CERRADAS':'ATRASADAS';
+ $('price').textContent=fmt(newest.close);$('priceAge').textContent='Última vela cerrada: '+fmtTime(newest.time)+' · hace '+age+'s';
+ $('closedCount').textContent=closed.length;$('lastCandle').textContent=fmtTime(newest.time);
+ const closes=closed.map(x=>x.close),calc=evaluate(closed);
+ const contractStart=Math.floor(now/900)*900,contractKey=String(contractStart);
+ $('contract').textContent='Contrato 15M: '+fmtTime(contractStart)+' – '+fmtTime(contractStart+900)+' · señal fija por ciclo';
+ const fresh=age<=150 && closed.length>=60;
+ let decision='NO OPERAR',reason='Filtros conservadores: no hay confirmación suficiente.';
+ if(fresh&&calc.confidence>=80&&Math.abs(calc.score)>=3&&calc.direction!=='FLAT') {decision=calc.direction==='UP'?'SUBE':'BAJA';reason='Confluencia técnica suficiente; confirma condiciones del contrato.'}
+ if(lockedContract!==contractKey){lockedContract=contractKey;lockedSignal=fresh?{decision,reason,confidence:calc.confidence,target:calc.target,low:calc.rangeLow,high:calc.rangeHigh}:null}
+ const fixed=lockedSignal||{decision:'NO OPERAR',reason:'Datos atrasados al inicio del ciclo; no se fija señal.',confidence:0,target:calc.last.close,low:calc.last.close-calc.atr,high:calc.last.close+calc.atr};
+ $('signal').textContent=fixed.decision;$('signal').className='signalWord '+(fixed.decision==='SUBE'?'green':fixed.decision==='BAJA'?'red':'yellow');
+ $('signalReason').textContent=fixed.reason;$('confidence').textContent=Math.round(fixed.confidence)+'%';$('confidenceBar').style.width=fixed.confidence+'%';
+ $('estimate').textContent=fmt(fixed.target);$('range').textContent='Rango orientativo: '+fmt(fixed.low)+' – '+fmt(fixed.high);
+ $('resistance').textContent=fmt(calc.resistance);$('support').textContent=fmt(calc.support);
+ $('ema921').textContent=fmt(calc.e9.at(-1))+' / '+fmt(calc.e21.at(-1));$('ema50').textContent=fmt(calc.e50.at(-1));
+ $('odds').textContent=calc.direction==='UP'?'UP '+calc.confidence+'%':calc.direction==='DOWN'?'DOWN '+calc.confidence+'%':'Sin ventaja clara';
+ $('rsi').textContent=calc.rr===null?'—':calc.rr.toFixed(1);$('macd').textContent=calc.mm.m.toFixed(2)+' / señal '+calc.mm.s.toFixed(2);
+ $('strength').textContent=Math.abs(calc.score)+' de '+calc.votes+' confirmaciones';$('blocks').textContent=(calc.bullish?'Alcista detectado':'—')+' / '+(calc.bearish?'Bajista detectado':'—');
+ $('diagnostic').textContent=fresh?'Datos recientes y suficientes. La señal permanece fija durante este contrato. La estimación es orientativa, no un precio garantizado.':'No se emite señal: datos atrasados o insuficientes.';
+ if(chart){candleSeries.setData(closed.slice(-240));ema9Series.setData(closed.slice(-240).map((x,i)=>({time:x.time,value:calc.e9.slice(-240)[i]})));ema21Series.setData(closed.slice(-240).map((x,i)=>({time:x.time,value:calc.e21.slice(-240)[i]})));ema50Series.setData(closed.slice(-240).map((x,i)=>({time:x.time,value:calc.e50.slice(-240)[i]})));chart.timeScale().fitContent()}
+}
+async function load(){
+ $('connection').textContent='ACTUALIZANDO…';
+ try{const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const payload=await r.json();const candles=parseCandles(payload);if(!candles.length)throw new Error('Respuesta sin velas reconocibles');render(candles)}
+ catch(e){$('connection').textContent='ERROR DE DATOS';$('connection').style.color='var(--red)';$('diagnostic').textContent='No se pudieron cargar las velas: '+e.message+'. Comprueba el proxy y vuelve a intentar.'}
+}
+function schedule(){if(timer)clearInterval(timer);if(!paused)timer=setInterval(load,30000)}
+$('refresh').addEventListener('click',load);
+$('pause').addEventListener('click',()=>{paused=!paused;$('pause').textContent=paused?'Reanudar actualización':'Pausar actualización';if(timer)clearInterval(timer);if(!paused){load();schedule()}});
+initChart();load();schedule();
+})();
+</script>
+</body>
+</html>
