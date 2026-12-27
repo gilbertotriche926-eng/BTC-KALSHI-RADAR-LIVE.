@@ -120,7 +120,7 @@ function calc(c){
 }
 function scoreFrame(d,all){
  const c=d.close,n=c.length,L=c[n-1],p=c[n-2],e9=d.e9,e21=d.e21,e50=d.e50;
- const trend=d.trend, volDir=Math.sign(d.last.close-d.prev.close);
+ const trend=d.trend, macd=d.macd, volDir=Math.sign(d.last.close-d.prev.close);
  let items=[];
  const add=(name,v)=>items.push({name,v:Math.sign(v)});
  const up=(b)=>b?1:0,down=(b)=>b?-1:0;
@@ -129,7 +129,7 @@ function scoreFrame(d,all){
  const candleVals=[d.candle,d.lower>d.body*2&&d.upper<d.body?1:d.upper>d.body*2&&d.lower<d.body?-1:0, d.upper>d.body*2?-1:d.lower>d.body*2?1:0,Math.abs(d.last.close-d.last.open)/d.range<.1?0:Math.sign(d.last.close-d.last.open),0,0,d.lower>d.body*1.5?1:d.upper>d.body*1.5?-1:0,d.body/d.range>.65?Math.sign(d.last.close-d.last.open):0,(d.last.close-d.last.low)/d.range>.8?1:(d.last.close-d.last.low)/d.range<.2?-1:0,Math.sign(d.last.close-d.last.open)];
  candleVals.forEach((v,i)=>add(names[1][1][i],v));
  const rv=[d.rr>50?1:d.rr<50?-1:0,d.rr<35?1:d.rr>65?-1:0,d.macd,d.hist.at(-1)>d.hist.at(-2)?1:-1,d.roc(5)>0?1:-1,d.roc(10)>0?1:-1,d.roc(5)>0?1:-1,d.roc(5)>0?1:-1,d.roc(10)>d.roc(5)?1:-1,d.hist.at(-1)>d.hist.at(-2)?1:-1];rv.forEach((v,i)=>add(names[2][1][i],v));
- const volUp=d.vrel>1.15?1:0,volDir=Math.sign(d.last.close-d.prev.close);
+ const volUp=d.vrel>1.15?1:0;
  [volUp,volUp*volDir,volUp*volDir,volUp*-volDir,d.vrel>1.5&&d.structure?d.structure:0,d.vrel>1.5?-volDir:0,d.vol.at(-1)>d.vol.at(-2)?volDir:0,d.vol.at(-1)<d.vol.at(-2)?0:-volDir,d.atr>mean(d.tr.slice(-30,-14))?volDir:0,volUp?volDir:0].forEach((v,i)=>add(names[3][1][i],v));
  const nearSup=(d.last.close-d.sup)<d.atr*.5,nearRes=(d.res-d.last.close)<d.atr*.5;
  [nearSup?1:0,nearRes?-1:0,nearSup&&d.bullish?1:0,nearRes&&d.bearish?-1:0,d.structure===1?1:0,d.structure===-1?-1:0,d.last.close>d.high.at(-2)?1:0,d.last.close<d.low.at(-2)?-1:0,d.last.close>d.bbmid?1:-1,d.last.close>d.bbmid?1:-1].forEach((v,i)=>add(names[4][1][i],v));
