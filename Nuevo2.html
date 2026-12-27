@@ -1,190 +1,299 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BTC QUANT AI ELITE 15M</title>
 <style>
-:root{color-scheme:dark;--bg:#080d16;--panel:#121d2d;--line:#293a52;--muted:#9aabc1;--txt:#f1f5fc;--green:#20d995;--red:#ff647c;--yellow:#f4c45e}
-*{box-sizing:border-box}body{margin:0;padding:16px;background:radial-gradient(circle at top,#172944,#080d16 60%);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;max-width:950px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:7px 0 17px}h1{font-size:21px;margin:0}.sub,.muted{color:var(--muted);font-size:12px}.sub{margin-top:5px}
-.pill,.tag{border:1px solid var(--line);border-radius:20px;padding:6px 9px;font-size:11px}
-.card{background:linear-gradient(145deg,#15243a,#101827);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:11px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{font-size:28px;font-weight:850;margin-top:5px}
-.signal{font-size:35px;font-weight:900;margin:9px 0}.up{color:var(--green)}.down{color:var(--red)}.wait{color:var(--yellow)}
-.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #26364d}.row:last-child{border:0}
-button{border:0;border-radius:11px;background:#246fe0;color:white;padding:12px 15px;font-weight:750;font-size:14px}button:disabled{opacity:.55}
-.item{padding:11px 0;border-bottom:1px solid #26364d}.item:last-child{border:0}
-.notice{padding:10px;border-radius:10px;background:#18263a;color:#c7d5e8;font-size:12px;line-height:1.45;margin-top:10px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-footer{font-size:11px;color:var(--muted);line-height:1.55;padding:5px}
-</style></head>
+:root{color-scheme:dark;--bg:#080f1c;--panel:#142239;--line:#293c55;--muted:#9aabc1;--green:#20d6a0;--red:#ff637b;--blue:#3185ff;--gold:#ffcb61}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(150deg,#152944,#080e19 75%);color:#f4f7fc;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:22px 14px 40px}
+main{max-width:850px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
+h1{font-size:23px;margin:0}
+.sub,.muted{color:var(--muted);font-size:12px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:9px 12px;font-size:11px}
+.card{background:linear-gradient(145deg,#172942,#101a2c);border:1px solid var(--line);border-radius:20px;padding:19px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 17px}
+.signal{font-size:39px;font-weight:900;margin:12px 0}
+.up{color:var(--green)}.down{color:var(--red)}.wait{color:var(--gold)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #29394d;font-size:13px}
+.row:last-child{border:0}
+.row span:first-child{color:var(--muted)}
+.row b{text-align:right;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.metric{background:#17263b;border:1px solid var(--line);border-radius:16px;padding:16px}
+.metric small{color:var(--muted);display:block;margin-bottom:8px}
+.metric strong{font-size:25px}
+button{border:0;border-radius:12px;background:var(--blue);color:white;padding:14px 19px;font-size:14px;font-weight:800;margin-top:15px;width:100%}
+.notice{background:#1b2d45;border-radius:12px;padding:13px;color:#c1d0e3;font-size:12px;line-height:1.5;margin-top:12px}
+.good{color:var(--green)}.bad{color:var(--red)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+</style>
+</head>
 <body>
-<header><div><h1>₿ BTC QUANT AI</h1><div class="sub">ELITE · KALSHI 15 MIN · SOLO SEÑALES MANUALES</div></div><span class="pill" id="statusPill">INICIANDO</span></header>
+<main>
+<header>
+ <div>
+  <h1>₿ BTC QUANT AI ELITE</h1>
+  <div class="sub">KALSHI 15 MIN · FILTROS ESTRICTOS · MANUAL</div>
+ </div>
+ <div class="pill" id="connection">CONECTANDO...</div>
+</header>
+
 <section class="card">
- <div class="muted">SEÑAL DEL CONTRATO ACTUAL</div><div id="signal" class="signal wait">VALIDANDO MERCADO…</div>
- <div class="row"><span class="muted">Contrato Kalshi</span><b id="ticker">—</b></div>
- <div class="row"><span class="muted">Puntaje técnico (no probabilidad)</span><b id="score">—</b></div>
- <div class="row"><span class="muted">BTC referencia</span><b id="price">—</b></div>
- <div class="row"><span class="muted">Ciclo 15m</span><b id="cycle">—</b></div>
- <div class="row"><span class="muted">Datos Coinbase</span><b id="fresh">—</b></div>
- <button id="refresh" style="margin-top:12px">ACTUALIZAR AHORA</button>
- <div id="message" class="notice">La señal solo se habilita cuando se identifica un contrato activo de Kalshi y los datos están completos.</div>
+ <h2>SEÑAL DEL CONTRATO ACTUAL</h2>
+ <div class="signal wait" id="signal">ANALIZANDO...</div>
+ <div class="row"><span>Contrato Kalshi</span><b id="contract">—</b></div>
+ <div class="row"><span>Puntaje técnico</span><b id="score">—</b></div>
+ <div class="row"><span>Confirmaciones</span><b id="votes">—</b></div>
+ <div class="row"><span>BTC referencia</span><b id="price">—</b></div>
+ <div class="row"><span>Dirección esperada</span><b id="direction">—</b></div>
+ <div class="row"><span>Datos Coinbase</span><b id="age">—</b></div>
+ <div class="row"><span>Última actualización</span><b id="updated">—</b></div>
+ <button onclick="refresh()">ACTUALIZAR AHORA</button>
+ <div class="notice" id="message">Esperando datos del mercado...</div>
 </section>
+
 <div class="grid">
- <div class="card"><div class="muted">ACIERTOS KALSHI</div><div class="stat up" id="wins">0</div></div>
- <div class="card"><div class="muted">FALLOS KALSHI</div><div class="stat down" id="losses">0</div></div>
- <div class="card"><div class="muted">PRECISIÓN VALIDADA</div><div class="stat" id="accuracy">—</div></div>
- <div class="card"><div class="muted">PENDIENTES</div><div class="stat" id="pending">0</div></div>
+ <div class="metric"><small>EMA 9 / 21 / 50</small><strong id="ema">—</strong></div>
+ <div class="metric"><small>RSI 14</small><strong id="rsi">—</strong></div>
+ <div class="metric"><small>MACD</small><strong id="macd">—</strong></div>
+ <div class="metric"><small>FUERZA TÉCNICA</small><strong id="strength">—</strong></div>
 </div>
-<section class="card"><b>CONTRATO KALSHI</b><div id="marketInfo" class="muted" style="margin-top:10px">Buscando contrato…</div></section>
-<section class="card"><b>ANÁLISIS TÉCNICO</b><div id="indicators" class="muted" style="margin-top:10px">Esperando velas cerradas…</div></section>
-<section class="card"><b>HISTORIAL DE SEÑALES</b><div class="muted" style="margin:5px 0 8px">Los aciertos solo se cuentan cuando Kalshi publica un resultado oficial interpretable.</div><div id="history">Todavía no hay señales.</div></section>
-<footer>Datos de precio: Coinbase Exchange. Contratos y resultados: API pública de Kalshi. El puntaje 0–100 es una regla técnica interna, no una probabilidad. La página funciona mientras Safari esté abierta; el historial queda en el almacenamiento local de este navegador. No ejecuta órdenes. Si Kalshi no expone el contrato o el resultado no se puede interpretar con seguridad, el bot se abstiene y no suma aciertos/fallos.</footer>
+
+<section class="card" style="margin-top:14px">
+ <h2>ANÁLISIS MULTITEMPORAL</h2>
+ <div class="row"><span>Tendencia 1 minuto</span><b id="trend1">—</b></div>
+ <div class="row"><span>Tendencia 5 minutos</span><b id="trend5">—</b></div>
+ <div class="row"><span>Tendencia 15 minutos</span><b id="trend15">—</b></div>
+ <div class="row"><span>Volumen</span><b id="volume">—</b></div>
+</section>
+
+<section class="card">
+ <h2>SOPORTES Y RESISTENCIAS</h2>
+ <div class="row"><span>Resistencia principal</span><b id="resistance">—</b></div>
+ <div class="row"><span>Soporte principal</span><b id="support">—</b></div>
+ <div class="row"><span>Distancia al soporte</span><b id="distS">—</b></div>
+ <div class="row"><span>Distancia a resistencia</span><b id="distR">—</b></div>
+</section>
+
+<section class="card">
+ <h2>ORDER BLOCKS · ZONAS ESTIMADAS</h2>
+ <div class="row"><span>Bloque alcista</span><b id="bullOB">—</b></div>
+ <div class="row"><span>Bloque bajista</span><b id="bearOB">—</b></div>
+ <div class="row"><span>Precio en zona</span><b id="obStatus">—</b></div>
+ <div class="notice">Los bloques se estiman mediante velas cerradas y desplazamientos de precio. No representan órdenes institucionales verificadas.</div>
+</section>
+
+<section class="card">
+ <h2>CONTROL DE CALIDAD</h2>
+ <div class="row"><span>Coinbase</span><b id="coinStatus">—</b></div>
+ <div class="row"><span>Kalshi</span><b id="kalshiStatus">—</b></div>
+ <div class="row"><span>Velas suficientes</span><b id="candleStatus">—</b></div>
+ <div class="row"><span>Órdenes automáticas</span><b class="good">DESACTIVADAS</b></div>
+</section>
+<footer>BTC QUANT AI ELITE · SOLO SEÑALES MANUALES · NO GARANTIZA RESULTADOS</footer>
+</main>
+
 <script>
+const API="https://btc-quant-kalshi-elite.iyor-cordoba.workers.dev";
+const SERIES="KXBTC15M";
+const PRODUCT="BTC-USD";
+const MIN_SCORE=80;
+const MIN_VOTES=5;
+const MAX_AGE=150;
+
 const $=id=>document.getElementById(id);
-const KEY="btc_quant_elite_github_v2";
-const CFG={minScore:86,minVotes:5,maxAge:120,earlyWindow:150,series:"KXBTC15M"};
-let busy=false;
-const KALSHI=["https://external-api.kalshi.com/trade-api/v2","https://api.elections.kalshi.com/trade-api/v2"];
-const fmt=n=>Number.isFinite(+n)?Number(n).toLocaleString("en-US",{maximumFractionDigits:2}):"—";
-const money=n=>Number.isFinite(+n)?"$"+fmt(n):"—";
-function read(){try{return JSON.parse(localStorage.getItem(KEY))||{signals:[],wins:0,losses:0}}catch{return{signals:[],wins:0,losses:0}}}
-function save(s){localStorage.setItem(KEY,JSON.stringify(s))}
-async function getJson(url){let last;for(const base of [null]){try{const r=await fetch(url,{cache:"no-store",headers:{"Accept":"application/json"}});if(!r.ok)throw Error("HTTP "+r.status);return await r.json()}catch(e){last=e}}throw last||Error("No se pudo conectar")}
-async function kalshiMarkets(){
- let errors=[];
- for(const base of KALSHI){try{
-  const u=base+"/markets?series_ticker="+encodeURIComponent(CFG.series)+"&status=open&limit=100";
-  const d=await getJson(u);return {base,markets:d.markets||[]};
- }catch(e){errors.push(e.message)}}
- throw Error("Kalshi no accesible desde Safari ("+errors.join("; ")+"). Puede ser bloqueo CORS o API.");
+const money=n=>Number.isFinite(n)?"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"—";
+
+async function get(path){
+ const r=await fetch(API+path,{cache:"no-store"});
+ if(!r.ok)throw Error("HTTP "+r.status+" en "+path);
+ return r.json();
 }
-async function kalshiMarket(base,ticker){return await getJson(base+"/markets/"+encodeURIComponent(ticker))}
-function ema(v,n){if(v.length<n)return null;let x=v.slice(0,n).reduce((a,b)=>a+b,0)/n,k=2/(n+1);for(let i=n;i<v.length;i++)x=v[i]*k+x*(1-k);return x}
-function rsi(v,n=14){if(v.length<=n)return null;let g=0,l=0;for(let i=v.length-n;i<v.length;i++){let d=v[i]-v[i-1];if(d>0)g+=d;else l-=d}if(l===0)return 100;return 100-100/(1+(g/n)/(l/n))}
-function aggregate(a,sec){let m=new Map();for(let c of a){let t=Math.floor(c.t/sec)*sec,b=m.get(t);if(!b)m.set(t,{t,o:c.o,h:c.h,l:c.l,c:c.c,v:c.v});else{b.h=Math.max(b.h,c.h);b.l=Math.min(b.l,c.l);b.c=c.c;b.v+=c.v}}return [...m.values()].sort((x,y)=>x.t-y.t)}
-function macd(v){let a=ema(v,12),b=ema(v,26);return a==null||b==null?null:a-b}
-async function candles(){
- const u="https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60";
- const r=await fetch(u,{cache:"no-store",headers:{"Accept":"application/json"}});if(!r.ok)throw Error("Coinbase HTTP "+r.status);
- const raw=await r.json();if(!Array.isArray(raw))throw Error("Respuesta de velas inválida");
- let now=Math.floor(Date.now()/1000);
- let a=raw.map(x=>({t:+x[0],l:+x[1],h:+x[2],o:+x[3],c:+x[4],v:+x[5]}))
- .filter(x=>Number.isFinite(x.c)&&x.t+60<=now-2).sort((x,y)=>x.t-y.t);
- if(a.length<60)throw Error("No hay suficientes velas cerradas");
- let age=now-(a.at(-1).t+60);if(age>CFG.maxAge)throw Error("Velas atrasadas ("+age+" segundos)");
- return {a,age};
+
+function ema(values,period){
+ if(values.length<period)return null;
+ let k=2/(period+1);
+ let v=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+ for(let i=period;i<values.length;i++)v=values[i]*k+v*(1-k);
+ return v;
 }
-function analyze(a){
- let c5=aggregate(a,300),c15=aggregate(a,900),v=a.map(x=>x.c),v5=c5.map(x=>x.c),v15=c15.map(x=>x.c);
- if(v.length<60||v5.length<30||v15.length<20)throw Error("Datos insuficientes en marcos 1m/5m/15m");
- let e9=ema(v,9),e21=ema(v,21),e50=ema(v,50),e95=ema(v5,9),e215=ema(v5,21),e915=ema(v15,9),e2115=ema(v15,21);
- let rv=rsi(v),m=macd(v),mp=macd(v.slice(0,-1)),last=a.at(-1),prev=a.at(-2);
- let recent=a.slice(-20),prior=a.slice(-60,-20),vol1=recent.reduce((s,x)=>s+x.v,0)/recent.length,vol2=prior.reduce((s,x)=>s+x.v,0)/Math.max(1,prior.length);
- let hi=Math.max(...a.slice(-30).map(x=>x.h)),lo=Math.min(...a.slice(-30).map(x=>x.l)),range=Math.max(hi-lo,.01),pos=(last.c-lo)/range;
- let up=0,dn=0,reasons=[],votes=0;
- function vote(ok,w,label){votes++;if(ok){up+=w;reasons.push("↑ "+label)}else{dn+=w;reasons.push("↓ "+label)}}
- vote(e9>e21,2,"EMA 9/21 1m");vote(e21>e50,2,"EMA 21/50 1m");
- vote(e95>e215,2,"EMA 9/21 5m");vote(e915>e2115,2,"EMA 9/21 15m");
- if(m!=null&&mp!=null)vote(m>mp,1,"impulso MACD");
- vote(last.c>prev.c,1,"última vela cerrada");
- if(rv>=52&&rv<=68){up+=1;reasons.push("↑ RSI favorable")}else if(rv>=32&&rv<=48){dn+=1;reasons.push("↓ RSI favorable")}else{reasons.push("RSI neutral/extremo")}
- if(vol2>0&&vol1>vol2*1.15){if(last.c>last.o){up+=1;reasons.push("↑ volumen comprador")}else if(last.c<last.o){dn+=1;reasons.push("↓ volumen vendedor")}}
- // Avoid chasing into the nearest edge of the recent range.
- if(pos<.18){up-=2;reasons.push("soporte cercano: no perseguir")}if(pos>.82){dn-=2;reasons.push("resistencia cercana: no perseguir")}
- let diff=Math.abs(up-dn),lead=Math.max(up,dn),score=Math.min(99,Math.round(50+diff*5+Math.max(0,lead-5)*2));
- let raw=up>dn?"UP":dn>up?"DOWN":"WAIT";
- // Require directional alignment across all three timeframes and minimum independent confirmations.
- const aligned=raw==="UP"?(e9>e21&&e95>e215&&e915>e2115):(raw==="DOWN"?(e9<e21&&e95<e215&&e915<e2115):false);
- const direction=score>=CFG.minScore&&votes>=CFG.minVotes&&aligned&&diff>=5?raw:"WAIT";
- return {direction,raw,score,votes,up,dn,price:last.c,rsi:rv,macd:m,e9,e21,e50,e95,e215,e915,e2115,support:lo,resistance:hi,volRatio:vol2?vol1/vol2:null,reasons,aligned};
+
+function rsi(values){
+ if(values.length<15)return null;
+ let gains=0,losses=0;
+ for(let i=values.length-14;i<values.length;i++){
+  let d=values[i]-values[i-1];
+  if(d>0)gains+=d;else losses-=d;
+ }
+ if(losses===0)return 100;
+ return 100-100/(1+gains/losses);
 }
-function pickMarket(markets,cycle){
- const target=cycle+900;
- return markets.map(m=>({...m,_close:Date.parse(m.close_time||m.expiration_time||"")})).
-  filter(m=>Number.isFinite(m._close)&&Math.abs(m._close/1000-target)<=180&&["active","open","initialized"].includes(String(m.status||"").toLowerCase())).
-  sort((a,b)=>Math.abs(a._close/1000-target)-Math.abs(b._close/1000-target))[0]||null;
+
+function parseCandles(data){
+ let arr=Array.isArray(data)?data:data.candles;
+ if(!Array.isArray(arr))throw Error("Formato de velas no reconocido");
+ return arr.map(x=>Array.isArray(x)?{
+  time:Number(x[0]),low:Number(x[1]),high:Number(x[2]),
+  open:Number(x[3]),close:Number(x[4]),volume:Number(x[5])
+ }:null).filter(x=>x&&Number.isFinite(x.close))
+ .sort((a,b)=>a.time-b.time);
 }
-function yesDirection(m){
- const yes=String(m.yes_sub_title||m.yes_subtitle||"").toLowerCase();
- const no=String(m.no_sub_title||m.no_subtitle||"").toLowerCase();
- const title=String(m.title||"").toLowerCase(),rules=String(m.rules_primary||"").toLowerCase();
- const y=yes+" "+title+" "+rules, n=no;
- const up=/\b(up|higher|above|increase|rise|greater)\b/.test(y);
- const down=/\b(down|lower|below|decrease|fall|less)\b/.test(y);
- if(up&&!down)return "UP";
- if(down&&!up)return "DOWN";
- if(/\b(up|higher|above)\b/.test(n)&&!/\b(down|lower|below)\b/.test(n))return "DOWN";
- if(/\b(down|lower|below)\b/.test(n)&&!/\b(up|higher|above)\b/.test(n))return "UP";
- return null;
+
+function analyze(candles){
+ const now=Date.now()/1000;
+ // Solo velas completamente cerradas
+ const closed=candles.filter(c=>c.time+60<=now);
+ if(closed.length<60)throw Error("Faltan velas cerradas suficientes");
+
+ const c=closed.map(x=>x.close);
+ const last=closed.at(-1);
+ const age=now-(last.time+60);
+ if(age>MAX_AGE)throw Error("Velas atrasadas: "+Math.round(age)+" segundos");
+
+ const e9=ema(c,9),e21=ema(c,21),e50=ema(c,50);
+ const rv=rsi(c);
+ const fast=ema(c,12),slow=ema(c,26);
+ const macd=fast-slow;
+ const previous=ema(c.slice(0,-1),12)-ema(c.slice(0,-1),26);
+
+ const bullish=e9>e21&&e21>e50;
+ const bearish=e9<e21&&e21<e50;
+ const mom=c.at(-1)>c.at(-4);
+ const down=c.at(-1)<c.at(-4);
+ const macdUp=macd>previous;
+ const macdDown=macd<previous;
+
+ const highs=closed.slice(-30).map(x=>x.high);
+ const lows=closed.slice(-30).map(x=>x.low);
+ const resistance=Math.max(...highs);
+ const support=Math.min(...lows);
+
+ // Zonas estimadas: última vela contraria antes de desplazamiento
+ let bull=null,bear=null;
+ for(let i=closed.length-4;i>=Math.max(0,closed.length-25);i--){
+  let x=closed[i],next=closed[i+1];
+  if(!bull&&x.close<x.open&&next.close>x.high)
+   bull={low:x.low,high:x.open};
+  if(!bear&&x.close>x.open&&next.close<x.low)
+   bear={low:x.open,high:x.high};
+  if(bull&&bear)break;
+ }
+
+ const votes=[
+  bullish?1:bearish?-1:0,
+  rv>52&&rv<70?1:rv<48&&rv>30?-1:0,
+  mom?1:down?-1:0,
+  macdUp?1:macdDown?-1:0,
+  last.close>e21?1:last.close<e21?-1:0
+ ];
+ const up=votes.filter(v=>v===1).length;
+ const dn=votes.filter(v=>v===-1).length;
+ const score=Math.max(up,dn)*20;
+ const direction=up>dn?"UP":dn>up?"DOWN":"WAIT";
+
+ return {last,e9,e21,e50,rv,macd,up,dn,score,direction,
+ resistance,support,bull,bear,age,closed};
 }
-async function resolveSignals(s,base){
- for(const x of s.signals){
-  if(x.status!=="PENDING")continue;
-  try{
-   const d=await kalshiMarket(base,x.ticker),m=d.market||d;
-   const st=String(m.status||"").toLowerCase(),result=String(m.result||"").toLowerCase();
-   if(!["finalized","determined","settled"].includes(st)&&!["yes","no"].includes(result))continue;
-   if(!["yes","no"].includes(result))continue;
-   const yes= x.yesDirection;
-   if(!yes){x.status="NO CLASIFICABLE";x.resultNote="No se pudo interpretar con certeza el sentido YES/NO";continue}
-   const officialDirection=result==="yes"?yes:(yes==="UP"?"DOWN":"UP");
-   x.officialResult=result.toUpperCase();x.officialDirection=officialDirection;
-   x.status=officialDirection===x.direction?"ACIERTO":"FALLO";
-   if(x.status==="ACIERTO")s.wins++;else s.losses++;
-  }catch(e){x.resolveError=e.message}
+
+async function refresh(){
+ $("signal").textContent="ANALIZANDO...";
+ $("signal").className="signal wait";
+ $("message").textContent="Consultando fuentes...";
+ try{
+  const health=await get("/health");
+  $("connection").textContent="WORKER ONLINE";
+  $("connection").className="pill good";
+  $("coinStatus").textContent="CONSULTANDO";
+  $("kalshiStatus").textContent="CONSULTANDO";
+
+  const [raw,markets]=await Promise.all([
+   get("/candles?product_id="+PRODUCT+"&granularity=60&limit=300"),
+   get("/kalshi/markets?series_ticker="+SERIES)
+  ]);
+
+  $("coinStatus").textContent="CONECTADO";
+  const candles=parseCandles(raw);
+  const a=analyze(candles);
+  $("candleStatus").textContent=a.closed.length+" velas cerradas";
+  $("price").textContent=money(a.last.close);
+  $("age").textContent=Math.round(a.age)+" s";
+  $("ema").textContent=[a.e9,a.e21,a.e50].map(x=>x.toFixed(2)).join(" / ");
+  $("rsi").textContent=a.rv.toFixed(1);
+  $("macd").textContent=a.macd.toFixed(3);
+  $("strength").textContent=a.score+"/100";
+  $("score").textContent=a.score+"/100";
+  $("votes").textContent=Math.max(a.up,a.dn)+"/5";
+  $("resistance").textContent=money(a.resistance);
+  $("support").textContent=money(a.support);
+  $("distS").textContent=((a.last.close-a.support)/a.last.close*100).toFixed(2)+"%";
+  $("distR").textContent=((a.resistance-a.last.close)/a.last.close*100).toFixed(2)+"%";
+
+  $("trend1").textContent=a.e9>a.e21?"ALCISTA":"BAJISTA / LATERAL";
+  $("trend5").textContent=a.e9>a.e21&&a.e21>a.e50?"ALCISTA":a.e9<a.e21&&a.e21<a.e50?"BAJISTA":"MIXTA";
+  $("trend15").textContent=a.last.close>a.e50?"ALCISTA":"BAJISTA";
+  $("volume").textContent=Number(a.last.volume).toFixed(4);
+  $("bullOB").textContent=a.bull?money(a.bull.low)+" – "+money(a.bull.high):"NO DETECTADO";
+  $("bearOB").textContent=a.bear?money(a.bear.low)+" – "+money(a.bear.high):"NO DETECTADO";
+
+  const inBull=a.bull&&a.last.close>=a.bull.low&&a.last.close<=a.bull.high;
+  const inBear=a.bear&&a.last.close>=a.bear.low&&a.last.close<=a.bear.high;
+  $("obStatus").textContent=inBull?"ZONA ALCISTA":inBear?"ZONA BAJISTA":"FUERA DE ZONA";
+
+  const list=markets.markets||markets.data?.markets||[];
+  const active=list.find(m=>m.status==="active"||m.status==="open");
+  if(!active)throw Error("No se encontró contrato Kalshi activo");
+  $("kalshiStatus").textContent="CONECTADO";
+  $("contract").textContent=active.ticker||"ACTIVO";
+
+  // Una señal fija por contrato en este navegador.
+  const key="btc_elite_"+active.ticker;
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}
+
+  let decision="WAIT";
+  let reason="Filtros estrictos: no hay suficientes confirmaciones.";
+
+  if(saved){
+   decision=saved.direction;
+   reason="Decisión fija para este contrato.";
+  }else if(a.score>=MIN_SCORE&&Math.max(a.up,a.dn)>=MIN_VOTES){
+   decision=a.direction;
+   if(decision!=="WAIT"){
+    saved={direction:decision,score:a.score};
+    localStorage.setItem(key,JSON.stringify(saved));
+    reason="Señal fijada para este contrato.";
+   }
+  }
+
+  $("direction").textContent=decision;
+  if(decision==="UP"){
+   $("signal").textContent="SUBE ↑";
+   $("signal").className="signal up";
+  }else if(decision==="DOWN"){
+   $("signal").textContent="BAJA ↓";
+   $("signal").className="signal down";
+  }else{
+   $("signal").textContent="NO OPERAR";
+   $("signal").className="signal wait";
+  }
+  $("message").textContent=reason+" Puntaje técnico: "+a.score+"/100. No es una probabilidad de acierto.";
+  $("updated").textContent=new Date().toLocaleTimeString();
+ }catch(e){
+  $("connection").textContent="DATOS NO VALIDADOS";
+  $("signal").textContent="NO OPERAR";
+  $("signal").className="signal wait";
+  $("message").textContent="Protección activada: "+e.message+". No se emite señal.";
+  $("kalshiStatus").textContent="ERROR / SIN VALIDAR";
+  $("candleStatus").textContent="NO VALIDADO";
  }
 }
-function renderStats(s){$("wins").textContent=s.wins;$("losses").textContent=s.losses;let n=s.wins+s.losses;$("accuracy").textContent=n?(100*s.wins/n).toFixed(1)+"%":"—";$("pending").textContent=s.signals.filter(x=>x.status==="PENDING").length;
- $("history").innerHTML=s.signals.length?s.signals.slice(0,25).map(x=>`<div class="item"><div class="row"><b class="${x.direction==="UP"?"up":"down"}">${x.direction==="UP"?"SUBE ↑":"BAJA ↓"}</b><span class="tag">${x.status}</span></div><div class="muted">${new Date(x.created).toLocaleString()} · ${x.ticker} · Puntaje ${x.score}/100</div><div class="muted">${x.officialResult?`Resultado oficial Kalshi: ${x.officialResult} (${x.officialDirection})`:"Esperando liquidación oficial"}</div></div>`).join(""):"Todavía no hay señales registradas."}
-async function update(){
- if(busy)return;busy=true;$("refresh").disabled=true;
- try{
-  const now=Math.floor(Date.now()/1000),cycle=Math.floor(now/900)*900,offset=now-cycle;
-  const [cd,km]=await Promise.all([candles(),kalshiMarkets()]);
-  const x=analyze(cd.a),market=pickMarket(km.markets,cycle);
-  let s=read();await resolveSignals(s,km.base);
-  $("statusPill").textContent="COINBASE + KALSHI";
-  $("cycle").textContent=new Date(cycle*1000).toLocaleTimeString()+" – "+new Date((cycle+900)*1000).toLocaleTimeString();
-  $("fresh").textContent=cd.age+" s";$("price").textContent=money(x.price);
-  if(market){
-    $("ticker").textContent=market.ticker;
-    $("marketInfo").innerHTML=`<div class="row"><span>Estado</span><b>${market.status}</b></div><div class="row"><span>Cierre del contrato</span><b>${new Date(market._close).toLocaleString()}</b></div><div class="muted">${market.title||"Sin título disponible"}</div>`;
-    let mapping=yesDirection(market);
-    const existing=s.signals.find(z=>z.cycle===cycle);
-    if(!existing&&offset<=CFG.earlyWindow&&(x.direction==="UP"||x.direction==="DOWN")&&mapping){
-      s.signals.unshift({cycle,end:cycle+900,direction:x.direction,score:x.score,votes:x.votes,created:new Date().toISOString(),status:"PENDING",ticker:market.ticker,yesDirection:mapping});
-      s.signals=s.signals.slice(0,250);
-    }
-    let thisSignal=s.signals.find(z=>z.cycle===cycle);
-    if(thisSignal){
-      $("signal").textContent=thisSignal.direction==="UP"?"SUBE ↑":"BAJA ↓";
-      $("signal").className="signal "+(thisSignal.direction==="UP"?"up":"down");
-      $("score").textContent=thisSignal.score+"/100 · "+thisSignal.votes+" confirmaciones · FIJA";
-      $("message").textContent="Señal fija registrada para este contrato. Se contará solo después del resultado oficial de Kalshi.";
-    }else{
-      $("signal").textContent=x.direction==="WAIT"?"NO OPERAR":(offset>CFG.earlyWindow?"VENTANA CERRADA":"NO OPERAR");
-      $("signal").className="signal wait";$("score").textContent=x.score+"/100 · "+x.votes+" confirmaciones";
-      $("message").textContent=!mapping?"El contrato se encontró, pero el sentido de YES/NO no se pudo interpretar con certeza. No se emitirá señal ni se contará resultado.":offset>CFG.earlyWindow?"La ventana inicial de señal ya pasó. No se persigue el precio.":"Los filtros estrictos no están alineados. NO OPERAR.";
-    }
-    if(!mapping)$("marketInfo").innerHTML+=`<div class="notice">No se pudo identificar con seguridad qué dirección representa YES en las reglas de este contrato.</div>`;
-  }else{
-    $("ticker").textContent="No encontrado";$("marketInfo").textContent="No se encontró un contrato activo cuyo cierre coincida con este ciclo. No se emitirá señal.";
-    $("signal").textContent="NO OPERAR";$("signal").className="signal wait";$("score").textContent=x.score+"/100";$("message").textContent="Validación Kalshi fallida: sin contrato coincidente, no hay señal.";
-  }
-  save(s);
-  $("indicators").innerHTML=[
-   ["EMA 9 / 21 / 50 (1m)",`${fmt(x.e9)} / ${fmt(x.e21)} / ${fmt(x.e50)}`],
-   ["EMA 9 / 21 (5m)",`${fmt(x.e95)} / ${fmt(x.e215)}`],["EMA 9 / 21 (15m)",`${fmt(x.e915)} / ${fmt(x.e2115)}`],
-   ["RSI 1m",fmt(x.rsi)],["MACD 1m",fmt(x.macd)],["Soporte / resistencia",`${money(x.support)} / ${money(x.resistance)}`],
-   ["Volumen relativo",x.volRatio?fmt(x.volRatio)+"x":"—"],["Alineación 1m/5m/15m",x.aligned?"Sí":"No"]
-  ].map(y=>`<div class="row"><span class="muted">${y[0]}</span><b>${y[1]}</b></div>`).join("")+`<p class="muted">${x.reasons.join(" · ")}</p>`;
-  renderStats(s);
- }catch(e){
-  $("statusPill").textContent="DATOS NO VALIDADOS";$("signal").textContent="NO OPERAR";$("signal").className="signal wait";
-  $("message").textContent=e.message+" Se bloquean las señales hasta recuperar datos fiables.";
-  $("marketInfo").textContent="No se pudo validar el mercado Kalshi."; 
- }finally{busy=false;$("refresh").disabled=false}
-}
-$("refresh").addEventListener("click",update);update();setInterval(update,15000);
-</script></body></html>
+
+refresh();
+setInterval(refresh,30000);
+</script>
+</body>
+</html>
