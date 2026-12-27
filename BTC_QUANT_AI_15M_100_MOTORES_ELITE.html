@@ -107,7 +107,7 @@ function calc(c){
  const sup=Math.min(...low.slice(-30)),res=Math.max(...high.slice(-30));
  const last=c[n-1],prev=c[n-2],body=Math.abs(last.close-last.open),range=Math.max(last.high-last.low,1e-9),upper=last.high-Math.max(last.open,last.close),lower=Math.min(last.open,last.close)-last.low;
  const bullish=last.close>last.open,bearish=last.close<last.open;
- const trend=close[n-1]>e21[n-1]&&e21[n-1]>e50[n-1]?1:close[n-1]<e21[n-1]&&e21[n-1]<e50[n-1]?-1:0;
+ const trendScore=close[n-1]>e21[n-1]&&e21[n-1]>e50[n-1]?1:close[n-1]<e21[n-1]&&e21[n-1]<e50[n-1]?-1:0;
  const macd=hist[n-1]>0?1:hist[n-1]<0?-1:0;
  const candle= bullish&&prev.close<prev.open&&last.close>prev.open&&last.open<prev.close?1:
  bearish&&prev.close>prev.open&&last.close<prev.open&&last.open>prev.close?-1:
@@ -116,11 +116,11 @@ function calc(c){
  const obBull=c.slice(-8,-1).some(x=>x.close<x.open)&&last.close>Math.max(...high.slice(-5,-1));
  const obBear=c.slice(-8,-1).some(x=>x.close>x.open)&&last.close<Math.min(...low.slice(-5,-1));
  const bbmid=mean(close.slice(-20)),bbstd=std(close.slice(-20)),bbpos=bbstd?(last.close-bbmid)/(2*bbstd):0;
- return {close,high,low,vol,e9,e21,e50,e100,e200,dif,sig,hist,rr,roc,atr,vavg,vrel,sup,res,last,prev,body,range,upper,lower,bullish,bearish,trend,macd,candle,structure,obBull,obBear,bbmid,bbstd,bbpos,tr};
+ return {close,high,low,vol,e9,e21,e50,e100,e200,dif,sig,hist,rr,roc,atr,vavg,vrel,sup,res,last,prev,body,range,upper,lower,bullish,bearish,trendScore,macd,candle,structure,obBull,obBear,bbmid,bbstd,bbpos,tr};
 }
 function scoreFrame(d,all){
  const c=d.close,n=c.length,L=c[n-1],p=c[n-2],e9=d.e9,e21=d.e21,e50=d.e50;
- const trend=d.trend, macd=d.macd, volDir=Math.sign(d.last.close-d.prev.close);
+ const trendScore=d.trendScore, macdScore=d.macd, volDir=Math.sign(d.last.close-d.prev.close);
  let items=[];
  const add=(name,v)=>items.push({name,v:Math.sign(v)});
  const up=(b)=>b?1:0,down=(b)=>b?-1:0;
@@ -134,7 +134,7 @@ function scoreFrame(d,all){
  const nearSup=(d.last.close-d.sup)<d.atr*.5,nearRes=(d.res-d.last.close)<d.atr*.5;
  [nearSup?1:0,nearRes?-1:0,nearSup&&d.bullish?1:0,nearRes&&d.bearish?-1:0,d.structure===1?1:0,d.structure===-1?-1:0,d.last.close>d.high.at(-2)?1:0,d.last.close<d.low.at(-2)?-1:0,d.last.close>d.bbmid?1:-1,d.last.close>d.bbmid?1:-1].forEach((v,i)=>add(names[4][1][i],v));
  const highs=d.high.slice(-6),lows=d.low.slice(-6);
- [highs.at(-1)>highs.at(-2)?1:-1,lows.at(-1)>lows.at(-2)?1:-1,highs.at(-1)<highs.at(-2)?-1:1,lows.at(-1)<lows.at(-2)?-1:1,d.structure,d.structure,(d.roc(5)>0&&Math.abs(d.roc(5))<1)?1:0,d.structure,d.roc(5)>0?1:-1,d.trend].forEach((v,i)=>add(names[5][1][i],v));
+ [highs.at(-1)>highs.at(-2)?1:-1,lows.at(-1)>lows.at(-2)?1:-1,highs.at(-1)<highs.at(-2)?-1:1,lows.at(-1)<lows.at(-2)?-1:1,d.structure,d.structure,(d.roc(5)>0&&Math.abs(d.roc(5))<1)?1:0,d.structure,d.roc(5)>0?1:-1,d.trendScore].forEach((v,i)=>add(names[5][1][i],v));
  [d.obBull?1:0,d.obBear?-1:0,d.obBull?1:0,d.obBear?-1:0,d.obBull?1:0,d.obBull?1:0,d.obBear?-1:0,d.bbpos>0?1:0,d.bbpos<0?-1:0,d.obBull?1:d.obBear?-1:0].forEach((v,i)=>add(names[6][1][i],v));
  const atrBase=mean(d.tr.slice(-30,-14));
  [d.atr>atrBase?volDir:-volDir,d.atr>0&&d.atr/L<.015?1:0,d.bbpos>0?1:-1,d.bbstd>std(d.close.slice(-40,-20))?volDir:0,d.bbstd<std(d.close.slice(-40,-20))?0:volDir,d.bbpos>1?1:d.bbpos< -1?-1:0,d.range>d.atr*1.5?0:volDir,d.upper>d.range*.45?-1:d.lower>d.range*.45?1:0,d.atr>atrBase*2?0:volDir,d.atr>atrBase*2?0:volDir].forEach((v,i)=>add(names[7][1][i],v));
@@ -143,7 +143,7 @@ function scoreFrame(d,all){
  const a1=direction(d),a5=direction(d5),a15=direction(d15);
  [a1===a5&&a1!==0? a1:0,a5===a15&&a5!==0?a5:0,a1,a5,a15,(d.rr>50?1:-1)===(d5?.rr>50?1:-1)?(d.rr>50?1:-1):0,a5===a15?a5:0,a5===a15?a5:0,volUp?volDir:0,a1===a5&&a5===a15?a1:0].forEach((v,i)=>add(names[8][1][i],v));
  const candleSeconds=d.last.time-d.prev.time; const fresh=(Date.now()/1000-d.last.time-Math.max(60,candleSeconds))<1200;
- const vals=[n>=210?1:0,fresh?1:0,n>5?1:0,d.range<d.atr*3?1:0,Math.abs(a1-a5)<=1?1:-1,trend,macd,volUp?volDir:0,d.structure,trend!==0&&trend===macd?trend:0];
+ const vals=[n>=210?1:0,fresh?1:0,n>5?1:0,d.range<d.atr*3?1:0,Math.abs(a1-a5)<=1?1:-1,trendScore,macdScore,volUp?volDir:0,d.structure,trendScore!==0&&trendScore===macdScore?trendScore:0];
  vals.forEach((v,i)=>add(names[9][1][i],v));
  return items;
 }
