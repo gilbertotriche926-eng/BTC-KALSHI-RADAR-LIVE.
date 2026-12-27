@@ -44,7 +44,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;p
 <script>
 const KALSHI='https://external-api.kalshi.com/trade-api/v2';
 const COINBASE='https://api.exchange.coinbase.com/products/BTC-USD/candles';
-const OLD_PROXY='https://kalshi-radar-proxy-15m.iyor-cordoba.workers.dev/candles';
+const OLD_PROXY='https://btc-quant-radar-v5.iyor-cordoba.workers.dev/candles';
 let chart,candlesSeries,ema9Line,ema21Line,ema50Line,locked={ticker:null,decision:null,reason:null};
 const $=id=>document.getElementById(id);
 function initChart(){
