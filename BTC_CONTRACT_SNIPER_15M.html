@@ -42,7 +42,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;p
 <div class="foot">Datos de mercado: endpoints públicos de Kalshi y Coinbase. El precio de referencia del contrato debe poder extraerse de los datos del mercado; si no se identifica con seguridad, la salida será NO OPERAR. La estimación es técnica, no una garantía ni una probabilidad real. Verifica las reglas oficiales de liquidación y el precio de referencia de Kalshi.</div>
 </main>
 <script>
-const KALSHI='https://external-api.kalshi.com/trade-api/v2';
+const KALSHI='https://external-api-read.kalshi.com/trade-api/v2';
 const COINBASE='https://api.exchange.coinbase.com/products/BTC-USD/candles';
 const OLD_PROXY='https://btc-quant-radar-v5.iyor-cordoba.workers.dev/candles';
 let chart,candlesSeries,ema9Line,ema21Line,ema50Line,locked={ticker:null,decision:null,reason:null};
