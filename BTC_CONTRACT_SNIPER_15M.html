@@ -1,172 +1,450 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BTC CONTRACT SNIPER 15M</title>
 <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#080e19;--panel:#111c2d;--line:#2a3b54;--muted:#9eafc5;--white:#eef5ff;--green:#25d6a0;--red:#ff667d;--yellow:#f3c45e}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#12223a,#080e19 60%);color:var(--white);font:14px system-ui,-apple-system,sans-serif}.wrap{max-width:1050px;margin:auto;padding:14px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:clamp(22px,4vw,30px);margin:8px 0}.muted,.small{color:var(--muted)}.small{font-size:12px;line-height:1.5}.tag{border:1px solid var(--line);padding:7px 10px;border-radius:30px;color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.card{background:linear-gradient(145deg,#142238,#0e1726);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.value{font-size:22px;font-weight:850;margin:5px 0;overflow-wrap:anywhere}.signal{font-size:30px}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}button,select{background:#1b304c;color:var(--white);border:1px solid #405978;border-radius:10px;padding:10px 13px;font-size:14px}button{cursor:pointer}#chart{height:310px;width:100%}.section{font-size:16px;font-weight:800;margin-bottom:10px}
-table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:8px 5px;border-bottom:1px solid #26364d;vertical-align:top}.right{text-align:right}
-.meter{height:8px;background:#293a51;border-radius:8px;overflow:hidden;margin:8px 0}.meter span{display:block;height:100%;background:#70a7ff;width:0}
-.warning{border-left:3px solid var(--yellow);padding-left:10px}.foot{font-size:11px;color:var(--muted);line-height:1.5;margin:16px 2px}
-@media(max-width:620px){.wrap{padding:10px}.grid{grid-template-columns:1fr}#chart{height:270px}.value{font-size:20px}}
-</style></head>
-<body><main class="wrap">
-<header><div><div class="tag">BTC · KALSHI KXBTC15M · SOLO MANUAL</div><h1>BTC CONTRACT SNIPER 15M</h1><div class="small">Motor de decisión conservador para el cierre del contrato</div></div><div class="tag" id="status">INICIANDO…</div></header>
-<div class="row"><button id="refresh">Analizar ahora</button><span class="tag" id="updated">Esperando datos</span><span class="tag" id="countdown">Cierre: --:--</span></div>
-<div class="grid">
- <section class="card"><div class="label">Decisión</div><div class="value signal yellow" id="decision">NO OPERAR</div><div class="small" id="reason">Esperando contrato y velas.</div></section>
- <section class="card"><div class="label">Fuerza técnica</div><div class="value" id="strength">— / 10</div><div class="small" id="gates">Confirmaciones: —</div><div class="meter"><span id="meter"></span></div></section>
- <section class="card"><div class="label">Contrato activo Kalshi</div><div class="value" id="ticker" style="font-size:16px">Buscando KXBTC15M…</div><div class="small" id="contractTitle">—</div></section>
- <section class="card"><div class="label">Precio de referencia / strike</div><div class="value" id="strike">—</div><div class="small" id="marketMeta">—</div></section>
- <section class="card"><div class="label">BTC Coinbase ahora</div><div class="value" id="btc">—</div><div class="small" id="btcMove">—</div></section>
- <section class="card"><div class="label">Cierre estimado del contrato</div><div class="value" id="estimate">—</div><div class="small" id="delta">—</div></section>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#12223a,#080e19 60%);color:var(--white);font:14px system-ui,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,30px);margin:8px 0}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.tag{border:1px solid var(--line);padding:8px 11px;border-radius:30px;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.card{background:linear-gradient(145deg,#142238,#0e1726);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}
+.label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.value{font-size:22px;font-weight:850;margin:5px 0;overflow-wrap:anywhere}
+.signal{font-size:30px}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+button,input{background:#1b304c;color:var(--white);border:1px solid #405978;border-radius:10px;padding:11px;font-size:14px;max-width:100%}
+button{cursor:pointer}
+input{width:100%;margin-top:6px}
+.field{flex:1;min-width:145px}
+#chart{height:290px;width:100%}
+.section{font-size:16px;font-weight:800;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{text-align:left;padding:8px 5px;border-bottom:1px solid #26364d}
+.right{text-align:right}
+.meter{height:8px;background:#293a51;border-radius:8px;overflow:hidden;margin:8px 0}
+.meter span{display:block;height:100%;background:#70a7ff;width:0}
+.warning{border-left:3px solid var(--yellow);padding-left:10px}
+.foot{font-size:11px;color:var(--muted);line-height:1.5;margin:16px 2px}
+@media(max-width:620px){.wrap{padding:10px}.grid{grid-template-columns:1fr}#chart{height:260px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+ <div>
+  <div class="tag">BTC · KALSHI KXBTC15M · SOLO MANUAL</div>
+  <h1>BTC CONTRACT SNIPER 15M</h1>
+  <div class="small">Análisis técnico conservador · Sin órdenes automáticas</div>
+ </div>
+ <div class="tag" id="status">INICIANDO…</div>
+</header>
+
+<section class="card">
+ <div class="section">Configuración del contrato</div>
+ <div class="grid">
+  <div class="field">
+   <label class="small">Ticker del contrato</label>
+   <input id="tickerInput" placeholder="KXBTC15M-..." />
+  </div>
+  <div class="field">
+   <label class="small">Strike / precio de referencia ($)</label>
+   <input id="strikeInput" type="number" step="0.01" placeholder="Ej. 95000" />
+  </div>
+  <div class="field">
+   <label class="small">Hora de cierre del contrato</label>
+   <input id="expiryInput" type="datetime-local" />
+  </div>
+ </div>
+ <div class="small">Introduce los datos que aparecen en tu contrato de Kalshi. El radar no inventa el strike ni el cierre.</div>
+</section>
+
+<div class="row">
+ <button id="refresh">Analizar ahora</button>
+ <span class="tag" id="updated">Esperando datos</span>
+ <span class="tag" id="countdown">Cierre: --:--</span>
 </div>
-<section class="card"><div class="section">Velas japonesas BTC-USD · 1 minuto</div><div id="chart"></div></section>
+
 <div class="grid">
- <section class="card"><div class="section">Filtros de decisión</div><table id="checks"><tbody><tr><td>Esperando análisis…</td><td></td></tr></tbody></table></section>
- <section class="card"><div class="section">Indicadores clave</div><table>
- <tr><td>EMA 9 / 21 / 50</td><td class="right" id="ema">—</td></tr>
- <tr><td>RSI 14</td><td class="right" id="rsi">—</td></tr>
- <tr><td>MACD histograma</td><td class="right" id="macd">—</td></tr>
- <tr><td>ATR 14</td><td class="right" id="atr">—</td></tr>
- <tr><td>Volumen relativo</td><td class="right" id="volume">—</td></tr>
- <tr><td>Soporte / resistencia</td><td class="right" id="sr">—</td></tr>
- </table></section>
+ <section class="card">
+  <div class="label">Decisión</div>
+  <div class="value signal yellow" id="decision">NO OPERAR</div>
+  <div class="small" id="reason">Esperando datos.</div>
+ </section>
+ <section class="card">
+  <div class="label">Fuerza técnica</div>
+  <div class="value" id="strength">— / 10</div>
+  <div class="small" id="gates">Confirmaciones: —</div>
+  <div class="meter"><span id="meter"></span></div>
+ </section>
+ <section class="card">
+  <div class="label">Contrato seleccionado</div>
+  <div class="value" id="ticker">No introducido</div>
+  <div class="small" id="contractTitle">Solo análisis manual</div>
+ </section>
+ <section class="card">
+  <div class="label">Strike del contrato</div>
+  <div class="value" id="strike">—</div>
+  <div class="small" id="marketMeta">Debe introducirse manualmente</div>
+ </section>
+ <section class="card">
+  <div class="label">BTC Coinbase</div>
+  <div class="value" id="btc">—</div>
+  <div class="small" id="btcMove">—</div>
+ </section>
+ <section class="card">
+  <div class="label">Comparación con strike</div>
+  <div class="value" id="estimate">—</div>
+  <div class="small" id="delta">—</div>
+ </section>
 </div>
-<section class="card"><div class="section">Reglas de seguridad</div><div class="small warning" id="safety">No se emite señal sin contrato activo identificado, strike verificable, velas cerradas recientes y consenso fuerte. La señal se fija para el contrato seleccionado y no se envían órdenes.</div></section>
-<div class="foot">Datos de mercado: endpoints públicos de Kalshi y Coinbase. El precio de referencia del contrato debe poder extraerse de los datos del mercado; si no se identifica con seguridad, la salida será NO OPERAR. La estimación es técnica, no una garantía ni una probabilidad real. Verifica las reglas oficiales de liquidación y el precio de referencia de Kalshi.</div>
+
+<section class="card">
+ <div class="section">Velas BTC-USD · 1 minuto</div>
+ <div id="chart"></div>
+</section>
+
+<div class="grid">
+ <section class="card">
+  <div class="section">Filtros de decisión</div>
+  <table id="checks"><tbody><tr><td>Esperando análisis…</td></tr></tbody></table>
+ </section>
+ <section class="card">
+  <div class="section">Indicadores clave</div>
+  <table>
+   <tr><td>EMA 9 / 21 / 50</td><td class="right" id="ema">—</td></tr>
+   <tr><td>RSI 14</td><td class="right" id="rsi">—</td></tr>
+   <tr><td>MACD histograma</td><td class="right" id="macd">—</td></tr>
+   <tr><td>ATR 14</td><td class="right" id="atr">—</td></tr>
+   <tr><td>Volumen relativo</td><td class="right" id="volume">—</td></tr>
+   <tr><td>Soporte / resistencia</td><td class="right" id="sr">—</td></tr>
+  </table>
+ </section>
+</div>
+
+<section class="card">
+ <div class="section">Reglas de seguridad</div>
+ <div class="small warning" id="safety">
+  No se emite señal sin datos recientes, strike válido y confirmación de varias temporalidades.
+  No se envían órdenes automáticas.
+ </div>
+</section>
+
+<div class="foot">
+ Fuente de velas: Coinbase mediante tu Worker Cloudflare.
+ La fuerza técnica es una puntuación de filtros, no una probabilidad de ganar.
+ Ningún indicador puede garantizar el precio de cierre.
+</div>
 </main>
+
 <script>
-const KALSHI='https://external-api-read.kalshi.com/trade-api/v2';
-const COINBASE='https://api.exchange.coinbase.com/products/BTC-USD/candles';
-const OLD_PROXY='https://btc-quant-radar-v5.iyor-cordoba.workers.dev/candles';
-let chart,candlesSeries,ema9Line,ema21Line,ema50Line,locked={ticker:null,decision:null,reason:null};
+const WORKER='https://btc-quant-radar-v5.iyor-cordoba.workers.dev/candles';
+let chart,candleSeries,ema9Line,ema21Line,ema50Line;
+let locked={ticker:null,decision:null,reason:null};
+
 const $=id=>document.getElementById(id);
+
 function initChart(){
- if(!window.LightweightCharts){$('status').textContent='GRÁFICO NO DISPONIBLE';return}
- chart=LightweightCharts.createChart($('chart'),{layout:{background:{color:'#0e1726'},textColor:'#b8c8dc'},grid:{vertLines:{color:'#1e2c40'},horzLines:{color:'#1e2c40'}},rightPriceScale:{borderColor:'#2a3b54'},timeScale:{timeVisible:true,secondsVisible:false,borderColor:'#2a3b54'}});
- candlesSeries=chart.addCandlestickSeries({upColor:'#25d6a0',downColor:'#ff667d',borderUpColor:'#25d6a0',borderDownColor:'#ff667d',wickUpColor:'#25d6a0',wickDownColor:'#ff667d'});
- ema9Line=chart.addLineSeries({color:'#f3c45e',lineWidth:1});ema21Line=chart.addLineSeries({color:'#70a7ff',lineWidth:1});ema50Line=chart.addLineSeries({color:'#c28aff',lineWidth:1});
- if(window.ResizeObserver)new ResizeObserver(()=>chart.applyOptions({width:$('chart').clientWidth})).observe($('chart'));
+ if(!window.LightweightCharts){
+  $('status').textContent='GRÁFICO NO DISPONIBLE';
+  return;
+ }
+ chart=LightweightCharts.createChart($('chart'),{
+  width:$('chart').clientWidth,
+  height:290,
+  layout:{background:{color:'#0e1726'},textColor:'#b8c8dc'},
+  grid:{vertLines:{color:'#1e2c40'},horzLines:{color:'#1e2c40'}},
+  rightPriceScale:{borderColor:'#2a3b54'},
+  timeScale:{timeVisible:true,secondsVisible:false}
+ });
+ candleSeries=chart.addCandlestickSeries({
+  upColor:'#25d6a0',downColor:'#ff667d',
+  borderUpColor:'#25d6a0',borderDownColor:'#ff667d',
+  wickUpColor:'#25d6a0',wickDownColor:'#ff667d'
+ });
+ ema9Line=chart.addLineSeries({color:'#f3c45e',lineWidth:1});
+ ema21Line=chart.addLineSeries({color:'#70a7ff',lineWidth:1});
+ ema50Line=chart.addLineSeries({color:'#c28aff',lineWidth:1});
+
+ if(window.ResizeObserver){
+  new ResizeObserver(()=>{
+   chart.applyOptions({width:$('chart').clientWidth});
+  }).observe($('chart'));
+ }
 }
-async function jsonFetch(url){const r=await fetch(url,{cache:'no-store',headers:{Accept:'application/json'}});if(!r.ok)throw new Error('HTTP '+r.status+' en '+new URL(url).host);return r.json()}
-async function getMarkets(){
- let d=await jsonFetch(KALSHI+'/markets?series_ticker=KXBTC15M&status=open&limit=100');
- let arr=Array.isArray(d.markets)?d.markets:[];
- const now=Date.now();
- arr=arr.filter(m=>m.status==='active'||m.status==='open'||!m.status);
- arr.sort((a,b)=>new Date(a.close_time||a.expiration_time||'2999-01-01')-new Date(b.close_time||b.expiration_time||'2999-01-01'));
- let m=arr.find(x=>new Date(x.close_time||x.expiration_time||0).getTime()>now) || arr[0];
- if(!m)throw new Error('Kalshi no devolvió un contrato KXBTC15M abierto.');
- return m;
+
+async function getCandles(granularity){
+ const url=WORKER+'?product_id=BTC-USD&granularity='+granularity+'&limit=300';
+ const response=await fetch(url,{cache:'no-store'});
+ if(!response.ok)throw new Error('Worker respondió HTTP '+response.status);
+ const raw=await response.json();
+ const arr=Array.isArray(raw)?raw:(raw.candles||raw.data||[]);
+ if(!Array.isArray(arr)||!arr.length)throw new Error('El Worker no devolvió velas.');
+ return normalize(arr);
 }
-function getStrike(m){
- const vals=[m.floor_strike,m.custom_strike,m.strike,m.cap_strike];
- for(const v of vals){if(typeof v==='number'&&v>1000)return v;if(typeof v==='string'){let n=Number(v.replace(/[$,]/g,''));if(n>1000)return n}}
- const txt=[m.title,m.subtitle,m.ticker].filter(Boolean).join(' ');
- const matches=[...txt.matchAll(/\$?\s?(\d{2,3}(?:,\d{3})+(?:\.\d+)?|\d{5,6}(?:\.\d+)?)/g)];
- if(matches.length){let n=Number(matches[matches.length-1][1].replace(/,/g,''));if(n>1000)return n}
- return null;
-}
-async function getCandles(gran){
- // Prefer the user's existing Worker proxy for candle requests; fall back to Coinbase public REST.
- const u=OLD_PROXY+'?product_id=BTC-USD&granularity='+gran+'&limit=300';
- try{
-  let raw=await jsonFetch(u);let a=Array.isArray(raw)?raw:(raw.candles||raw.data||[]);
-  if(a.length)return normalize(a);
- }catch(e){}
- let raw=await jsonFetch(COINBASE+'?granularity='+gran);
- if(!Array.isArray(raw))throw new Error('Coinbase devolvió datos inesperados.');
- return normalize(raw);
-}
+
 function normalize(raw){
  return raw.map(x=>{
-  if(Array.isArray(x))return {time:+x[0],low:+x[1],high:+x[2],open:+x[3],close:+x[4],volume:+x[5]||0};
-  return {time:+(x.time||x.start),low:+x.low,high:+x.high,open:+x.open,close:+x.close,volume:+(x.volume||0)};
- }).filter(x=>x.time&&Number.isFinite(x.close)).sort((a,b)=>a.time-b.time);
+  if(Array.isArray(x)){
+   return {time:+x[0],low:+x[1],high:+x[2],open:+x[3],close:+x[4],volume:+x[5]||0};
+  }
+  return {
+   time:+(x.time||x.start),
+   low:+x.low,high:+x.high,open:+x.open,
+   close:+x.close,volume:+(x.volume||0)
+  };
+ }).filter(x=>
+  Number.isFinite(x.time)&&Number.isFinite(x.open)&&
+  Number.isFinite(x.high)&&Number.isFinite(x.low)&&
+  Number.isFinite(x.close)
+ ).sort((a,b)=>a.time-b.time)
+ .filter((x,i,a)=>i===0||x.time!==a[i-1].time);
 }
-function ema(a,p){let k=2/(p+1),o=[];for(let i=0;i<a.length;i++)o.push(i?a[i]*k+o[i-1]*(1-k):a[i]);return o}
-function avg(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:0}
-function calc(c){
- let close=c.map(x=>x.close),high=c.map(x=>x.high),low=c.map(x=>x.low),vol=c.map(x=>x.volume),n=c.length;
- let e9=ema(close,9),e21=ema(close,21),e50=ema(close,50),e12=ema(close,12),e26=ema(close,26);
- let m=e12.map((v,i)=>v-e26[i]),sig=ema(m,9),hist=m.map((v,i)=>v-sig[i]);
- let gain=0,loss=0;for(let i=n-15;i<n;i++){let dif=close[i]-close[i-1];if(dif>0)gain+=dif;else loss-=dif}
- let rs=loss===0?100:(gain/14)/(loss/14);let rsi=100-100/(1+rs);
- let tr=c.map((x,i)=>i?Math.max(x.high-x.low,Math.abs(x.high-c[i-1].close),Math.abs(x.low-c[i-1].close)):x.high-x.low);
- return {close,high,low,vol,e9,e21,e50,hist,rsi,atr:avg(tr.slice(-14)),vrel:avg(vol.slice(-5))/(avg(vol.slice(-25,-5))||1),sup:Math.min(...low.slice(-30)),res:Math.max(...high.slice(-30)),last:c[n-1],prev:c[n-2],candles:c};
-}
-function assess(d,d5,d15,market,strike){
- const checks=[];
- const add=(name,ok,detail='')=>checks.push({name,ok:!!ok,detail});
- const px=d.last.close,upTrend=px>d.e9.at(-1)&&d.e9.at(-1)>d.e21.at(-1)&&d.e21.at(-1)>d.e50.at(-1);
- const dnTrend=px<d.e9.at(-1)&&d.e9.at(-1)<d.e21.at(-1)&&d.e21.at(-1)<d.e50.at(-1);
- const up5=d5.last.close>d5.e21.at(-1)&&d5.e21.at(-1)>d5.e50.at(-1),dn5=d5.last.close<d5.e21.at(-1)&&d5.e21.at(-1)<d5.e50.at(-1);
- const up15=d15.last.close>d15.e21.at(-1)&&d15.e21.at(-1)>d15.e50.at(-1),dn15=d15.last.close<d15.e21.at(-1)&&d15.e21.at(-1)<d15.e50.at(-1);
- const macdUp=d.hist.at(-1)>0,macdDn=d.hist.at(-1)<0;
- const momUp=d.close.at(-1)>d.close.at(-6),momDn=d.close.at(-1)<d.close.at(-6);
- const candleUp=d.last.close>d.last.open&&d.last.close>d.prev.high,candleDn=d.last.close<d.last.open&&d.last.close<d.prev.low;
- const volOk=d.vrel>0.75&&d.vrel<3.5;
- const strikeDistance=px-strike,buffer=Math.max(d.atr*0.8,strike*0.00025);
- const above=px>strike+buffer,below=px<strike-buffer;
- add('Tendencia 1m',upTrend||dnTrend);
- add('Confirmación 5m',up5||dn5);
- add('Confirmación 15m',up15||dn15);
- add('Alineación de temporalidades',(upTrend&&up5&&up15)||(dnTrend&&dn5&&dn15));
- add('MACD acompaña',(upTrend&&macdUp)||(dnTrend&&macdDn));
- add('RSI no extremo',(d.rsi>45&&d.rsi<68)||(d.rsi<55&&d.rsi>32));
- add('Momentum acompaña',(upTrend&&momUp)||(dnTrend&&momDn));
- add('Vela confirma',(upTrend&&candleUp)||(dnTrend&&candleDn));
- add('Volumen utilizable',volOk);
- add('Precio con margen del strike',above||below);
- let bull=checks.filter(x=>x.ok&&upTrend).length, bear=checks.filter(x=>x.ok&&dnTrend).length;
- let direction=upTrend&&!dnTrend?'UP':dnTrend&&!upTrend?'DOWN':'NONE';
- const allAligned=direction==='UP'&&up5&&up15&&above || direction==='DOWN'&&dn5&&dn15&&below;
- const count=checks.filter(x=>x.ok).length;
- let decision='NO OPERAR',reason='Los filtros no están alineados o el precio está demasiado cerca del strike.';
- if(count>=8&&allAligned&&volOk&&d.rsi>30&&d.rsi<70){
-   decision=direction;reason='8 o más filtros confirmados, temporalidades alineadas y margen suficiente respecto al strike.';
+
+function ema(values,period){
+ const k=2/(period+1),out=[];
+ for(let i=0;i<values.length;i++){
+  out.push(i?values[i]*k+out[i-1]*(1-k):values[i]);
  }
- return {checks,count,decision,reason,buffer,direction};
+ return out;
 }
-function fmt(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:2})}
-function paintChecks(a){$('checks').innerHTML='<tbody>'+a.checks.map(x=>`<tr><td>${x.name}</td><td class="right ${x.ok?'green':'yellow'}">${x.ok?'OK':'NO CONFIRMA'}</td></tr>`).join('')+'</tbody>'}
+
+function average(a){
+ return a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+}
+
+function calc(c){
+ const close=c.map(x=>x.close);
+ const high=c.map(x=>x.high);
+ const low=c.map(x=>x.low);
+ const vol=c.map(x=>x.volume);
+ const n=c.length;
+
+ const e9=ema(close,9);
+ const e21=ema(close,21);
+ const e50=ema(close,50);
+ const e12=ema(close,12);
+ const e26=ema(close,26);
+ const macd=e12.map((v,i)=>v-e26[i]);
+ const signal=ema(macd,9);
+ const hist=macd.map((v,i)=>v-signal[i]);
+
+ let gains=0,losses=0;
+ for(let i=n-14;i<n;i++){
+  const diff=close[i]-close[i-1];
+  if(diff>0)gains+=diff;
+  else losses-=diff;
+ }
+ const rs=losses===0?100:gains/losses;
+ const rsi=100-100/(1+rs);
+
+ const tr=c.map((x,i)=>i?
+  Math.max(x.high-x.low,Math.abs(x.high-c[i-1].close),Math.abs(x.low-c[i-1].close)):
+  x.high-x.low
+ );
+
+ return {
+  close,high,low,vol,e9,e21,e50,hist,rsi,
+  atr:average(tr.slice(-14)),
+  vrel:average(vol.slice(-5))/(average(vol.slice(-25,-5))||1),
+  sup:Math.min(...low.slice(-30)),
+  res:Math.max(...high.slice(-30)),
+  last:c[n-1],prev:c[n-2]
+ };
+}
+
+function assess(d,d5,d15,strike){
+ const px=d.last.close;
+ const up=d.e9.at(-1)>d.e21.at(-1)&&d.e21.at(-1)>d.e50.at(-1)&&px>d.e9.at(-1);
+ const down=d.e9.at(-1)<d.e21.at(-1)&&d.e21.at(-1)<d.e50.at(-1)&&px<d.e9.at(-1);
+
+ const up5=d5.last.close>d5.e21.at(-1)&&d5.e21.at(-1)>d5.e50.at(-1);
+ const down5=d5.last.close<d5.e21.at(-1)&&d5.e21.at(-1)<d5.e50.at(-1);
+ const up15=d15.last.close>d15.e21.at(-1)&&d15.e21.at(-1)>d15.e50.at(-1);
+ const down15=d15.last.close<d15.e21.at(-1)&&d15.e21.at(-1)<d15.e50.at(-1);
+
+ const macdUp=d.hist.at(-1)>0;
+ const macdDown=d.hist.at(-1)<0;
+ const momUp=d.close.at(-1)>d.close.at(-6);
+ const momDown=d.close.at(-1)<d.close.at(-6);
+ const candleUp=d.last.close>d.last.open&&d.last.close>d.prev.high;
+ const candleDown=d.last.close<d.last.open&&d.last.close<d.prev.low;
+ const volOk=d.vrel>0.75&&d.vrel<3.5;
+ const buffer=Math.max(d.atr*0.8,strike*0.00025);
+ const above=px>strike+buffer;
+ const below=px<strike-buffer;
+
+ const direction=up&&!down?'UP':down&&!up?'DOWN':'NONE';
+ const bullish=direction==='UP';
+ const bearish=direction==='DOWN';
+
+ const checks=[
+  ['Tendencia 1m',up||down],
+  ['Confirmación 5m',up5||down5],
+  ['Confirmación 15m',up15||down15],
+  ['Temporalidades alineadas',(bullish&&up5&&up15)||(bearish&&down5&&down15)],
+  ['MACD acompaña',(bullish&&macdUp)||(bearish&&macdDown)],
+  ['RSI no extremo',d.rsi>32&&d.rsi<68],
+  ['Momentum acompaña',(bullish&&momUp)||(bearish&&momDown)],
+  ['Vela confirma',(bullish&&candleUp)||(bearish&&candleDown)],
+  ['Volumen utilizable',volOk],
+  ['Margen respecto al strike',(bullish&&above)||(bearish&&below)]
+ ];
+
+ const count=checks.filter(x=>x[1]).length;
+ let decision='NO OPERAR';
+ let reason='Los filtros no están suficientemente alineados.';
+
+ if(count>=8&&volOk&&
+    ((bullish&&up5&&up15&&above)||(bearish&&down5&&down15&&below))&&
+    d.rsi>30&&d.rsi<70){
+  decision=direction;
+  reason='Filtros confirmados y temporalidades alineadas.';
+ }
+
+ return {checks,count,decision,reason};
+}
+
+function fmt(n){
+ return Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+}
+
+function paintChecks(checks){
+ $('checks').innerHTML='<tbody>'+checks.map(x=>
+  '<tr><td>'+x[0]+'</td><td class="right '+(x[1]?'green':'yellow')+'">'+
+  (x[1]?'OK':'NO CONFIRMA')+'</td></tr>'
+ ).join('')+'</tbody>';
+}
+
+function showError(message){
+ $('status').textContent='ERROR DE DATOS';
+ $('decision').textContent='NO OPERAR';
+ $('decision').className='value signal yellow';
+ $('reason').textContent=message;
+ $('safety').textContent=message+' No se genera señal si falla una fuente.';
+}
+
 async function analyze(){
  $('status').textContent='ANALIZANDO…';
+
  try{
-  const [market,c1,c5,c15]=await Promise.all([getMarkets(),getCandles(60),getCandles(300),getCandles(900)]);
-  const closed=(a,g)=>a.filter(x=>x.time+g<=Math.floor(Date.now()/1000));
-  const a1=closed(c1,60),a5=closed(c5,300),a15=closed(c15,900);
-  if(a1.length<60||a5.length<60||a15.length<60)throw new Error('Historial insuficiente de velas cerradas.');
-  const d=calc(a1),d5=calc(a5),d15=calc(a15),strike=getStrike(market);
-  const ticker=market.ticker||'—',closeTime=market.close_time||market.expiration_time;
-  $('ticker').textContent=ticker;$('contractTitle').textContent=market.title||market.subtitle||'Contrato BTC 15 minutos';
-  $('strike').textContent=strike?'$'+fmt(strike):'NO IDENTIFICADO';
-  $('marketMeta').textContent='Estado: '+(market.status||'—')+' · Cierra: '+(closeTime?new Date(closeTime).toLocaleTimeString():'—');
-  $('btc').textContent='$'+fmt(d.last.close);$('btcMove').textContent='Última vela cerrada: '+new Date(d.last.time*1000).toLocaleTimeString();
+  const [raw1,raw5,raw15]=await Promise.all([
+   getCandles(60),getCandles(300),getCandles(900)
+  ]);
+
+  const now=Math.floor(Date.now()/1000);
+  const closed=(arr,seconds)=>arr.filter(x=>x.time+seconds<=now);
+
+  const a1=closed(raw1,60);
+  const a5=closed(raw5,300);
+  const a15=closed(raw15,900);
+
+  if(a1.length<60||a5.length<55||a15.length<55){
+   throw new Error('Historial insuficiente de velas cerradas.');
+  }
+
+  const d=calc(a1),d5=calc(a5),d15=calc(a15);
+  const age=now-d.last.time-60;
+
+  if(age>150)throw new Error('Las velas de BTC están atrasadas.');
+
+  const strike=Number($('strikeInput').value);
+  const ticker=$('tickerInput').value.trim()||'CONTRATO-MANUAL';
+
+  $('ticker').textContent=ticker;
+  $('strike').textContent=strike>0?'$'+fmt(strike):'NO INTRODUCIDO';
+  $('btc').textContent='$'+fmt(d.last.close);
+  $('btcMove').textContent='Última vela cerrada: '+new Date(d.last.time*1000).toLocaleTimeString();
+
   $('ema').textContent=[d.e9.at(-1),d.e21.at(-1),d.e50.at(-1)].map(fmt).join(' / ');
-  $('rsi').textContent=d.rsi.toFixed(1);$('macd').textContent=d.hist.at(-1).toFixed(3);$('atr').textContent=fmt(d.atr);$('volume').textContent=d.vrel.toFixed(2)+'×';$('sr').textContent=fmt(d.sup)+' / '+fmt(d.res);
-  const a= strike?assess(d,d5,d15,market,strike):{checks:[],count:0,decision:'NO OPERAR',reason:'No se pudo identificar de forma verificable el precio de referencia del contrato.'};
-  if(!strike){$('checks').innerHTML='<tr><td colspan="2">No se emite señal: strike no identificado en los datos de Kalshi.</td></tr>'}
-  else paintChecks(a);
-  const now=Math.floor(Date.now()/1000),age=now-d.last.time-60;
-  let decision=age>150?'NO OPERAR':a.decision,reason=age>150?'Las velas están atrasadas. Se bloquea la señal.':a.reason;
-  if(locked.ticker!==ticker){locked={ticker,decision,reason}}
-  else {decision=locked.decision;reason=locked.reason+' (decisión fija para este contrato)'}
-  $('decision').textContent=decision;$('decision').className='value signal '+(decision==='UP'?'green':decision==='DOWN'?'red':'yellow');
-  $('reason').textContent=reason;$('strength').textContent=a.count+' / 10';$('gates').textContent=a.count+' filtros confirmados de 10';$('meter').style.width=(a.count*10)+'%';
-  $('estimate').textContent=strike?(decision==='UP'?'Por encima':decision==='DOWN'?'Por debajo':'Sin estimación'): '—';
-  $('delta').textContent=strike?'Distancia actual al strike: '+(d.last.close-strike>=0?'+':'')+fmt(d.last.close-strike)+' USD':'Strike no disponible';
-  $('safety').textContent=reason+' No se ejecutan órdenes. La decisión queda bloqueada para este ticker; si cambia el contrato, se vuelve a evaluar.';
-  if(chart){candlesSeries.setData(a1.map(x=>({time:x.time,open:x.open,high:x.high,low:x.low,close:x.close})));const line=(v)=>a1.map((x,i)=>({time:x.time,value:v[i]}));ema9Line.setData(line(d.e9));ema21Line.setData(line(d.e21));ema50Line.setData(line(d.e50));chart.timeScale().fitContent()}
-  $('updated').textContent='Actualizado '+new Date().toLocaleTimeString();$('status').textContent='DATOS ACTUALIZADOS';
-  if(closeTime){let seconds=Math.max(0,Math.floor((new Date(closeTime).getTime()-Date.now())/1000));$('countdown').textContent='Cierre: '+String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
- }catch(e){$('status').textContent='ERROR DE DATOS';$('decision').textContent='NO OPERAR';$('decision').className='value signal yellow';$('reason').textContent=e.message;$('safety').textContent=e.message+' No se genera señal cuando falla una fuente.'}
+  $('rsi').textContent=d.rsi.toFixed(1);
+  $('macd').textContent=d.hist.at(-1).toFixed(3);
+  $('atr').textContent=fmt(d.atr);
+  $('volume').textContent=d.vrel.toFixed(2)+'×';
+  $('sr').textContent=fmt(d.sup)+' / '+fmt(d.res);
+
+  if(!(strike>0)){
+   throw new Error('Introduce el strike exacto del contrato de Kalshi.');
+  }
+
+  const result=assess(d,d5,d15,strike);
+  paintChecks(result.checks);
+
+  let decision=result.decision;
+  let reason=result.reason;
+
+  if(locked.ticker!==ticker){
+   locked={ticker,decision,reason};
+  }else{
+   decision=locked.decision;
+   reason=locked.reason+' (decisión fija para este contrato)';
+  }
+
+  $('decision').textContent=decision;
+  $('decision').className='value signal '+(
+   decision==='UP'?'green':decision==='DOWN'?'red':'yellow'
+  );
+
+  $('reason').textContent=reason;
+  $('strength').textContent=result.count+' / 10';
+  $('gates').textContent=result.count+' filtros confirmados de 10';
+  $('meter').style.width=(result.count*10)+'%';
+
+  const difference=d.last.close-strike;
+  $('estimate').textContent=difference>0?'BTC SOBRE EL STRIKE':
+   difference<0?'BTC BAJO EL STRIKE':'EN EL STRIKE';
+  $('delta').textContent='Distancia actual: '+(difference>=0?'+':'')+fmt(difference)+' USD';
+
+  $('marketMeta').textContent='Strike introducido manualmente';
+  $('safety').textContent=reason+' Sin órdenes automáticas. La señal permanece fija mientras el ticker no cambie.';
+
+  if(chart){
+   candleSeries.setData(a1.map(x=>({
+    time:x.time,open:x.open,high:x.high,low:x.low,close:x.close
+   })));
+   const line=values=>a1.map((x,i)=>({time:x.time,value:values[i]}));
+   ema9Line.setData(line(d.e9));
+   ema21Line.setData(line(d.e21));
+   ema50Line.setData(line(d.e50));
+   chart.timeScale().fitContent();
+  }
+
+  $('updated').textContent='Actualizado '+new Date().toLocaleTimeString();
+  $('status').textContent='DATOS ACTUALIZADOS';
+
+  const expiry=$('expiryInput').value;
+  if(expiry){
+   const seconds=Math.max(0,Math.floor((new Date(expiry).getTime()-Date.now())/1000));
+   $('countdown').textContent='Cierre: '+String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+  }else{
+   $('countdown').textContent='Cierre: introduce la hora';
+  }
+
+ }catch(e){
+  showError(e.message);
+ }
 }
-initChart();$('refresh').addEventListener('click',analyze);analyze();setInterval(analyze,60000);
-</script></body></html>
+
+$('refresh').addEventListener('click',analyze);
+$('tickerInput').addEventListener('change',()=>{
+ locked={ticker:null,decision:null,reason:null};
+});
+$('strikeInput').addEventListener('change',()=>{
+ locked={ticker:null,decision:null,reason:null};
+});
+
+initChart();
+analyze();
+setInterval(analyze,30000);
+</script>
+</body>
+</html>
