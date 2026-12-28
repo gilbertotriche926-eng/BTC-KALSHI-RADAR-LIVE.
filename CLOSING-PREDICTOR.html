@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BTC QUANT AI ELITE 15M</title>
+<title>BTC QUANT AI ELITE V2</title>
 <style>
 :root{
 --bg:#080e18;--panel:#121e30;--line:#293d57;
@@ -17,69 +17,69 @@ margin:0;background:var(--bg);color:var(--text);
 font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
 padding:16px;max-width:900px;margin:auto
 }
-header{text-align:center;padding:15px 0 20px}
-h1{font-size:22px;margin:5px}
-.sub{color:var(--muted);font-size:12px}
+header{text-align:center;padding:18px 0}
+h1{font-size:24px;margin:5px}
+.sub{color:var(--muted);font-size:13px}
 .panel{
 background:var(--panel);border:1px solid var(--line);
 border-radius:17px;padding:17px;margin-bottom:14px
 }
 .row{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .muted{color:var(--muted);font-size:13px}
-.big{font-size:27px;font-weight:800}
-.price{font-size:28px;font-weight:800}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.metric{
-background:#0c1727;border:1px solid var(--line);
-padding:13px;border-radius:12px
-}
-.metric small{display:block;color:var(--muted);margin-bottom:8px}
-.metric strong{font-size:20px}
-.signal{text-align:center;padding:23px 10px}
-.signal strong{font-size:38px;display:block;margin:10px}
+.price{font-size:30px;font-weight:800;margin:8px 0}
+.signal{text-align:center;padding:24px 12px}
+.signal strong{font-size:38px;display:block;margin:13px}
 .up{color:var(--green)}.down{color:var(--red)}
 .wait{color:var(--yellow)}
-.bar{height:9px;background:#27384e;border-radius:10px;overflow:hidden;margin-top:9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.metric{
+background:#0c1727;border:1px solid var(--line);
+padding:13px;border-radius:12px;min-width:0
+}
+.metric small{display:block;color:var(--muted);margin-bottom:8px}
+.metric strong{font-size:19px;overflow-wrap:anywhere}
+.bar{height:9px;background:#27384e;border-radius:10px;overflow:hidden;margin-top:12px}
 .fill{height:100%;width:0%;background:var(--green);transition:.3s}
+canvas{width:100%;height:190px;background:#0a1422;border-radius:12px}
 button{
 background:#203c5d;color:white;border:1px solid #41658d;
 padding:12px 15px;border-radius:11px;font-weight:700;
 font-size:14px;margin:5px 5px 5px 0
 }
 button.danger{background:#4b2634;border-color:#744052}
-canvas{width:100%;height:190px;background:#0a1422;border-radius:12px}
 .history{border-top:1px solid var(--line);padding:12px 0;font-size:13px}
 .history span:last-child{float:right;font-weight:800}
-footer{color:var(--muted);font-size:12px;line-height:1.7;padding:10px}
+footer{color:var(--muted);font-size:12px;line-height:1.7;padding:12px}
 </style>
 </head>
 <body>
 
 <header>
 <h1>BTC QUANT AI ELITE</h1>
-<div class="sub">CLOSING PREDICTOR · KALSHI 15 MIN</div>
-<div class="sub" id="clock">Conectando...</div>
+<div class="sub">V2 · CLOSING PREDICTOR · KALSHI 15M</div>
+<div class="sub" id="clock">Iniciando...</div>
 </header>
 
 <div class="panel">
 <div class="row">
 <span class="muted">BTC / USD · COINBASE</span>
-<span id="connection" class="wait">CONECTANDO</span>
+<strong id="connection" class="wait">CONECTANDO</strong>
 </div>
 <div class="price" id="price">--</div>
 <div class="muted" id="updated">Esperando datos...</div>
 </div>
 
 <div class="panel signal">
-<div class="muted">PREDICCIÓN DE CIERRE DEL CONTRATO</div>
+<div class="muted">PREDICCIÓN DE CIERRE · CONTRATO 15M</div>
 <strong id="signal" class="wait">ANALIZANDO</strong>
-<div id="reason" class="muted">Esperando velas cerradas</div>
-<div style="margin-top:18px" class="row">
-<span class="muted">CALIDAD DE SEÑAL</span>
+<div id="reason" class="muted">Esperando confirmaciones</div>
+<div class="row" style="margin-top:22px">
+<span class="muted">CALIDAD TÉCNICA</span>
 <strong id="confidence">--/100</strong>
 </div>
 <div class="bar"><div class="fill" id="quality"></div></div>
-<div class="muted" id="votes" style="margin-top:10px">Confirmaciones: --</div>
+<div id="votes" class="muted" style="margin-top:12px">Confirmaciones: --</div>
+<div id="fixed" class="muted" style="margin-top:7px">Predicción pendiente</div>
 </div>
 
 <div class="panel">
@@ -87,13 +87,13 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;padding:10px}
 <strong>ANÁLISIS TÉCNICO</strong>
 <span class="muted">Velas cerradas</span>
 </div>
-<div class="grid" style="margin-top:13px">
+<div class="grid" style="margin-top:14px">
 <div class="metric"><small>EMA 9</small><strong id="ema9">--</strong></div>
 <div class="metric"><small>EMA 21</small><strong id="ema21">--</strong></div>
 <div class="metric"><small>EMA 50</small><strong id="ema50">--</strong></div>
 <div class="metric"><small>RSI 14</small><strong id="rsi">--</strong></div>
 <div class="metric"><small>MACD</small><strong id="macd">--</strong></div>
-<div class="metric"><small>ATR aproximado</small><strong id="atr">--</strong></div>
+<div class="metric"><small>ATR</small><strong id="atr">--</strong></div>
 <div class="metric"><small>SOPORTE</small><strong id="support">--</strong></div>
 <div class="metric"><small>RESISTENCIA</small><strong id="resistance">--</strong></div>
 <div class="metric"><small>VOLUMEN RELATIVO</small><strong id="volume">--</strong></div>
@@ -110,13 +110,12 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;padding:10px}
 </div>
 
 <div class="panel">
-<div class="row"><strong>CONTRATO ACTUAL</strong>
-<strong id="contract">--</strong></div>
-<div class="grid" style="margin-top:13px">
-<div class="metric"><small>Precio referencia</small><strong id="reference">--</strong></div>
-<div class="metric"><small>Rango estimado</small><strong id="range">--</strong></div>
+<strong>CONTRATO ACTUAL</strong>
+<div class="grid" style="margin-top:14px">
+<div class="metric"><small>Inicio del contrato</small><strong id="contract">--</strong></div>
+<div class="metric"><small>Precio de referencia</small><strong id="reference">--</strong></div>
+<div class="metric"><small>Rango técnico estimado</small><strong id="range">--</strong></div>
 <div class="metric"><small>Tiempo restante</small><strong id="remaining">--</strong></div>
-<div class="metric"><small>Estado</small><strong id="status">--</strong></div>
 </div>
 </div>
 
@@ -126,7 +125,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;padding:10px}
 <div class="metric"><small>ACIERTOS</small><strong class="up" id="wins">0</strong></div>
 <div class="metric"><small>FALLOS</small><strong class="down" id="losses">0</strong></div>
 <div class="metric"><small>EFECTIVIDAD</small><strong id="accuracy">--</strong></div>
-<div class="metric"><small>SEÑALES RESUELTAS</small><strong id="total">0</strong></div>
+<div class="metric"><small>RESUELTAS</small><strong id="total">0</strong></div>
 </div>
 <div style="margin-top:12px">
 <button onclick="refresh()">ACTUALIZAR AHORA</button>
@@ -136,46 +135,45 @@ footer{color:var(--muted);font-size:12px;line-height:1.7;padding:10px}
 </div>
 
 <footer>
-<strong>BTC QUANT AI ELITE V1</strong><br>
-Fuente: Coinbase mediante proxy configurado.<br>
+<strong>BTC QUANT AI ELITE V2</strong><br>
+Datos: Coinbase mediante proxy configurado.<br>
 Solo señales manuales. Sin órdenes automáticas.<br>
-El sistema analiza datos cerrados y evita señales cuando los datos son insuficientes. La calidad 80/100 no equivale a un 80% de probabilidad de ganar. El precio de Coinbase puede diferir del precio de liquidación de Kalshi.
+La calidad técnica no representa una probabilidad demostrada de ganar. Las predicciones se fijan una vez por contrato. El resultado se compara con el precio de referencia del inicio del ciclo. Coinbase puede diferir del precio oficial de liquidación de Kalshi.
 </footer>
 
 <script>
 "use strict";
 
-// ===================================
+// ======================================
 // CONFIGURACIÓN
-// ===================================
+// ======================================
 
-const CFG = {
- PROXY: "https://kalshi-radar-proxy-15m.iyor-cordoba.workers.dev/candles?product_id=BTC-USD&granularity=60",
- UPDATE_MS: 30000,
- MIN_CANDLES: 100,
- MIN_QUALITY: 80,
- MIN_VOTES: 4,
- MAX_AGE_SEC: 150,
- HISTORY_KEY: "BTC_ELITE_HISTORY_V1",
- SIGNAL_KEY: "BTC_ELITE_SIGNAL_V1"
+const CFG={
+ PROXY:"https://kalshi-radar-proxy-15m.iyor-cordoba.workers.dev/candles?product_id=BTC-USD&granularity=60",
+ UPDATE_MS:20000,
+ MIN_CANDLES:100,
+ MIN_QUALITY:80,
+ MIN_VOTES:4,
+ MAX_AGE_SEC:150,
+ HISTORY_KEY:"BTC_ELITE_V2_HISTORY",
+ SIGNAL_KEY:"BTC_ELITE_V2_SIGNALS"
 };
 
-let candles = [];
-let currentSignal = null;
-let busy = false;
-let lastCycle = null;
+let candles=[];
+let busy=false;
+let currentAnalysis=null;
 
-// ===================================
+// ======================================
 // UTILIDADES
-// ===================================
+// ======================================
 
-const $ = id => document.getElementById(id);
-const fmt = n => Number(n).toLocaleString("en-US",{
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString("en-US",{
  minimumFractionDigits:2,maximumFractionDigits:2
 });
 
 function mean(a){
- return a.length ? a.reduce((x,y)=>x+y,0)/a.length : 0;
+ return a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 }
 
 function ema(values,period){
@@ -193,15 +191,16 @@ function rsi(values,period=14){
  let gains=0,losses=0;
  for(let i=values.length-period;i<values.length;i++){
  const d=values[i]-values[i-1];
- if(d>0)gains+=d;else losses-=d;
+ if(d>0)gains+=d;
+ else losses-=d;
  }
- if(losses===0)return 100;
+ if(losses===0)return gains===0?50:100;
  return 100-(100/(1+gains/losses));
 }
 
 function atr(data,period=14){
  if(data.length<period+1)return null;
- let trs=[];
+ const trs=[];
  for(let i=data.length-period;i<data.length;i++){
  const c=data[i],p=data[i-1];
  trs.push(Math.max(
@@ -214,282 +213,348 @@ function atr(data,period=14){
 }
 
 function macd(values){
- const e12=ema(values,12);
- const e26=ema(values,26);
- if(e12===null||e26===null)return null;
- return e12-e26;
+ const a=ema(values,12),b=ema(values,26);
+ return a===null||b===null?null:a-b;
 }
 
-function getHistory(){
- try{return JSON.parse(localStorage.getItem(CFG.HISTORY_KEY)||"[]")}
- catch(e){return []}
-}
-
-function saveHistory(h){
- localStorage.setItem(CFG.HISTORY_KEY,JSON.stringify(h.slice(0,100)));
-}
-
-function getCycle(ts){
+function cycleOf(ts){
  return Math.floor(ts/900)*900;
 }
 
-// ===================================
-// DESCARGA DE VELAS
-// ===================================
+function readSignals(){
+ try{
+ const x=JSON.parse(localStorage.getItem(CFG.SIGNAL_KEY)||"[]");
+ return Array.isArray(x)?x:[];
+ }catch(e){return []}
+}
+
+function saveSignals(list){
+ localStorage.setItem(CFG.SIGNAL_KEY,JSON.stringify(list.slice(-100)));
+}
+
+function readHistory(){
+ try{
+ const x=JSON.parse(localStorage.getItem(CFG.HISTORY_KEY)||"[]");
+ return Array.isArray(x)?x:[];
+ }catch(e){return []}
+}
+
+function saveHistory(list){
+ localStorage.setItem(CFG.HISTORY_KEY,JSON.stringify(list.slice(0,100)));
+}
+
+function formatTime(ts){
+ return new Date(ts*1000).toLocaleTimeString("es-US",{
+ hour:"2-digit",minute:"2-digit"
+ });
+}
+
+// ======================================
+// LECTURA DE COINBASE / PROXY
+// ======================================
 
 async function getCandles(){
  const response=await fetch(CFG.PROXY+"&_="+Date.now(),{
  cache:"no-store",
  headers:{"Accept":"application/json"}
  });
- if(!response.ok)throw Error("HTTP "+response.status);
+
+ if(!response.ok)throw Error("Proxy HTTP "+response.status);
 
  const json=await response.json();
- let raw=Array.isArray(json)?json:
+ const raw=Array.isArray(json)?json:
  json.candles||json.data||json.results;
 
- if(!Array.isArray(raw))throw Error("Formato de velas no reconocido");
+ if(!Array.isArray(raw))throw Error("Formato de velas desconocido");
 
  const result=raw.map(c=>{
+ let v;
  if(Array.isArray(c)){
- return {
+ v={
  time:Number(c[0]),low:Number(c[1]),
  high:Number(c[2]),open:Number(c[3]),
  close:Number(c[4]),volume:Number(c[5]||0)
  };
- }
- return {
+ }else{
+ v={
  time:Number(c.time),
  low:Number(c.low),high:Number(c.high),
  open:Number(c.open),close:Number(c.close),
  volume:Number(c.volume||0)
  };
+ }
+
+ if(v.time>1000000000000)v.time=Math.floor(v.time/1000);
+ return v;
  }).filter(c=>
  Number.isFinite(c.time)&&
  Number.isFinite(c.open)&&
  Number.isFinite(c.close)&&
  Number.isFinite(c.high)&&
  Number.isFinite(c.low)&&
- Number.isFinite(c.volume)
+ Number.isFinite(c.volume)&&
+ c.open>0&&c.close>0&&
+ c.high>=c.low&&c.low>0
  ).sort((a,b)=>a.time-b.time);
 
+ // Eliminar duplicados
+ const unique=[];
+ for(const c of result){
+ if(!unique.length||unique[unique.length-1].time!==c.time)
+ unique.push(c);
+ }
+
+ // Solo velas completamente cerradas
  const now=Math.floor(Date.now()/1000);
- // Excluir vela que todavía está abierta
- return result.filter(c=>c.time+60<=now);
+ return unique.filter(c=>c.time+60<=now);
 }
 
-// ===================================
-// ANÁLISIS
-// ===================================
+// ======================================
+// ANÁLISIS INTELIGENTE
+// ======================================
 
 function analyze(data){
- if(data.length<CFG.MIN_CANDLES)throw Error("Faltan velas");
+ if(data.length<CFG.MIN_CANDLES)
+ throw Error("Faltan velas para analizar");
 
  const closes=data.map(c=>c.close);
  const last=data[data.length-1];
+ const age=Date.now()/1000-(last.time+60);
+
+ if(age<0||age>CFG.MAX_AGE_SEC)
+ throw Error("Velas atrasadas");
+
  const e9=ema(closes,9);
  const e21=ema(closes,21);
  const e50=ema(closes,50);
  const rv=rsi(closes);
  const mc=macd(closes);
+ const previousMacd=macd(closes.slice(0,-1));
  const at=atr(data);
 
- if([e9,e21,e50,rv,mc,at].some(x=>x===null||!Number.isFinite(x)))
+ if([e9,e21,e50,rv,mc,previousMacd,at].some(
+ x=>x===null||!Number.isFinite(x)))
  throw Error("Indicadores incompletos");
 
  const recent=data.slice(-20);
  const support=Math.min(...recent.map(c=>c.low));
  const resistance=Math.max(...recent.map(c=>c.high));
 
- const volumes=data.slice(-21,-1).map(c=>c.volume);
- const averageVolume=mean(volumes);
- const relativeVolume=averageVolume>0?
+ const volumeHistory=data.slice(-21,-1).map(c=>c.volume);
+ const averageVolume=mean(volumeHistory);
+ const relativeVolume=averageVolume>0&&last.volume>0?
  last.volume/averageVolume:null;
 
  const momentum=closes[closes.length-1]-
  closes[closes.length-6];
 
- const previousMacd=macd(closes.slice(0,-1));
- const macdRising=previousMacd!==null&&mc>previousMacd;
-
  let up=0,down=0;
- const checks=[];
+ const details=[];
 
- function vote(condition,direction,name){
- if(condition){
- if(direction==="UP")up++;
- else down++;
- checks.push(name);
+ function vote(condition,name){
+ if(condition==="UP"){
+ up++;details.push(name+": UP");
+ }else if(condition==="DOWN"){
+ down++;details.push(name+": DOWN");
+ }else{
+ details.push(name+": NEUTRAL");
  }
  }
 
- vote(e9>e21&&e21>e50,"UP","EMA alcistas");
- vote(e9<e21&&e21<e50,"DOWN","EMA bajistas");
+ // 1. Tendencia de medias
+ if(e9>e21&&e21>e50)vote("UP","EMA");
+ else if(e9<e21&&e21<e50)vote("DOWN","EMA");
+ else vote("WAIT","EMA");
 
- vote(rv>53&&rv<75,"UP","RSI positivo");
- vote(rv<47&&rv>25,"DOWN","RSI negativo");
+ // 2. RSI: sobrecompra/sobreventa no invierten la dirección automáticamente
+ if(rv>=52&&rv<=78)vote("UP","RSI");
+ else if(rv>=22&&rv<=48)vote("DOWN","RSI");
+ else vote("WAIT","RSI");
 
- vote(mc>0&&macdRising,"UP","MACD positivo");
- vote(mc<0&&!macdRising,"DOWN","MACD negativo");
+ // 3. MACD y cambio de momentum
+ if(mc>0&&mc>=previousMacd)vote("UP","MACD");
+ else if(mc<0&&mc<=previousMacd)vote("DOWN","MACD");
+ else vote("WAIT","MACD");
 
- vote(momentum>0,"UP","Momentum positivo");
- vote(momentum<0,"DOWN","Momentum negativo");
+ // 4. Momentum de cinco velas
+ if(momentum>0)vote("UP","MOMENTUM");
+ else if(momentum<0)vote("DOWN","MOMENTUM");
+ else vote("WAIT","MOMENTUM");
 
- vote(last.close>e9,"UP","Precio sobre EMA9");
- vote(last.close<e9,"DOWN","Precio bajo EMA9");
-
- // Filtro de datos y volatilidad
- const age=Date.now()/1000-(last.time+60);
- if(age>CFG.MAX_AGE_SEC)throw Error("Velas atrasadas");
- if(!at||at<=0)throw Error("ATR inválido");
+ // 5. Precio respecto a EMA 9
+ if(last.close>e9)vote("UP","PRECIO/EMA9");
+ else if(last.close<e9)vote("DOWN","PRECIO/EMA9");
+ else vote("WAIT","PRECIO/EMA9");
 
  const direction=up>down?"UP":down>up?"DOWN":"WAIT";
  const votes=Math.max(up,down);
- const totalVotes=up+down;
 
- // Calidad interna: no es probabilidad de éxito
- const agreement=totalVotes?votes/totalVotes:0;
- const separation=Math.abs(up-down);
- const quality=Math.round(
- 100*Math.min(1,(votes/6)*0.75+agreement*0.25)*
- Math.min(1,separation/3)
- );
+ // 4 de 5 = 86; 5 de 5 = 92
+ const quality=votes>=4?Math.min(92,62+votes*6):votes*15;
 
- // Evitar operar cerca de un obstáculo importante
- const distanceSupport=last.close-support;
- const distanceResistance=resistance-last.close;
- const nearResistance=direction==="UP"&&distanceResistance<at*0.65;
- const nearSupport=direction==="DOWN"&&distanceSupport<at*0.65;
+ // Evitar comprar justo debajo de resistencia
+ // o vender justo encima de soporte.
+ const nearResistance=direction==="UP"&&
+ resistance-last.close<at*.35;
+
+ const nearSupport=direction==="DOWN"&&
+ last.close-support<at*.35;
+
+ // Evitar perseguir movimientos extremos
+ const extreme=direction==="UP"&&rv>82||
+ direction==="DOWN"&&rv<18;
 
  const valid=
  direction!=="WAIT"&&
  votes>=CFG.MIN_VOTES&&
  quality>=CFG.MIN_QUALITY&&
- !nearResistance&&!nearSupport;
+ !nearResistance&&
+ !nearSupport&&
+ !extreme;
 
- return {
+ let reason="Confirmaciones insuficientes";
+ if(nearResistance)reason="Precio demasiado cerca de resistencia";
+ if(nearSupport)reason="Precio demasiado cerca de soporte";
+ if(extreme)reason="Momentum extremo: evitar perseguir precio";
+ if(valid)reason="Confirmación técnica suficiente";
+
+ return{
  direction:valid?direction:"WAIT",
- quality,votes,up,down,
+ rawDirection:direction,
+ valid,quality,votes,up,down,
  e9,e21,e50,rv,mc,at,
  support,resistance,
  relativeVolume,momentum,
  price:last.close,
  rangeLow:last.close-at,
  rangeHigh:last.close+at,
- age,valid,checks,
- time:last.time
+ age,time:last.time,reason,details
  };
 }
 
-// ===================================
-// CICLO Y PREDICCIÓN FIJA
-// ===================================
+// ======================================
+// REFERENCIA REAL DEL CICLO
+// ======================================
 
-function getStoredSignal(){
- try{return JSON.parse(localStorage.getItem(CFG.SIGNAL_KEY)||"null")}
- catch(e){return null}
+function getOpeningCandle(cycle){
+ return candles.find(c=>c.time===cycle)||null;
 }
 
-function storeSignal(s){
- localStorage.setItem(CFG.SIGNAL_KEY,JSON.stringify(s));
+function getClosingCandle(cycle){
+ return candles.find(c=>c.time===cycle+840)||null;
 }
 
-function updateCycle(a){
- const now=Math.floor(Date.now()/1000);
- const cycle=getCycle(now);
- const end=cycle+900;
+// ======================================
+// UNA SEÑAL FIJA POR CONTRATO
+// ======================================
 
- $("contract").textContent=
- new Date(cycle*1000).toLocaleTimeString("es-US",{hour:"2-digit",minute:"2-digit"});
+function createSignal(a,cycle){
+ const list=readSignals();
 
- $("remaining").textContent=Math.max(0,end-now)+" s";
+ if(list.some(s=>s.cycle===cycle))return;
 
- const stored=getStoredSignal();
+ const opening=getOpeningCandle(cycle);
+ if(!opening)return;
 
- // No modificar una predicción ya emitida en el ciclo
- if(stored&&stored.cycle===cycle){
- currentSignal=stored;
- }else{
- currentSignal=null;
-
- // Esperar al menos 2 minutos del ciclo
- const minute=(now-cycle)/60;
- if(minute>=2&&minute<=9.5&&a.valid){
- currentSignal={
+ const signal={
  cycle,
  direction:a.direction,
  quality:a.quality,
  votes:a.votes,
- reference:a.price,
+ reference:opening.open,
+ referenceTime:opening.time,
+ predictedPrice:a.price,
  rangeLow:a.rangeLow,
  rangeHigh:a.rangeHigh,
- created:now,
+ created:Math.floor(Date.now()/1000),
  resolved:false
  };
- storeSignal(currentSignal);
- }
+
+ list.push(signal);
+ saveSignals(list);
+}
+
+function resolveSignals(){
+ const list=readSignals();
+ let changed=false;
+ const now=Math.floor(Date.now()/1000);
+
+ for(const s of list){
+ if(s.resolved||now<s.cycle+900)continue;
+
+ const closing=getClosingCandle(s.cycle);
+ if(!closing)continue;
+
+ const finalPrice=closing.close;
+ const result=finalPrice>s.reference?"UP":
+ finalPrice<s.reference?"DOWN":"TIE";
+
+ s.resolved=true;
+ s.closedPrice=finalPrice;
+ s.result=result;
+ s.correct=result==="TIE"?null:result===s.direction;
+ s.resolvedAt=now;
+ changed=true;
  }
 
- if(currentSignal){
- $("signal").textContent=currentSignal.direction;
- $("signal").className=currentSignal.direction==="UP"?"up":"down";
- $("confidence").textContent=currentSignal.quality+"/100";
- $("quality").style.width=currentSignal.quality+"%";
- $("votes").textContent="Confirmaciones: "+currentSignal.votes;
- $("reference").textContent="$"+fmt(currentSignal.reference);
- $("range").textContent=
- "$"+fmt(currentSignal.rangeLow)+" – $"+fmt(currentSignal.rangeHigh);
- $("status").textContent="FIJA";
- $("reason").textContent="Predicción fijada para este contrato";
+ if(changed)saveSignals(list);
+}
+
+// ======================================
+// MOSTRAR SEÑAL DEL CONTRATO
+// ======================================
+
+function updateSignal(a){
+ const now=Math.floor(Date.now()/1000);
+ const cycle=cycleOf(now);
+ const end=cycle+900;
+ const elapsed=(now-cycle)/60;
+ const list=readSignals();
+
+ let signal=list.find(s=>s.cycle===cycle);
+
+ // Crear solo durante la ventana de análisis
+ if(!signal&&elapsed>=2&&elapsed<=9.5&&a.valid){
+ createSignal(a,cycle);
+ signal=readSignals().find(s=>s.cycle===cycle);
+ }
+
+ $("contract").textContent=formatTime(cycle);
+ $("remaining").textContent=Math.max(0,end-now)+" segundos";
+
+ if(signal){
+ $("signal").textContent=signal.direction;
+ $("signal").className=signal.direction==="UP"?"up":"down";
+ $("confidence").textContent=signal.quality+"/100";
+ $("quality").style.width=signal.quality+"%";
+ $("votes").textContent="Confirmaciones: "+signal.votes+"/5";
+ $("fixed").textContent="DECISIÓN FIJA · "+formatTime(signal.created);
+ $("reason").textContent="Referencia inicial: $"+fmt(signal.reference);
+ $("reference").textContent="$"+fmt(signal.reference);
+ $("range").textContent="$"+fmt(signal.rangeLow)+
+ " – $"+fmt(signal.rangeHigh);
  }else{
  $("signal").textContent="NO OPERAR";
  $("signal").className="wait";
  $("confidence").textContent="--/100";
  $("quality").style.width="0%";
- $("votes").textContent="No hay confirmación suficiente";
- $("reference").textContent="--";
- $("range").textContent="--";
- $("status").textContent="ESPERANDO";
- $("reason").textContent="Filtros estrictos: esperando señal válida";
+ $("votes").textContent="Confirmaciones actuales: "+
+ a.votes+"/5";
+ $("fixed").textContent=elapsed>9.5?
+ "Ventana de señal cerrada":
+ elapsed<2?"Esperando ventana de análisis":
+ "Esperando una oportunidad válida";
+ $("reason").textContent=a.reason;
+ $("reference").textContent=
+ getOpeningCandle(cycle)?"$"+fmt(getOpeningCandle(cycle).open):"Esperando apertura";
+ $("range").textContent=
+ "$"+fmt(a.rangeLow)+" – $"+fmt(a.rangeHigh);
  }
 }
 
-// ===================================
-// RESOLUCIÓN DEL CONTRATO
-// ===================================
-
-function resolveSignals(currentPrice){
- let h=getHistory();
- let changed=false;
- const now=Math.floor(Date.now()/1000);
-
- if(currentSignal&&!currentSignal.resolved&&
- now>=currentSignal.cycle+900){
-
- const result=currentPrice>currentSignal.reference?"UP":
- currentPrice<currentSignal.reference?"DOWN":"TIE";
-
- const outcome={
- ...currentSignal,
- resolved:true,
- result,
- correct:result===currentSignal.direction,
- closedPrice:currentPrice
- };
-
- h.unshift(outcome);
- saveHistory(h);
- currentSignal=null;
- localStorage.removeItem(CFG.SIGNAL_KEY);
- changed=true;
- }
-
- renderHistory();
-}
-
-// ===================================
+// ======================================
 // INTERFAZ
-// ===================================
+// ======================================
 
 function render(a){
  $("price").textContent="$"+fmt(a.price);
@@ -501,32 +566,33 @@ function render(a){
  $("atr").textContent="$"+fmt(a.at);
  $("support").textContent="$"+fmt(a.support);
  $("resistance").textContent="$"+fmt(a.resistance);
+
  $("volume").textContent=a.relativeVolume===null?
  "N/D":a.relativeVolume.toFixed(2)+"x";
- $("trend").textContent=a.e9>a.e21?"ALCISTA":
- a.e9<a.e21?"BAJISTA":"LATERAL";
+
+ $("trend").textContent=
+ a.e9>a.e21&&a.e21>a.e50?"ALCISTA":
+ a.e9< a.e21&&a.e21<a.e50?"BAJISTA":"MIXTA";
 
  $("candleCount").textContent=candles.length+" velas";
  $("updated").textContent="Última vela cerrada: "+
- new Date(a.time*1000).toLocaleTimeString();
+ formatTime(a.time);
 
  $("connection").textContent="ONLINE";
  $("connection").className="up";
-
- $("reason").textContent=a.valid?
- "Confirmaciones técnicas suficientes":
- "Sin señal: "+a.up+" UP / "+a.down+" DOWN";
+ $("clock").textContent=new Date().toLocaleString();
 
  drawChart(candles);
- updateCycle(a);
- resolveSignals(a.price);
- $("clock").textContent=new Date().toLocaleString();
+ resolveSignals();
+ updateSignal(a);
+ renderHistory();
 }
 
 function drawChart(data){
  const canvas=$("chart"),ctx=canvas.getContext("2d");
  const w=canvas.width,h=canvas.height;
  ctx.clearRect(0,0,w,h);
+
  const d=data.slice(-65);
  if(d.length<2)return;
 
@@ -536,19 +602,22 @@ function drawChart(data){
 
  for(let j=1;j<4;j++){
  ctx.strokeStyle="#26374c";
- ctx.beginPath();ctx.moveTo(0,j*h/4);
- ctx.lineTo(w,j*h/4);ctx.stroke();
+ ctx.beginPath();
+ ctx.moveTo(0,j*h/4);
+ ctx.lineTo(w,j*h/4);
+ ctx.stroke();
  }
 
  const step=w/d.length;
  d.forEach((c,i)=>{
  const x=i*step+step/2;
  const y=v=>h-((v-min)/range)*(h-15)-7;
- const up=c.close>=c.open;
- ctx.strokeStyle=up?"#13d6a0":"#ff6075";
- ctx.fillStyle=ctx.strokeStyle;
+ const color=c.close>=c.open?"#13d6a0":"#ff6075";
+ ctx.strokeStyle=color;
+ ctx.fillStyle=color;
  ctx.beginPath();
- ctx.moveTo(x,y(c.high));ctx.lineTo(x,y(c.low));
+ ctx.moveTo(x,y(c.high));
+ ctx.lineTo(x,y(c.low));
  ctx.stroke();
  const top=Math.min(y(c.open),y(c.close));
  const height=Math.max(2,Math.abs(y(c.open)-y(c.close)));
@@ -556,42 +625,46 @@ function drawChart(data){
  });
 }
 
+// ======================================
+// HISTORIAL
+// ======================================
+
 function renderHistory(){
- const h=getHistory();
- const resolved=h.filter(x=>x.resolved&&x.result!=="TIE");
- const wins=resolved.filter(x=>x.correct).length;
- const losses=resolved.filter(x=>!x.correct).length;
- const total=resolved.length;
+ const list=readSignals();
+ const resolved=list.filter(s=>s.resolved&&s.result!=="TIE");
+ const wins=resolved.filter(s=>s.correct).length;
+ const losses=resolved.filter(s=>!s.correct).length;
 
  $("wins").textContent=wins;
  $("losses").textContent=losses;
- $("total").textContent=total;
- $("accuracy").textContent=total?
- (wins/total*100).toFixed(1)+"%":"--";
+ $("total").textContent=resolved.length;
+ $("accuracy").textContent=resolved.length?
+ (wins/resolved.length*100).toFixed(1)+"%":"--";
 
- $("history").innerHTML=h.slice(0,15).map(x=>{
- const time=new Date(x.cycle*1000).toLocaleTimeString("es-US",{
- hour:"2-digit",minute:"2-digit"
- });
- const result=x.result==="TIE"?"EMPATE":
- x.correct?"ACIERTO":"FALLO";
- const color=x.result==="TIE"?"wait":x.correct?"up":"down";
+ $("history").innerHTML=list.slice().reverse().slice(0,20).map(s=>{
+ let result="PENDIENTE",color="wait";
+ if(s.resolved){
+ if(s.result==="TIE"){result="EMPATE";color="wait"}
+ else if(s.correct){result="ACIERTO";color="up"}
+ else{result="FALLO";color="down"}
+ }
  return `<div class="history">
- ${time} · ${x.direction}
+ ${formatTime(s.cycle)} · ${s.direction}
  <span class="${color}">${result}</span>
  </div>`;
- }).join("")||'<div class="muted">Sin resultados todavía</div>';
+ }).join("")||'<div class="muted">Todavía no hay señales registradas.</div>';
 }
 
 function clearHistory(){
- if(!confirm("¿Borrar todo el historial?"))return;
+ if(!confirm("¿Borrar todas las señales y resultados?"))return;
  localStorage.removeItem(CFG.HISTORY_KEY);
+ localStorage.removeItem(CFG.SIGNAL_KEY);
  renderHistory();
 }
 
-// ===================================
+// ======================================
 // ACTUALIZACIÓN
-// ===================================
+// ======================================
 
 async function refresh(){
  if(busy)return;
@@ -601,6 +674,7 @@ async function refresh(){
  try{
  candles=await getCandles();
  const a=analyze(candles);
+ currentAnalysis=a;
  render(a);
  }catch(e){
  $("connection").textContent="ERROR";
@@ -608,8 +682,8 @@ async function refresh(){
  $("signal").textContent="NO OPERAR";
  $("signal").className="wait";
  $("reason").textContent=e.message;
- $("status").textContent="DATOS NO VÁLIDOS";
- console.error(e);
+ $("fixed").textContent="Esperando datos válidos";
+ console.error("BTC ELITE V2:",e);
  }finally{
  busy=false;
  }
