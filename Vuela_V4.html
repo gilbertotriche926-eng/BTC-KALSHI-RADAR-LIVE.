@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080f1a">
+<title>BTC QUANT AI ELITE V4 · 15M</title>
+<style>
+:root{color-scheme:dark;--bg:#080f1a;--panel:#111d2d;--panel2:#0b1523;--line:#263a52;--muted:#91a5bd;--txt:#edf4ff;--green:#19d6a0;--red:#ff647b;--gold:#f4c76b;--blue:#6caeff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:16px;max-width:920px;margin:auto}
+header{padding:12px 2px 18px}h1{font-size:23px;margin:0 0 6px;letter-spacing:.3px}.sub{color:var(--muted);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted)}.small{font-size:12px}.price{font-size:27px;font-weight:800}.signal{font-size:31px;font-weight:900;letter-spacing:.5px;margin:5px 0}.up{color:var(--green)}.down{color:var(--red)}.wait{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.metric{background:var(--panel2);padding:12px;border-radius:12px;border:1px solid #1c2e43;min-width:0}.metric b{display:block;font-size:18px;margin-top:5px;overflow-wrap:anywhere}.section{font-size:12px;letter-spacing:1.2px;color:var(--muted);margin-bottom:12px}
+button{border:1px solid #3c5a7a;background:#203a57;color:white;border-radius:12px;padding:13px 16px;font-size:14px;font-weight:700}button.danger{background:#351f2b;border-color:#704052}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bar{height:8px;background:#26374c;border-radius:9px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:var(--blue);width:0;transition:width .2s}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:11px 3px;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right}
+.notice{font-size:12px;line-height:1.6;color:var(--muted);padding:4px 2px 18px}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:11px;color:var(--muted);white-space:nowrap}
+.status{font-size:13px;line-height:1.5;color:var(--muted);margin-top:10px}.good{color:var(--green)}.bad{color:var(--red)}.engine{border-left:3px solid var(--blue)}.highlight{font-size:13px;line-height:1.5}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><div><h1>BTC QUANT AI ELITE V4</h1><div class="sub">Doble motor predictor · contratos BTC de 15 minutos</div></div><span class="pill">SOLO SEÑALES MANUALES</span></div>
+</header>
+
+<div class="card">
+  <div class="row"><span class="section">PRECIO BTC · COINBASE</span><span id="connection" class="pill">CONECTANDO</span></div>
+  <div class="row"><div><div class="muted small">Precio actual</div><div class="price" id="price">--</div></div><div style="text-align:right"><div class="muted small">Cambio del contrato</div><div class="price" id="change">--</div></div></div>
+  <div class="status" id="contract">Contrato actual: esperando datos…</div>
+</div>
+
+<div class="card">
+  <div class="row"><span class="section">PREDICCIÓN DE CIERRE 15M</span><span id="window" class="pill">ESPERANDO</span></div>
+  <div id="signal" class="signal wait">ANALIZANDO…</div>
+  <div id="reason" class="status">Los dos motores están comprobando tendencia, volumen y calidad de datos.</div>
+  <div class="grid" style="margin-top:15px">
+    <div class="metric"><span class="muted small">Puntuación interna</span><b id="confidence">--</b></div>
+    <div class="metric"><span class="muted small">Confirmaciones técnicas</span><b id="votes">--</b></div>
+    <div class="metric"><span class="muted small">ATR 1M</span><b id="atr">--</b></div>
+    <div class="metric"><span class="muted small">Volumen relativo 1M</span><b id="volume">--</b></div>
+  </div>
+  <div class="bar"><span id="confidenceBar"></span></div>
+  <div class="status" id="range">Rango orientativo de cierre: --</div>
+  <div class="status" id="projection">Proyección de cierre: --</div>
+</div>
+
+<div class="card">
+  <div class="section">DOS MOTORES INDEPENDIENTES</div>
+  <div class="grid">
+    <div class="metric engine"><span class="muted small">Motor 1 · Tendencia</span><b id="engine1">--</b><div class="status" id="engine1detail">EMA, RSI, MACD y estructura</div></div>
+    <div class="metric engine"><span class="muted small">Motor 2 · Cierre probable</span><b id="engine2">--</b><div class="status" id="engine2detail">Momentum, posición y proyección</div></div>
+  </div>
+  <div class="status" id="agreement">Coincidencia: esperando análisis.</div>
+</div>
+
+<div class="card">
+  <div class="section">LECTURA TÉCNICA</div>
+  <div class="grid">
+    <div class="metric"><span class="muted small">EMA 9 / 21 · 1M</span><b id="ema1">--</b></div>
+    <div class="metric"><span class="muted small">EMA 9 / 21 · 5M</span><b id="ema5">--</b></div>
+    <div class="metric"><span class="muted small">EMA 9 / 21 · 15M</span><b id="ema15">--</b></div>
+    <div class="metric"><span class="muted small">RSI · 1M / 5M</span><b id="rsi">--</b></div>
+    <div class="metric"><span class="muted small">MACD · 1M</span><b id="macd">--</b></div>
+    <div class="metric"><span class="muted small">Estructura 5M</span><b id="structure">--</b></div>
+    <div class="metric"><span class="muted small">Soporte aproximado</span><b id="support">--</b></div>
+    <div class="metric"><span class="muted small">Resistencia aproximada</span><b id="resistance">--</b></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="section">REGISTRO DE RESULTADOS</div>
+  <div class="grid">
+    <div class="metric"><span class="muted small">Aciertos</span><b class="up" id="wins">0</b></div>
+    <div class="metric"><span class="muted small">Fallos</span><b class="down" id="losses">0</b></div>
+    <div class="metric"><span class="muted small">Efectividad</span><b id="accuracy">--</b></div>
+    <div class="metric"><span class="muted small">Señales evaluadas</span><b id="total">0</b></div>
+  </div>
+  <div class="buttons"><button onclick="refreshNow()">Actualizar ahora</button><button class="danger" onclick="clearHistory()">Borrar historial</button></div>
+  <div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Contrato</th><th>Señal</th><th>Resultado</th></tr></thead><tbody id="history"><tr><td colspan="3" class="muted">Todavía no hay resultados.</td></tr></tbody></table></div>
+</div>
+<div class="notice">
+  Datos de Coinbase Exchange. El sistema utiliza velas cerradas y dos motores de análisis. Espera a que haya datos suficientes antes de fijar la decisión; si no existe coincidencia fuerte al terminar la ventana, registra NO OPERAR. La puntuación es interna y no representa una probabilidad ni garantiza el resultado. Coinbase puede diferir del índice o regla oficial de liquidación de Kalshi. Sin órdenes automáticas.
+</div>
+
+<script>
+"use strict";
+const API="https://api.exchange.coinbase.com";
+const HISTORY_KEY="btc_quant_elite_v4_history";
+const SIGNAL_KEY="btc_quant_elite_v4_signals";
+const REFRESH_MS=30000, PERIOD=900;
+const MIN_SCORE=80, MIN_VOTES=5, MIN_VOLUME=0.65;
+const WINDOW_START=2, WINDOW_END=9.5;
+let busy=false;
+
+const $=id=>document.getElementById(id);
+const fmt=n=>Number.isFinite(n)?n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"--";
+const money=n=>Number.isFinite(n)?"$"+fmt(n):"--";
+const pct=n=>Number.isFinite(n)?n.toFixed(1)+"%":"--";
+function getJSON(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){console.warn("No se pudo guardar",e)}}
+function contractStart(now=Math.floor(Date.now()/1000)){return Math.floor(now/PERIOD)*PERIOD}
+function labelTime(sec){return new Date(sec*1000).toLocaleTimeString("es-US",{hour:"numeric",minute:"2-digit"})}
+async function fetchJSON(url){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  try{const r=await fetch(url,{signal:controller.signal,headers:{"Accept":"application/json"}});
+    if(!r.ok)throw new Error("Coinbase HTTP "+r.status);
+    return await r.json();
+  }finally{clearTimeout(timer)}
+}
+async function fetchCandles(g){
+  const j=await fetchJSON(`${API}/products/BTC-USD/candles?granularity=${g}`);
+  if(!Array.isArray(j))throw new Error("Respuesta de velas inválida");
+  return j.map(x=>({t:+x[0],low:+x[1],high:+x[2],open:+x[3],close:+x[4],vol:+x[5]})).sort((a,b)=>a.t-b.t);
+}
+async function fetchTicker(){const j=await fetchJSON(`${API}/products/BTC-USD/ticker`);return +j.price}
+function closed(rows,g,now){return rows.filter(c=>c.t+g<=now)}
+function ema(v,p){if(v.length<p)return NaN;const k=2/(p+1);let x=v.slice(0,p).reduce((a,b)=>a+b,0)/p;for(let i=p;i<v.length;i++)x=v[i]*k+x*(1-k);return x}
+function rsi(v,p=14){if(v.length<=p)return NaN;let gain=0,loss=0;for(let i=v.length-p;i<v.length;i++){const d=v[i]-v[i-1];if(d>0)gain+=d;else loss-=d}if(loss===0)return 100;return 100-100/(1+gain/loss)}
+function macd(v){
+  const line=ema(v,12)-ema(v,26),arr=[];
+  for(let i=26;i<=v.length;i++)arr.push(ema(v.slice(0,i),12)-ema(v.slice(0,i),26));
+  const sig=ema(arr,9);return {line,signal:sig,hist:line-sig};
+}
+function atr(c,p=14){if(c.length<p+1)return NaN;let sum=0;for(let i=c.length-p;i<c.length;i++){const x=c[i],prev=c[i-1].close;sum+=Math.max(x.high-x.low,Math.abs(x.high-prev),Math.abs(x.low-prev))}return sum/p}
+function relativeVolume(c){
+  if(c.length<21)return NaN;
+  const prev=c.slice(-21,-1).map(x=>x.vol).filter(Number.isFinite);
+  if(prev.length<15)return NaN;
+  const avg=prev.reduce((a,b)=>a+b,0)/prev.length;
+  return avg>0?c[c.length-1].vol/avg:NaN;
+}
+function structure(c){
+  if(c.length<12)return "SIN DATOS";
+  const a=c.slice(-6),b=c.slice(-12,-6);
+  const ah=Math.max(...a.map(x=>x.high)),bh=Math.max(...b.map(x=>x.high));
+  const al=Math.min(...a.map(x=>x.low)),bl=Math.min(...b.map(x=>x.low));
+  if(ah>bh&&al>bl)return "MÁX/MÍN ASC.";
+  if(ah<bh&&al<bl)return "MÁX/MÍN DESC.";
+  return "LATERAL / MIXTA";
+}
+function analyze(c1,c5,c15,price,open){
+  const v1=c1.map(x=>x.close),v5=c5.map(x=>x.close),v15=c15.map(x=>x.close);
+  const e91=ema(v1,9),e211=ema(v1,21),e501=ema(v1,50);
+  const e95=ema(v5,9),e215=ema(v5,21),e915=ema(v15,9),e2115=ema(v15,21);
+  const r1=rsi(v1),r5=rsi(v5),m=macd(v1),a=atr(c1),vol=relativeVolume(c1),st=structure(c5);
+  const votes=[
+    {name:"EMA 9/21 1M",dir:e91>e211?1:-1,w:1.2},
+    {name:"EMA 9/50 1M",dir:e91>e501?1:-1,w:.8},
+    {name:"EMA 9/21 5M",dir:e95>e215?1:-1,w:1.4},
+    {name:"EMA 9/21 15M",dir:e915>e2115?1:-1,w:1.5},
+    {name:"RSI 1M",dir:r1>53?1:r1<47?-1:0,w:.7},
+    {name:"RSI 5M",dir:r5>53?1:r5<47?-1:0,w:.9},
+    {name:"MACD",dir:m.hist>0?1:m.hist<0?-1:0,w:1.1},
+    {name:"Estructura",dir:st==="MÁX/MÍN ASC."?1:st==="MÁX/MÍN DESC."?-1:0,w:1.2}
+  ];
+  const total=votes.reduce((s,x)=>s+x.w,0),signed=votes.reduce((s,x)=>s+x.dir*x.w,0);
+  const direction=signed>0?"UP":signed<0?"DOWN":"NO OPERAR";
+  const strength=Math.abs(signed)/total;
+  const confidence=Math.min(94,Math.round(50+strength*44));
+  const agree=votes.filter(x=>x.dir!==0&&Math.sign(x.dir)===Math.sign(signed)).length;
+  // Motor 2 projects a modest continuation/reversion estimate from closed-candle momentum.
+  const mom1=v1.length>=4?(v1.at(-1)-v1.at(-4))/3:0;
+  const mom5=v5.length>=4?(v5.at(-1)-v5.at(-4))/3:0;
+  const drift=(mom1*.55+mom5*.45)*Math.max(1,Math.min(8,15));
+  const projected=price+drift;
+  const closeDirection=projected>open?"UP":projected<open?"DOWN":"NO OPERAR";
+  const distance=Math.abs(projected-open);
+  const meaningful=Number.isFinite(a)&&distance>Math.max(a*.12,1);
+  const engine2=meaningful?closeDirection:"NO OPERAR";
+  const support=Math.min(...c5.slice(-20).map(x=>x.low));
+  const resistance=Math.max(...c5.slice(-20).map(x=>x.high));
+  return {direction,confidence,votes:agree,voteCount:votes.filter(x=>x.dir!==0).length,e91,e211,e95,e215,e915,e2115,r1,r5,m,a,vol,st,support,resistance,engine2,projected,strength};
+}
+function readSignals(){return getJSON(SIGNAL_KEY,{})}
+function writeSignal(id,s){const all=readSignals();all[id]=s;saveJSON(SIGNAL_KEY,all)}
+function getHistory(){return getJSON(HISTORY_KEY,[])}
+function addPending(id,signal,start,open,confidence){
+  const h=getHistory();if(h.some(x=>x.id===id))return;
+  h.push({id,start,signal,open,confidence,result:signal==="NO OPERAR"?"NO OPERAR":"PENDIENTE"});saveJSON(HISTORY_KEY,h);
+}
+function settleContracts(c15){
+  const h=getHistory(),now=Math.floor(Date.now()/1000);let changed=false;
+  for(const x of h){
+    if(x.result!=="PENDIENTE"||now<x.start+PERIOD)continue;
+    const candle=c15.find(c=>c.t===x.start);if(!candle)continue;
+    const close=candle.close;
+    x.close=close;
+    x.result=close===x.open?"EMPATE":(x.signal==="UP"?(close>x.open?"ACIERTO":"FALLO"):(close<x.open?"ACIERTO":"FALLO"));
+    changed=true;
+  }
+  if(changed)saveJSON(HISTORY_KEY,h);
+}
+function updateHistoryUI(){
+  const h=getHistory(),ev=h.filter(x=>x.result==="ACIERTO"||x.result==="FALLO");
+  const wins=ev.filter(x=>x.result==="ACIERTO").length,loss=ev.length-wins;
+  $("wins").textContent=wins;$("losses").textContent=loss;$("total").textContent=ev.length;
+  $("accuracy").textContent=ev.length?pct(wins/ev.length*100):"--";
+  $("history").innerHTML=h.length?h.slice().reverse().slice(0,15).map(x=>`<tr><td>${labelTime(x.start)}</td><td>${x.signal}</td><td class="${x.result==="ACIERTO"?"good":x.result==="FALLO"?"bad":"muted"}">${x.result||"PENDIENTE"}</td></tr>`).join(""):'<tr><td colspan="3" class="muted">Todavía no hay resultados.</td></tr>';
+}
+function clearHistory(){if(confirm("¿Borrar el historial y las señales guardadas?")){localStorage.removeItem(HISTORY_KEY);localStorage.removeItem(SIGNAL_KEY);updateHistoryUI();$("reason").textContent="Historial borrado."}}
+function setSignal(s,why,range,projection){
+  $("signal").textContent=s;$("signal").className="signal "+(s==="UP"?"up":s==="DOWN"?"down":"wait");
+  $("reason").textContent=why;$("range").textContent=range;$("projection").textContent=projection||"Proyección de cierre: --";
+}
+async function refreshNow(){
+  if(busy)return;busy=true;$("connection").textContent="ACTUALIZANDO";
+  try{
+    const now=Math.floor(Date.now()/1000);
+    const [raw1,raw5,raw15,price]=await Promise.all([fetchCandles(60),fetchCandles(300),fetchCandles(900),fetchTicker()]);
+    const c1=closed(raw1,60,now),c5=closed(raw5,300,now),c15=closed(raw15,900,now);
+    if(c1.length<60||c5.length<50||c15.length<30)throw new Error("No hay suficientes velas cerradas para un análisis fiable.");
+    const start=contractStart(now),current15=raw15.find(c=>c.t===start);
+    if(!current15)throw new Error("Coinbase todavía no entregó la vela de apertura del contrato actual.");
+    const open=current15.open,elapsed=(now-start)/60,remaining=15-elapsed;
+    $("price").textContent=money(price);$("change").textContent=(price-open>=0?"+":"")+money(price-open);
+    $("change").className="price "+(price>=open?"up":"down");
+    $("contract").textContent=`Contrato ${labelTime(start)} – ${labelTime(start+PERIOD)} · Apertura ${money(open)} · Faltan ${remaining.toFixed(1)} min`;
+    $("window").textContent=elapsed<WINDOW_START?"ESPERANDO DATOS":elapsed<=WINDOW_END?"VENTANA DE ANÁLISIS":"VENTANA CERRADA";
+    const m=analyze(c1,c5,c15,price,open);
+    $("ema1").textContent=`${fmt(m.e91)} / ${fmt(m.e211)}`;$("ema5").textContent=`${fmt(m.e95)} / ${fmt(m.e215)}`;
+    $("ema15").textContent=`${fmt(m.e915)} / ${fmt(m.e2115)}`;$("rsi").textContent=`${m.r1.toFixed(1)} / ${m.r5.toFixed(1)}`;
+    $("macd").textContent=fmt(m.m.hist);$("structure").textContent=m.st;
+    $("support").textContent=money(m.support);$("resistance").textContent=money(m.resistance);
+    $("confidence").textContent=m.confidence+" / 100";$("votes").textContent=m.votes+" confirmaciones";
+    $("atr").textContent=money(m.a);$("volume").textContent=Number.isFinite(m.vol)?m.vol.toFixed(2)+"x":"--";
+    $("confidenceBar").style.width=m.confidence+"%";
+    $("engine1").textContent=m.direction;$("engine1").className=m.direction==="UP"?"up":m.direction==="DOWN"?"down":"wait";
+    $("engine2").textContent=m.engine2;$("engine2").className=m.engine2==="UP"?"up":m.engine2==="DOWN"?"down":"wait";
+    $("engine1detail").textContent=`Puntuación ${m.confidence}/100 · ${m.votes} confirmaciones`;
+    $("engine2detail").textContent=`Precio proyectado ${money(m.projected)} frente a apertura ${money(open)}`;
+    $("agreement").textContent=m.direction===m.engine2&&m.direction!=="NO OPERAR"?"Los dos motores coinciden.": "Los motores todavía no coinciden con suficiente claridad.";
+    const existing=readSignals()[String(start)];
+    if(existing){
+      setSignal(existing.signal,`Decisión fija para este contrato. ${existing.reason}`,existing.range,existing.projection);
+    }else if(elapsed<WINDOW_START){
+      setSignal("ESPERANDO","El sistema espera al menos 2 minutos de datos del contrato. Todavía no fija una decisión.","Rango orientativo: --","Proyección de cierre: --");
+    }else if(elapsed>WINDOW_END){
+      const final={signal:"NO OPERAR",reason:"Terminó la ventana sin coincidencia fuerte y datos suficientes. No se persigue el precio.",range:"No se fijó un rango fiable.",projection:"Proyección no validada.",confidence:m.confidence,open,created:now};
+      writeSignal(String(start),final);addPending(String(start),"NO OPERAR",start,open,m.confidence);
+      setSignal(final.signal,final.reason,final.range,final.projection);
+    }else{
+      const dataOk=Number.isFinite(m.vol)&&m.vol>=MIN_VOLUME&&Number.isFinite(m.a)&&m.a>0;
+      const enginesAgree=m.direction===m.engine2&&m.direction!=="NO OPERAR";
+      const enoughVotes=m.votes>=MIN_VOTES;
+      const rsiOk=m.r1>=26&&m.r1<=74&&m.r5>=25&&m.r5<=75;
+      if(dataOk&&enginesAgree&&enoughVotes&&m.confidence>=MIN_SCORE&&rsiOk){
+        const range=`Rango orientativo al cierre: ${money(price-m.a)} a ${money(price+m.a)} (±1 ATR actual).`;
+        const projection=`Cierre central estimado por el motor 2: ${money(m.projected)}. No es un precio garantizado.`;
+        const reason=`Coincidencia de ambos motores; puntuación ${m.confidence}/100; ${m.votes} confirmaciones; volumen ${m.vol.toFixed(2)}x.`;
+        const final={signal:m.direction,reason,range,projection,confidence:m.confidence,open,created:now};
+        writeSignal(String(start),final);addPending(String(start),m.direction,start,open,m.confidence);
+        setSignal(m.direction,reason,range,projection);
+      }else{
+        const issues=[];
+        if(!dataOk)issues.push("volumen insuficiente o ATR no válido");
+        if(!enginesAgree)issues.push("los motores no coinciden");
+        if(!enoughVotes)issues.push("faltan confirmaciones");
+        if(m.confidence<MIN_SCORE)issues.push("puntuación menor de 80");
+        if(!rsiOk)issues.push("RSI extremo");
+        setSignal("ESPERANDO","Aún no se fija señal: "+issues.join("; ")+". El sistema seguirá comprobando hasta el minuto 9:30.",`Rango provisional: ${money(price-m.a)} a ${money(price+m.a)}.`,`Proyección provisional: ${money(m.projected)}.`);
+      }
+    }
+    settleContracts(c15);updateHistoryUI();$("connection").textContent="DATOS OK";$("connection").className="pill good";
+  }catch(e){
+    $("connection").textContent="ERROR DE DATOS";$("connection").className="pill bad";
+    setSignal("NO OPERAR",e.message+" Se mantiene sin señal hasta recuperar datos.","Rango no disponible.","Proyección no disponible.");
+  }finally{busy=false}
+}
+updateHistoryUI();refreshNow();setInterval(refreshNow,REFRESH_MS);
+</script>
+</body>
+</html>
