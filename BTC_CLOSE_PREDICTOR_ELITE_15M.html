@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d16">
+<title>BTC CLOSE PREDICTOR ELITE 15M</title>
+<style>
+:root{color-scheme:dark;--bg:#080d16;--panel:#121d2d;--line:#293a52;--muted:#91a4bd;--text:#edf4ff;--green:#20d69a;--red:#ff6577;--yellow:#f4c66a;--blue:#67aaff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:16px;max-width:900px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 16px}h1{font-size:20px;margin:0;letter-spacing:.3px}.sub{color:var(--muted);font-size:12px;margin-top:5px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:var(--muted);font-size:11px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px}.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}.value{font-size:23px;font-weight:750;margin-top:7px;overflow-wrap:anywhere}.small{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+.signal{font-size:30px;font-weight:850;margin:7px 0}.up{color:var(--green)}.down{color:var(--red)}.wait{color:var(--yellow)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #24344a}.row:last-child{border:0}.row span:first-child{color:var(--muted)}
+button{background:#1e3552;color:white;border:1px solid #395778;border-radius:10px;padding:11px 14px;font-weight:700;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.bar{height:8px;background:#24344a;border-radius:99px;overflow:hidden;margin-top:10px}.bar>i{display:block;height:100%;width:0;background:var(--blue)}
+#chart{width:100%;height:170px;display:block;background:#0b1421;border-radius:10px;margin-top:10px}
+.status{font-size:12px;color:var(--muted);line-height:1.5}.history{max-height:240px;overflow:auto}.history .row{font-size:12px}
+footer{color:var(--muted);font-size:11px;line-height:1.5;margin:14px 2px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.wide{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header><div><h1>BTC CLOSE PREDICTOR ELITE</h1><div class="sub">Kalshi BTC · ciclo de 15 minutos · señal fija al minuto 2</div></div><div class="pill">MANUAL · SIN ÓRDENES</div></header>
+
+<section class="grid">
+ <div class="card"><div class="label">Precio BTC ahora</div><div class="value" id="price">—</div><div class="small" id="priceTime">Esperando datos</div></div>
+ <div class="card"><div class="label">Cierre estimado</div><div class="value" id="target">—</div><div class="small" id="range">Rango probable: —</div></div>
+ <div class="card"><div class="label">Cuenta regresiva</div><div class="value" id="countdown">—</div><div class="small" id="cycle">Ciclo: —</div></div>
+ <div class="card"><div class="label">Fuerza del análisis</div><div class="value" id="confidence">—</div><div class="small" id="votes">Confirmaciones: —</div></div>
+</section>
+
+<section class="card">
+ <div class="label">Predicción del cierre del contrato</div>
+ <div class="signal wait" id="signal">ANALIZANDO</div>
+ <div class="small" id="reason">Se necesitan velas cerradas y completar los primeros 2 minutos del ciclo.</div>
+ <div class="bar"><i id="strengthBar"></i></div>
+ <div class="small" id="fixed">La señal se fija una sola vez por ciclo y no cambia.</div>
+</section>
+
+<section class="card">
+ <div class="label">Indicadores técnicos</div>
+ <div class="row"><span>EMA 9 / 21 / 50</span><b id="emas">—</b></div>
+ <div class="row"><span>RSI 14</span><b id="rsi">—</b></div>
+ <div class="row"><span>MACD</span><b id="macd">—</b></div>
+ <div class="row"><span>Soporte / resistencia</span><b id="levels">—</b></div>
+ <div class="row"><span>Volumen relativo</span><b id="volume">—</b></div>
+ <div class="row"><span>Volatilidad (ATR aprox.)</span><b id="atr">—</b></div>
+ <canvas id="chart" width="900" height="340"></canvas>
+</section>
+
+<section class="card">
+ <div class="label">Registro de resultados</div>
+ <div class="grid" style="margin-top:10px">
+  <div><div class="label">Aciertos</div><div class="value up" id="wins">0</div></div>
+  <div><div class="label">Fallos</div><div class="value down" id="losses">0</div></div>
+  <div><div class="label">Efectividad</div><div class="value" id="rate">—</div></div>
+  <div><div class="label">Señales</div><div class="value" id="total">0</div></div>
+ </div>
+ <div class="actions"><button id="refresh">Actualizar ahora</button><button id="reset">Borrar historial</button></div>
+ <div class="history" id="history"><div class="small">Todavía no hay resultados registrados.</div></div>
+</section>
+<div class="status" id="status">Conectando con la fuente de velas…</div>
+<footer>
+La predicción estima la dirección y un rango; no puede conocer exactamente el cierre ni garantizar ganancias. La fuente de precios es Coinbase a través del proxy configurado; no es el índice oficial de liquidación de Kalshi. Compara siempre la regla de liquidación del contrato antes de operar. Si faltan datos, el sistema no inventa una señal.
+</footer>
+
+<script>
+"use strict";
+const CFG={
+ proxy:"https://kalshi-radar-proxy-15m.iyor-cordoba.workers.dev/candles",
+ product:"BTC-USD", granularity:60, refreshMs:15000,
+ waitMinutes:2, minConfidence:68, minCandles:55,
+ historyKey:"btc_close_predictor_history_v1",
+ fixedKey:"btc_close_predictor_fixed_v1"
+};
+let candles=[], lastUpdate=0, busy=false, currentCycle=null, fixed=null;
+const $=id=>document.getElementById(id);
+const fmt=n=>Number.isFinite(n)?n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"—";
+const money=n=>Number.isFinite(n)?"$"+fmt(n):"—";
+function cycleStart(now=Math.floor(Date.now()/1000)){return Math.floor(now/900)*900}
+function cycleLabel(t){return new Date(t*1000).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+" – "+new Date((t+900)*1000).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}
+function parseCandles(data){
+ let a=Array.isArray(data)?data:(data.candles||data.data||data.results||[]);
+ return a.map(x=>{
+  if(Array.isArray(x)) return {time:+x[0],low:+x[1],high:+x[2],open:+x[3],close:+x[4],volume:+x[5]};
+  return {time:+(x.time??x.timestamp??x.start),low:+x.low,high:+x.high,open:+x.open,close:+x.close,volume:+(x.volume??0)};
+ }).filter(x=>[x.time,x.low,x.high,x.open,x.close].every(Number.isFinite)).sort((a,b)=>a.time-b.time);
+}
+async function fetchCandles(){
+ const url=CFG.proxy+"?product_id="+encodeURIComponent(CFG.product)+"&granularity=60&limit=1800";
+ const r=await fetch(url,{cache:"no-store"});
+ if(!r.ok) throw new Error("Proxy HTTP "+r.status);
+ const j=await r.json(); const parsed=parseCandles(j);
+ if(parsed.length<CFG.minCandles) throw new Error("Llegaron pocas velas ("+parsed.length+").");
+ const now=Math.floor(Date.now()/1000);
+ // Solo velas completamente cerradas
+ candles=parsed.filter(c=>c.time+60<=now-1);
+ if(candles.length<CFG.minCandles) throw new Error("No hay suficientes velas cerradas.");
+ lastUpdate=Date.now();
+ $("price").textContent=money(candles[candles.length-1].close);
+ $("priceTime").textContent="Última vela cerrada: "+new Date((candles[candles.length-1].time+60)*1000).toLocaleTimeString();
+ $("status").textContent="Datos actualizados · "+candles.length+" velas cerradas · Coinbase vía proxy.";
+ drawChart();
+}
+function ema(values,period){
+ if(values.length<period)return NaN;
+ let k=2/(period+1),v=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+ for(let i=period;i<values.length;i++)v=values[i]*k+v*(1-k);
+ return v;
+}
+function rsi(values,p=14){
+ if(values.length<=p)return NaN;
+ let gains=0,losses=0;
+ for(let i=values.length-p;i<values.length;i++){let d=values[i]-values[i-1];if(d>0)gains+=d;else losses-=d}
+ if(losses===0)return 100;
+ return 100-100/(1+(gains/p)/(losses/p));
+}
+function macd(values){
+ const fast=ema(values,12),slow=ema(values,26);
+ return fast-slow;
+}
+function aggregate(src,minutes){
+ let out=[];
+ for(let i=0;i+minutes<=src.length;i+=minutes){
+  const a=src.slice(i,i+minutes);
+  if(a.length===minutes)out.push({time:a[0].time,open:a[0].open,close:a[a.length-1].close,high:Math.max(...a.map(x=>x.high)),low:Math.min(...a.map(x=>x.low)),volume:a.reduce((s,x)=>s+x.volume,0)});
+ }
+ return out;
+}
+function analyze(){
+ const now=Math.floor(Date.now()/1000),start=cycleStart(now),elapsed=(now-start)/60;
+ const c=candles.filter(x=>x.time+60<=now-1);
+ if(c.length<CFG.minCandles)throw new Error("Esperando más velas cerradas.");
+ const closes=c.map(x=>x.close),last=c[c.length-1],e9=ema(closes,9),e21=ema(closes,21),e50=ema(closes,50),rv=rsi(closes),mc=macd(closes);
+ const recent=c.slice(-20),support=Math.min(...recent.map(x=>x.low)),resistance=Math.max(...recent.map(x=>x.high));
+ const ranges=c.slice(-15).map(x=>x.high-x.low),atr=ranges.reduce((a,b)=>a+b,0)/ranges.length;
+ const avgVol=c.slice(-21,-1).reduce((s,x)=>s+x.volume,0)/20,volRel=avgVol>0?last.volume/avgVol:1;
+ const trend5=aggregate(c,5),trend15=aggregate(c,15);
+ const last5=trend5[trend5.length-1],last15=trend15[trend15.length-1];
+ let up=0,down=0,notes=[];
+ function vote(cond,weight,upText,downText){if(cond===true){up+=weight;notes.push(upText)}else if(cond===false){down+=weight;notes.push(downText)}}
+ vote(e9>e21,1.2,"EMA9 sobre EMA21","EMA9 bajo EMA21");
+ vote(e21>e50,1.1,"EMA21 sobre EMA50","EMA21 bajo EMA50");
+ vote(last.close>e9,.7,"Precio sobre EMA9","Precio bajo EMA9");
+ vote(mc>0,.8,"MACD positivo","MACD negativo");
+ vote(rv>54,.7,"RSI con impulso alcista","RSI sin impulso alcista");
+ vote(last5?last5.close>last5.open:null,.8,"Última estructura 5m alcista","Última estructura 5m bajista");
+ vote(last15?last15.close>last15.open:null,.6,"Estructura 15m alcista","Estructura 15m bajista");
+ if(volRel>1.15){if(last.close>last.open)up+=.4;else if(last.close<last.open)down+=.4}
+ // Penaliza señales que chocan con niveles cercanos
+ if(resistance-last.close<atr*.35)up=Math.max(0,up-.7);
+ if(last.close-support<atr*.35)down=Math.max(0,down-.7);
+ const total=up+down,dir=up>down?"UP":down>up?"DOWN":"WAIT";
+ const dominance=total?Math.max(up,down)/total:0;
+ const confidence=Math.round(50+Math.abs(up-down)/(Math.max(1,total))*42);
+ const expectedMove=Math.max(atr*2.0,last.close*.0008);
+ const target=last.close+(dir==="UP"?1:dir==="DOWN"?-1:0)*expectedMove*.45;
+ const rangeLow=target-expectedMove*.75,rangeHigh=target+expectedMove*.75;
+ return {start,elapsed,last:last.close,e9,e21,e50,rv,mc,support,resistance,volRel,atr,up,down,dir,confidence,target,rangeLow,rangeHigh,notes};
+}
+function getFixed(){try{return JSON.parse(localStorage.getItem(CFG.fixedKey)||"null")}catch(e){return null}}
+function saveFixed(x){localStorage.setItem(CFG.fixedKey,JSON.stringify(x))}
+function updateDisplay(a){
+ $("price").textContent=money(a.last);$("target").textContent=money(a.target);
+ $("range").textContent="Rango estimado: "+money(a.rangeLow)+" – "+money(a.rangeHigh);
+ $("confidence").textContent=a.confidence+"%";$("votes").textContent="Balance técnico: "+a.up.toFixed(1)+" / "+a.down.toFixed(1);
+ $("emas").textContent=fmt(a.e9)+" / "+fmt(a.e21)+" / "+fmt(a.e50);
+ $("rsi").textContent=a.rv.toFixed(1);$("macd").textContent=fmt(a.mc);
+ $("levels").textContent=fmt(a.support)+" / "+fmt(a.resistance);
+ $("volume").textContent=a.volRel.toFixed(2)+"× promedio";
+ $("atr").textContent=money(a.atr);
+}
+function makeSignal(a){
+ const eligible=a.elapsed>=CFG.waitMinutes && a.confidence>=CFG.minConfidence && a.dir!=="WAIT";
+ return {...a,signal:eligible?a.dir:"NO OPERAR",createdAt:Date.now(),cycleEnd:a.start+900};
+}
+function renderSignal(s,isFixed){
+ const el=$("signal");el.textContent=s.signal==="UP"?"🟢 SUBE / UP":s.signal==="DOWN"?"🔴 BAJA / DOWN":"🟡 NO OPERAR";
+ el.className="signal "+(s.signal==="UP"?"up":s.signal==="DOWN"?"down":"wait");
+ $("reason").textContent=s.signal==="NO OPERAR"?"Los filtros no alcanzaron el mínimo. Es mejor no entrar.":"Dirección estimada para el cierre del ciclo. "+(s.notes||[]).slice(0,4).join(" · ");
+ $("strengthBar").style.width=Math.min(100,s.confidence)+"%";
+ $("fixed").textContent=isFixed?"🔒 Señal FIJA para este contrato. No se recalcula.":"Se fijará al completar los primeros 2 minutos del ciclo.";
+ $("target").textContent=money(s.target);$("range").textContent="Rango estimado: "+money(s.rangeLow)+" – "+money(s.rangeHigh);
+ $("confidence").textContent=s.confidence+"%";$("votes").textContent="UP "+Number(s.up).toFixed(1)+" · DOWN "+Number(s.down).toFixed(1);
+}
+function loadHistory(){try{return JSON.parse(localStorage.getItem(CFG.historyKey)||"[]")}catch(e){return []}}
+function saveHistory(h){localStorage.setItem(CFG.historyKey,JSON.stringify(h.slice(0,100)))}
+function settleOld(){
+ let h=loadHistory(),now=Math.floor(Date.now()/1000),changed=false;
+ h=h.map(x=>{
+  if(!x.result && now>=x.cycleEnd+60){
+   const close=candles.find(c=>c.time>=x.cycleEnd-60 && c.time<x.cycleEnd);
+   if(close){x.actualClose=close.close;x.result=x.signal==="NO OPERAR"?"SKIP":(x.signal==="UP"?(close.close>x.reference?"WIN":"LOSS"):(close.close<x.reference?"WIN":"LOSS"));changed=true}
+  }return x;
+ });
+ if(changed)saveHistory(h);renderHistory();
+}
+function recordSignal(s){
+ let h=loadHistory();if(h.some(x=>x.start===s.start))return;
+ h.unshift({start:s.start,cycleEnd:s.cycleEnd,signal:s.signal,confidence:s.confidence,reference:s.last,target:s.target,result:null});
+ saveHistory(h);renderHistory();
+}
+function renderHistory(){
+ const h=loadHistory(),wins=h.filter(x=>x.result==="WIN").length,loss=h.filter(x=>x.result==="LOSS").length,done=wins+loss;
+ $("wins").textContent=wins;$("losses").textContent=loss;$("total").textContent=h.length;$("rate").textContent=done?(wins/done*100).toFixed(1)+"%":"—";
+ $("history").innerHTML=h.length?h.slice(0,25).map(x=>`<div class="row"><span>${new Date(x.start*1000).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})} · ${x.signal}</span><b>${x.result==="WIN"?"ACIERTO":x.result==="LOSS"?"FALLO":x.result==="SKIP"?"NO OPERAR":"PENDIENTE"}</b></div>`).join(""):'<div class="small">Todavía no hay señales registradas.</div>';
+}
+function drawChart(){
+ const cv=$("chart"),ctx=cv.getContext("2d"),w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);
+ const a=candles.slice(-70);if(!a.length)return;
+ const lo=Math.min(...a.map(x=>x.low)),hi=Math.max(...a.map(x=>x.high)),pad=(hi-lo)*.08||1;
+ const min=lo-pad,max=hi+pad,dx=w/a.length;
+ ctx.strokeStyle="#26384f";ctx.lineWidth=1;
+ for(let i=1;i<4;i++){let y=h*i/4;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ a.forEach((c,i)=>{let x=i*dx+dx/2,y=v=>h-(v-min)/(max-min)*h;ctx.strokeStyle=c.close>=c.open?"#20d69a":"#ff6577";ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(x,y(c.high));ctx.lineTo(x,y(c.low));ctx.stroke();let top=y(Math.max(c.open,c.close)),bottom=y(Math.min(c.open,c.close));ctx.fillRect(x-dx*.28,top,dx*.56,Math.max(2,bottom-top))});
+}
+async function tick(){
+ const now=Math.floor(Date.now()/1000),start=cycleStart(now),elapsed=(now-start)/60;
+ $("countdown").textContent=Math.floor((start+900-now)/60)+":"+String((start+900-now)%60).padStart(2,"0");
+ $("cycle").textContent=cycleLabel(start);
+ if(busy)return;busy=true;
+ try{
+  if(!candles.length||Date.now()-lastUpdate>CFG.refreshMs)await fetchCandles();
+  const a=analyze();updateDisplay(a);
+  const saved=getFixed();
+  if(saved&&saved.start===start){fixed=saved;renderSignal(saved,true)}
+  else if(elapsed>=CFG.waitMinutes){
+   const signal=makeSignal(a);fixed=signal;saveFixed(signal);recordSignal(signal);renderSignal(signal,true);
+  }else{
+   renderSignal({...a,signal:"WAIT"},false);
+   $("signal").textContent="ESPERANDO MINUTO 2";
+   $("reason").textContent="El bot estudia las velas cerradas. No emite señal antes de completar los primeros 2 minutos.";
+  }
+  settleOld();
+ }catch(e){$("status").textContent="ERROR DE DATOS: "+e.message+" · No se genera señal sin datos válidos."}
+ finally{busy=false}
+}
+$("refresh").onclick=()=>{lastUpdate=0;tick()};
+$("reset").onclick=()=>{if(confirm("¿Borrar el historial local de aciertos y fallos?")){localStorage.removeItem(CFG.historyKey);renderHistory()}};
+renderHistory();tick();setInterval(tick,CFG.refreshMs);
+</script>
+</body>
+</html>
