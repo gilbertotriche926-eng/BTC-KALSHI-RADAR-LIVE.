@@ -1,260 +1,690 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08111e">
-<title>BTC QUANT AI ELITE V2 · 15M</title>
+<title>BTC QUANT AI ELITE V2.1 · 15M</title>
 <style>
 :root{color-scheme:dark;--bg:#080f1a;--panel:#111d2d;--panel2:#0b1523;--line:#263a52;--muted:#91a5bd;--txt:#edf4ff;--green:#19d6a0;--red:#ff647b;--gold:#f4c76b;--blue:#6caeff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:16px;max-width:900px;margin:auto}
-header{padding:12px 2px 18px}h1{font-size:22px;margin:0 0 6px;letter-spacing:.3px}.sub{color:var(--muted);font-size:13px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:16px;max-width:900px;margin:auto}
+header{padding:12px 2px 18px}
+h1{font-size:22px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:13px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted)}.small{font-size:12px}.big{font-size:32px;font-weight:800;letter-spacing:.2px}.price{font-size:26px;font-weight:750}
-.signal{font-size:30px;font-weight:900;letter-spacing:.5px}.up{color:var(--green)}.down{color:var(--red)}.wait{color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:var(--panel2);padding:12px;border-radius:12px;border:1px solid #1c2e43}.metric b{display:block;font-size:19px;margin-top:5px}.section{font-size:12px;letter-spacing:1.2px;color:var(--muted);margin-bottom:12px}
-button{border:1px solid #3c5a7a;background:#203a57;color:white;border-radius:12px;padding:13px 16px;font-size:14px;font-weight:700}button.danger{background:#351f2b;border-color:#704052}.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.bar{height:8px;background:#26374c;border-radius:9px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:var(--blue);width:0}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:11px 3px;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right}
-.notice{font-size:12px;line-height:1.55;color:var(--muted);padding:4px 2px 18px}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 9px;font-size:11px;color:var(--muted)}
-.status{font-size:13px;line-height:1.5;color:var(--muted);margin-top:10px}.good{color:var(--green)}.bad{color:var(--red)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.price{font-size:26px;font-weight:750}
+.signal{font-size:30px;font-weight:900;letter-spacing:.5px}
+.up{color:var(--green)}
+.down{color:var(--red)}
+.wait{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.metric{background:var(--panel2);padding:12px;border-radius:12px;border:1px solid #1c2e43;min-width:0}
+.metric b{display:block;font-size:19px;margin-top:5px;overflow-wrap:anywhere}
+.section{font-size:12px;letter-spacing:1.2px;color:var(--muted);margin-bottom:12px}
+button{border:1px solid #3c5a7a;background:#203a57;color:white;border-radius:12px;padding:13px 16px;font-size:14px;font-weight:700}
+button.danger{background:#351f2b;border-color:#704052}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bar{height:8px;background:#26374c;border-radius:9px;overflow:hidden;margin-top:9px}
+.bar span{display:block;height:100%;background:var(--blue);width:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:11px 3px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right}
+.notice{font-size:12px;line-height:1.55;color:var(--muted);padding:4px 2px 18px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:5px 9px;font-size:11px;color:var(--muted)}
+.status{font-size:13px;line-height:1.5;color:var(--muted);margin-top:10px}
+.good{color:var(--green)}
+.bad{color:var(--red)}
 @media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="row"><div><h1>BTC QUANT AI ELITE V2</h1><div class="sub">Predictor experimental · contratos de 15 minutos</div></div><span class="pill">SOLO SEÑALES MANUALES</span></div>
+<div class="row">
+<div>
+<h1>BTC QUANT AI ELITE V2.1</h1>
+<div class="sub">Predictor experimental · contratos de 15 minutos</div>
+</div>
+<span class="pill">SOLO SEÑALES MANUALES</span>
+</div>
 </header>
 
 <div class="card">
-  <div class="row"><span class="section">PRECIO BTC · COINBASE</span><span id="connection" class="pill">CONECTANDO</span></div>
-  <div class="row"><div><div class="muted small">Precio actual</div><div class="price" id="price">--</div></div><div style="text-align:right"><div class="muted small">Cambio del contrato</div><div id="change" class="price">--</div></div></div>
-  <div class="status" id="contract">Contrato actual: esperando datos…</div>
+<div class="row">
+<span class="section">PRECIO BTC · COINBASE</span>
+<span id="connection" class="pill">CONECTANDO</span>
+</div>
+<div class="row">
+<div>
+<div class="muted small">Precio actual</div>
+<div class="price" id="price">--</div>
+</div>
+<div style="text-align:right">
+<div class="muted small">Cambio del contrato</div>
+<div id="change" class="price">--</div>
+</div>
+</div>
+<div class="status" id="contract">Contrato actual: esperando datos…</div>
 </div>
 
 <div class="card">
-  <div class="row"><span class="section">PREDICCIÓN DE CIERRE 15M</span><span id="window" class="pill">ESPERANDO</span></div>
-  <div id="signal" class="signal wait">ANALIZANDO…</div>
-  <div id="reason" class="status">Comprobando velas cerradas y calidad de datos.</div>
-  <div class="grid" style="margin-top:15px">
-    <div class="metric"><span class="muted small">Puntuación del modelo</span><b id="confidence">--</b></div>
-    <div class="metric"><span class="muted small">Confirmaciones</span><b id="votes">--</b></div>
-    <div class="metric"><span class="muted small">Rango ATR estimado</span><b id="atr">--</b></div>
-    <div class="metric"><span class="muted small">Volumen relativo 1M</span><b id="volume">--</b></div>
-  </div>
-  <div class="bar"><span id="confidenceBar"></span></div>
-  <div class="status" id="range">Rango de cierre estimado: --</div>
+<div class="row">
+<span class="section">PREDICCIÓN DE CIERRE 15M</span>
+<span id="window" class="pill">ESPERANDO</span>
+</div>
+<div id="signal" class="signal wait">ANALIZANDO…</div>
+<div id="reason" class="status">Comprobando velas cerradas y calidad de datos.</div>
+
+<div class="grid" style="margin-top:15px">
+<div class="metric"><span class="muted small">Puntuación del modelo</span><b id="confidence">--</b></div>
+<div class="metric"><span class="muted small">Confirmaciones</span><b id="votes">--</b></div>
+<div class="metric"><span class="muted small">Rango ATR estimado</span><b id="atr">--</b></div>
+<div class="metric"><span class="muted small">Volumen relativo 1M</span><b id="volume">--</b></div>
+</div>
+<div class="bar"><span id="confidenceBar"></span></div>
+<div class="status" id="range">Rango de cierre estimado: --</div>
 </div>
 
 <div class="card">
-  <div class="section">LECTURA TÉCNICA</div>
-  <div class="grid">
-    <div class="metric"><span class="muted small">EMA 9 / 21 · 1M</span><b id="ema1">--</b></div>
-    <div class="metric"><span class="muted small">EMA 9 / 21 · 5M</span><b id="ema5">--</b></div>
-    <div class="metric"><span class="muted small">EMA 9 / 21 · 15M</span><b id="ema15">--</b></div>
-    <div class="metric"><span class="muted small">RSI · 1M / 5M</span><b id="rsi">--</b></div>
-    <div class="metric"><span class="muted small">MACD · 1M</span><b id="macd">--</b></div>
-    <div class="metric"><span class="muted small">Estructura reciente</span><b id="structure">--</b></div>
-    <div class="metric"><span class="muted small">Soporte aproximado</span><b id="support">--</b></div>
-    <div class="metric"><span class="muted small">Resistencia aproximada</span><b id="resistance">--</b></div>
-  </div>
+<div class="section">LECTURA TÉCNICA</div>
+<div class="grid">
+<div class="metric"><span class="muted small">EMA 9 / 21 · 1M</span><b id="ema1">--</b></div>
+<div class="metric"><span class="muted small">EMA 9 / 21 · 5M</span><b id="ema5">--</b></div>
+<div class="metric"><span class="muted small">EMA 9 / 21 · 15M</span><b id="ema15">--</b></div>
+<div class="metric"><span class="muted small">RSI · 1M / 5M</span><b id="rsi">--</b></div>
+<div class="metric"><span class="muted small">MACD · 1M</span><b id="macd">--</b></div>
+<div class="metric"><span class="muted small">Estructura reciente</span><b id="structure">--</b></div>
+<div class="metric"><span class="muted small">Soporte aproximado</span><b id="support">--</b></div>
+<div class="metric"><span class="muted small">Resistencia aproximada</span><b id="resistance">--</b></div>
+</div>
 </div>
 
 <div class="card">
-  <div class="section">REGISTRO DE RESULTADOS</div>
-  <div class="grid">
-    <div class="metric"><span class="muted small">Aciertos</span><b class="up" id="wins">0</b></div>
-    <div class="metric"><span class="muted small">Fallos</span><b class="down" id="losses">0</b></div>
-    <div class="metric"><span class="muted small">Efectividad</span><b id="accuracy">--</b></div>
-    <div class="metric"><span class="muted small">Señales evaluadas</span><b id="total">0</b></div>
-  </div>
-  <div class="buttons"><button onclick="refreshNow()">Actualizar ahora</button><button class="danger" onclick="clearHistory()">Borrar historial</button></div>
-  <div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>Contrato</th><th>Señal</th><th>Resultado</th></tr></thead><tbody id="history"><tr><td colspan="3" class="muted">Todavía no hay resultados.</td></tr></tbody></table></div>
+<div class="section">REGISTRO DE RESULTADOS</div>
+<div class="grid">
+<div class="metric"><span class="muted small">Aciertos</span><b class="up" id="wins">0</b></div>
+<div class="metric"><span class="muted small">Fallos</span><b class="down" id="losses">0</b></div>
+<div class="metric"><span class="muted small">Efectividad</span><b id="accuracy">--</b></div>
+<div class="metric"><span class="muted small">Señales evaluadas</span><b id="total">0</b></div>
 </div>
+<div class="buttons">
+<button onclick="refreshNow()">Actualizar ahora</button>
+<button class="danger" onclick="clearHistory()">Borrar historial</button>
+</div>
+<div style="overflow-x:auto;margin-top:12px">
+<table>
+<thead><tr><th>Contrato</th><th>Señal</th><th>Resultado</th></tr></thead>
+<tbody id="history"><tr><td colspan="3" class="muted">Todavía no hay resultados.</td></tr></tbody>
+</table>
+</div>
+</div>
+
 <div class="notice">
-  Datos: Coinbase Exchange API. El modelo usa velas cerradas para los indicadores y fija una sola decisión por ciclo de 15 minutos. Si hay poco volumen, datos incompletos o señales contradictorias, responde NO OPERAR. La puntuación es una puntuación interna, no una probabilidad estadística garantizada. El precio de Coinbase puede diferir del índice/regla oficial de liquidación de Kalshi. Sin órdenes automáticas.
+Datos: Coinbase Exchange API. Se utilizan velas cerradas. El volumen se compara mediante grupos de tres velas para reducir fluctuaciones aisladas. El bot reevalúa durante la ventana y fija una decisión por contrato cuando cumple las condiciones. Si no hay condiciones suficientes, responde NO OPERAR. La puntuación no es una probabilidad garantizada. Coinbase puede diferir del índice oficial de liquidación de Kalshi. Sin órdenes automáticas.
 </div>
+
 <script>
 "use strict";
+
 const API="https://api.exchange.coinbase.com";
 const KEY="btc_quant_elite_v2_history";
 const SIGNAL_KEY="btc_quant_elite_v2_signals";
-const REFRESH_MS=30000;
-const MIN_SCORE=80, MIN_VOTES=5, MIN_VOLUME=0.65;
-let busy=false,lastData=null;
 
-const $=id=>document.getElementById(id);
-const fmt=n=>Number.isFinite(n)?n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"--";
-const money=n=>Number.isFinite(n)?"$"+fmt(n):"--";
-const pct=n=>Number.isFinite(n)?n.toFixed(1)+"%":"--";
+const REFRESH_MS=30000;
+const MIN_SCORE=80;
+const MIN_VOTES=5;
+const MIN_VOLUME=0.65;
+const MINUTE_START=2;
+const MINUTE_END=9.5;
 const period=900;
 
-function getJSON(key, fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}}
-function saveJSON(key,v){try{localStorage.setItem(key,JSON.stringify(v))}catch(e){console.warn("No se pudo guardar",e)}}
-function contractStart(now=Math.floor(Date.now()/1000)){return Math.floor(now/period)*period}
-function labelTime(sec){return new Date(sec*1000).toLocaleTimeString("es-US",{hour:"numeric",minute:"2-digit"})}
+let busy=false;
+let lastData=null;
+
+const $=id=>document.getElementById(id);
+
+const fmt=n=>Number.isFinite(n)?
+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"--";
+
+const money=n=>Number.isFinite(n)?"$"+fmt(n):"--";
+const pct=n=>Number.isFinite(n)?n.toFixed(1)+"%":"--";
+
+function getJSON(key,fallback){
+try{
+const v=JSON.parse(localStorage.getItem(key));
+return v??fallback;
+}catch{return fallback}
+}
+
+function saveJSON(key,v){
+try{localStorage.setItem(key,JSON.stringify(v))}
+catch(e){console.warn("Error guardando",e)}
+}
+
+function contractStart(now=Math.floor(Date.now()/1000)){
+return Math.floor(now/period)*period;
+}
+
+function labelTime(sec){
+return new Date(sec*1000).toLocaleTimeString("es-US",{
+hour:"numeric",minute:"2-digit"
+});
+}
+
 async function fetchCandles(granularity){
-  const url=`${API}/products/BTC-USD/candles?granularity=${granularity}`;
-  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),12000);
-  try{
-    const r=await fetch(url,{signal:controller.signal,headers:{"Accept":"application/json"}});
-    if(!r.ok)throw new Error("Coinbase HTTP "+r.status);
-    const j=await r.json();
-    if(!Array.isArray(j))throw new Error("Respuesta de velas inválida");
-    return j.map(x=>({t:+x[0],low:+x[1],high:+x[2],open:+x[3],close:+x[4],vol:+x[5]})).sort((a,b)=>a.t-b.t);
-  }finally{clearTimeout(timer)}
+const url=`${API}/products/BTC-USD/candles?granularity=${granularity}`;
+const controller=new AbortController();
+const timer=setTimeout(()=>controller.abort(),12000);
+
+try{
+const r=await fetch(url,{
+signal:controller.signal,
+headers:{"Accept":"application/json"}
+});
+if(!r.ok)throw new Error("Coinbase HTTP "+r.status);
+const j=await r.json();
+if(!Array.isArray(j))throw new Error("Velas inválidas");
+
+return j.map(x=>({
+t:+x[0],low:+x[1],high:+x[2],
+open:+x[3],close:+x[4],vol:+x[5]
+})).sort((a,b)=>a.t-b.t);
+
+}finally{
+clearTimeout(timer);
 }
+}
+
 async function fetchTicker(){
-  const r=await fetch(`${API}/products/BTC-USD/ticker`,{headers:{"Accept":"application/json"}});
-  if(!r.ok)throw new Error("Ticker HTTP "+r.status);
-  const j=await r.json();return +j.price;
+const r=await fetch(`${API}/products/BTC-USD/ticker`);
+if(!r.ok)throw new Error("Ticker HTTP "+r.status);
+const j=await r.json();
+return +j.price;
 }
-function closed(rows,g,now){return rows.filter(c=>c.t+g<=now)}
+
+function closed(rows,g,now){
+return rows.filter(c=>
+c.t+g<=now &&
+Number.isFinite(c.close) &&
+Number.isFinite(c.vol)
+);
+}
+
 function ema(vals,p){
-  if(vals.length<p)return NaN;const k=2/(p+1);let v=vals.slice(0,p).reduce((a,b)=>a+b,0)/p;
-  for(let i=p;i<vals.length;i++)v=vals[i]*k+v*(1-k);return v;
+if(vals.length<p)return NaN;
+const k=2/(p+1);
+let v=vals.slice(0,p).reduce((a,b)=>a+b,0)/p;
+for(let i=p;i<vals.length;i++)v=vals[i]*k+v*(1-k);
+return v;
 }
+
 function rsi(vals,p=14){
-  if(vals.length<=p)return NaN;let gain=0,loss=0;
-  for(let i=vals.length-p;i<vals.length;i++){const d=vals[i]-vals[i-1];if(d>0)gain+=d;else loss-=d}
-  if(loss===0)return 100;return 100-100/(1+gain/loss);
+if(vals.length<=p)return NaN;
+let gain=0,loss=0;
+for(let i=vals.length-p;i<vals.length;i++){
+const d=vals[i]-vals[i-1];
+if(d>0)gain+=d;
+else loss-=d;
 }
+if(loss===0)return gain===0?50:100;
+return 100-100/(1+gain/loss);
+}
+
 function macd(vals){
-  const line=ema(vals,12)-ema(vals,26);
-  const arr=[];for(let i=26;i<=vals.length;i++)arr.push(ema(vals.slice(0,i),12)-ema(vals.slice(0,i),26));
-  const sig=ema(arr,9);return {line,signal:sig,hist:line-sig};
+const line=ema(vals,12)-ema(vals,26);
+const arr=[];
+for(let i=26;i<=vals.length;i++){
+arr.push(ema(vals.slice(0,i),12)-ema(vals.slice(0,i),26));
 }
+const sig=ema(arr,9);
+return {line,signal:sig,hist:line-sig};
+}
+
 function atr(candles,p=14){
-  if(candles.length<p+1)return NaN;let s=0;
-  for(let i=candles.length-p;i<candles.length;i++){const c=candles[i],prev=candles[i-1].close;s+=Math.max(c.high-c.low,Math.abs(c.high-prev),Math.abs(c.low-prev))}
-  return s/p;
+if(candles.length<p+1)return NaN;
+let s=0;
+for(let i=candles.length-p;i<candles.length;i++){
+const c=candles[i],prev=candles[i-1].close;
+s+=Math.max(
+c.high-c.low,
+Math.abs(c.high-prev),
+Math.abs(c.low-prev)
+);
 }
+return s/p;
+}
+
+/* Volumen agrupado en tres minutos.
+   Compara los últimos tres minutos cerrados
+   con seis bloques anteriores de tres minutos. */
+
 function relativeVolume(c){
-  if(c.length<21)return NaN;const v=c.slice(-21,-1).map(x=>x.vol).filter(Number.isFinite);
-  if(v.length<15)return NaN;const avg=v.reduce((a,b)=>a+b,0)/v.length;return avg>0?c[c.length-1].vol/avg:NaN;
+if(c.length<21)return NaN;
+
+const previous=c.slice(-21,-3);
+const recent=c.slice(-3);
+
+if(previous.length!==18||recent.length!==3)return NaN;
+
+const groups=[];
+for(let i=0;i<18;i+=3){
+groups.push(
+previous.slice(i,i+3).reduce((s,x)=>s+x.vol,0)
+);
 }
+
+const average=groups.reduce((a,b)=>a+b,0)/groups.length;
+const current=recent.reduce((a,b)=>a+b.vol,0);
+
+if(!Number.isFinite(average)||average<=0)return NaN;
+return current/average;
+}
+
 function structure(c){
-  if(c.length<12)return "SIN DATOS";
-  const a=c.slice(-6),b=c.slice(-12,-6);
-  const ah=Math.max(...a.map(x=>x.high)),bh=Math.max(...b.map(x=>x.high));
-  const al=Math.min(...a.map(x=>x.low)),bl=Math.min(...b.map(x=>x.low));
-  if(ah>bh&&al>bl)return "MÁX/MÍN ASC.";
-  if(ah<bh&&al<bl)return "MÁX/MÍN DESC.";
-  return "LATERAL / MIXTA";
+if(c.length<12)return "SIN DATOS";
+
+const a=c.slice(-6),b=c.slice(-12,-6);
+const ah=Math.max(...a.map(x=>x.high));
+const bh=Math.max(...b.map(x=>x.high));
+const al=Math.min(...a.map(x=>x.low));
+const bl=Math.min(...b.map(x=>x.low));
+
+if(ah>bh&&al>bl)return "MÁX/MÍN ASC.";
+if(ah<bh&&al<bl)return "MÁX/MÍN DESC.";
+return "LATERAL / MIXTA";
 }
+
 function scoreModel(c1,c5,c15,price,volume){
-  const cl1=c1.map(x=>x.close),cl5=c5.map(x=>x.close),cl15=c15.map(x=>x.close);
-  const e91=ema(cl1,9),e211=ema(cl1,21),e501=ema(cl1,50);
-  const e95=ema(cl5,9),e215=ema(cl5,21),e915=ema(cl15,9),e2115=ema(cl15,21);
-  const r1=rsi(cl1),r5=rsi(cl5),m=macd(cl1),a=atr(c1);
-  const st=structure(c5);
-  const votes=[];
-  const add=(name,dir,weight)=>votes.push({name,dir,weight});
-  add("EMA 9/21 1M",e91>e211?1:-1,1.2);
-  add("EMA 9/50 1M",e91>e501?1:-1,0.8);
-  add("EMA 9/21 5M",e95>e215?1:-1,1.4);
-  add("EMA 9/21 15M",e915>e2115?1:-1,1.5);
-  add("RSI 1M",r1>53?1:r1<47?-1:0,0.7);
-  add("RSI 5M",r5>53?1:r5<47?-1:0,0.9);
-  add("MACD",m.hist>0?1:-1,1.1);
-  add("Estructura",st==="MÁX/MÍN ASC."?1:st==="MÁX/MÍN DESC."?-1:0,1.2);
-  const total=votes.reduce((s,v)=>s+v.weight,0);
-  const signed=votes.reduce((s,v)=>s+v.dir*v.weight,0);
-  const directional=votes.filter(v=>v.dir!==0);
-  const agree=votes.filter(v=>v.dir!==0&&Math.sign(v.dir)===Math.sign(signed));
-  const direction=signed>0? "UP":signed<0?"DOWN":"NO OPERAR";
-  const strength=Math.abs(signed)/total;
-  const confidence=Math.min(94,Math.round(50+strength*44));
-  const support=Math.min(...c5.slice(-20).map(x=>x.low));
-  const resistance=Math.max(...c5.slice(-20).map(x=>x.high));
-  return {direction,confidence,votes:agree.length,voteCount:directional.length,e91,e211,e95,e215,e915,e2115,r1,r5,m,a,volume,st,support,resistance,strength};
+
+const cl1=c1.map(x=>x.close);
+const cl5=c5.map(x=>x.close);
+const cl15=c15.map(x=>x.close);
+
+const e91=ema(cl1,9);
+const e211=ema(cl1,21);
+const e501=ema(cl1,50);
+
+const e95=ema(cl5,9);
+const e215=ema(cl5,21);
+const e915=ema(cl15,9);
+const e2115=ema(cl15,21);
+
+const r1=rsi(cl1);
+const r5=rsi(cl5);
+const m=macd(cl1);
+const a=atr(c1);
+const st=structure(c5);
+
+const votes=[];
+
+function add(name,dir,weight){
+votes.push({name,dir,weight});
 }
-function readSignals(){return getJSON(SIGNAL_KEY,{})}
-function writeSignal(id,s){const all=readSignals();all[id]=s;saveJSON(SIGNAL_KEY,all)}
-function getHistory(){return getJSON(KEY,[])}
+
+add("EMA 9/21 1M",e91>e211?1:-1,1.2);
+add("EMA 9/50 1M",e91>e501?1:-1,0.8);
+add("EMA 9/21 5M",e95>e215?1:-1,1.4);
+add("EMA 9/21 15M",e915>e2115?1:-1,1.5);
+add("RSI 1M",r1>53?1:r1<47?-1:0,0.7);
+add("RSI 5M",r5>53?1:r5<47?-1:0,0.9);
+add("MACD",m.hist>0?1:m.hist<0?-1:0,1.1);
+add("Estructura",st==="MÁX/MÍN ASC."?1:st==="MÁX/MÍN DESC."?-1:0,1.2);
+
+const total=votes.reduce((s,v)=>s+v.weight,0);
+const signed=votes.reduce((s,v)=>s+v.dir*v.weight,0);
+
+const directional=votes.filter(v=>v.dir!==0);
+const agree=votes.filter(v=>
+v.dir!==0&&Math.sign(v.dir)===Math.sign(signed)
+);
+
+const direction=signed>0?"UP":signed<0?"DOWN":"NO OPERAR";
+const strength=Math.abs(signed)/total;
+const confidence=Math.min(94,Math.round(50+strength*44));
+
+const support=Math.min(...c5.slice(-20).map(x=>x.low));
+const resistance=Math.max(...c5.slice(-20).map(x=>x.high));
+
+return{
+direction,confidence,
+votes:agree.length,
+voteCount:directional.length,
+e91,e211,e95,e215,e915,e2115,
+r1,r5,m,a,volume,st,support,resistance,strength
+};
+}
+
+function readSignals(){
+return getJSON(SIGNAL_KEY,{});
+}
+
+function writeSignal(id,s){
+const all=readSignals();
+all[id]=s;
+saveJSON(SIGNAL_KEY,all);
+}
+
+function getHistory(){
+return getJSON(KEY,[]);
+}
+
 function updateHistoryUI(){
-  const h=getHistory(),evaluated=h.filter(x=>x.result==="ACIERTO"||x.result==="FALLO");
-  const wins=evaluated.filter(x=>x.result==="ACIERTO").length,loss=evaluated.length-wins;
-  $("wins").textContent=wins;$("losses").textContent=loss;$("total").textContent=evaluated.length;
-  $("accuracy").textContent=evaluated.length?pct(wins/evaluated.length*100):"--";
-  $("history").innerHTML=h.length?h.slice().reverse().slice(0,12).map(x=>`<tr><td>${labelTime(x.start)}</td><td>${x.signal}</td><td class="${x.result==="ACIERTO"?"good":x.result==="FALLO"?"bad":"muted"}">${x.result||"PENDIENTE"}</td></tr>`).join(""):'<tr><td colspan="3" class="muted">Todavía no hay resultados.</td></tr>';
+
+const h=getHistory();
+const evaluated=h.filter(x=>
+x.result==="ACIERTO"||x.result==="FALLO"
+);
+
+const wins=evaluated.filter(x=>x.result==="ACIERTO").length;
+const loss=evaluated.filter(x=>x.result==="FALLO").length;
+
+$("wins").textContent=wins;
+$("losses").textContent=loss;
+$("total").textContent=evaluated.length;
+$("accuracy").textContent=evaluated.length?
+pct(wins/evaluated.length*100):"--";
+
+$("history").innerHTML=h.length?
+h.slice().reverse().slice(0,12).map(x=>
+`<tr>
+<td>${labelTime(x.start)}</td>
+<td>${x.signal}</td>
+<td class="${x.result==="ACIERTO"?"good":x.result==="FALLO"?"bad":"muted"}">${x.result||"PENDIENTE"}</td>
+</tr>`
+).join("") :
+'<tr><td colspan="3" class="muted">Todavía no hay resultados.</td></tr>';
 }
-function clearHistory(){if(confirm("¿Borrar el historial y las señales guardadas?")){localStorage.removeItem(KEY);localStorage.removeItem(SIGNAL_KEY);updateHistoryUI();$("reason").textContent="Historial borrado."}}
+
+function clearHistory(){
+if(confirm("¿Borrar el historial y las señales guardadas?")){
+localStorage.removeItem(KEY);
+localStorage.removeItem(SIGNAL_KEY);
+updateHistoryUI();
+$("reason").textContent="Historial borrado.";
+}
+}
+
 function addPending(id,signal,start,open,confidence){
-  const h=getHistory();if(h.some(x=>x.id===id))return;
-  h.push({id,start,signal,open,confidence,result:signal==="NO OPERAR"?"NO OPERAR":"PENDIENTE"});saveJSON(KEY,h);
+
+const h=getHistory();
+if(h.some(x=>x.id===id))return;
+
+h.push({
+id,start,signal,open,confidence,
+result:"PENDIENTE"
+});
+
+saveJSON(KEY,h);
 }
+
 function settleContracts(c15){
-  const h=getHistory(),now=Math.floor(Date.now()/1000);let changed=false;
-  for(const x of h){
-    if(x.result!=="PENDIENTE"||now<x.start+period)continue;
-    const candle=c15.find(c=>c.t===x.start);
-    if(!candle)continue;
-    const close=candle.close;
-    x.close=close;x.result=x.signal==="UP"?(close>x.open?"ACIERTO":"FALLO"):(close<x.open?"ACIERTO":"FALLO");
-    if(close===x.open)x.result="EMPATE";
-    changed=true;
-  }
-  if(changed)saveJSON(KEY,h);
+
+const h=getHistory();
+const now=Math.floor(Date.now()/1000);
+let changed=false;
+
+for(const x of h){
+
+if(x.result!=="PENDIENTE"||now<x.start+period)continue;
+
+const candle=c15.find(c=>c.t===x.start);
+if(!candle)continue;
+
+const close=candle.close;
+x.close=close;
+
+if(close===x.open)x.result="EMPATE";
+else if(x.signal==="UP")x.result=close>x.open?"ACIERTO":"FALLO";
+else if(x.signal==="DOWN")x.result=close<x.open?"ACIERTO":"FALLO";
+
+changed=true;
 }
+
+if(changed)saveJSON(KEY,h);
+}
+
 function setSignal(s,why,range){
-  $("signal").textContent=s;$("signal").className="signal "+(s==="UP"?"up":s==="DOWN"?"down":"wait");
-  $("reason").textContent=why;$("range").textContent=range;
+
+$("signal").textContent=s;
+
+$("signal").className="signal "+
+(s==="UP"?"up":s==="DOWN"?"down":"wait");
+
+$("reason").textContent=why;
+$("range").textContent=range;
 }
+
+function updateTechnical(model){
+
+$("ema1").textContent=`${fmt(model.e91)} / ${fmt(model.e211)}`;
+$("ema5").textContent=`${fmt(model.e95)} / ${fmt(model.e215)}`;
+$("ema15").textContent=`${fmt(model.e915)} / ${fmt(model.e2115)}`;
+
+$("rsi").textContent=`${model.r1.toFixed(1)} / ${model.r5.toFixed(1)}`;
+$("macd").textContent=fmt(model.m.hist);
+$("structure").textContent=model.st;
+
+$("support").textContent=money(model.support);
+$("resistance").textContent=money(model.resistance);
+
+$("confidence").textContent=model.confidence+" / 100";
+$("votes").textContent=model.votes+" confirmaciones";
+$("atr").textContent=money(model.a);
+
+$("volume").textContent=
+Number.isFinite(model.volume)?model.volume.toFixed(2)+"x":"--";
+
+$("confidenceBar").style.width=model.confidence+"%";
+}
+
 async function refreshNow(){
-  if(busy)return;busy=true;$("connection").textContent="ACTUALIZANDO";
-  try{
-    const now=Math.floor(Date.now()/1000);
-    const [raw1,raw5,raw15,price]=await Promise.all([fetchCandles(60),fetchCandles(300),fetchCandles(900),fetchTicker()]);
-    const c1=closed(raw1,60,now),c5=closed(raw5,300,now),c15=closed(raw15,900,now);
-    if(c1.length<60||c5.length<50||c15.length<30)throw new Error("No hay suficientes velas cerradas para un análisis fiable.");
-    const start=contractStart(now),current15=raw15.find(c=>c.t===start);
-    if(!current15)throw new Error("Coinbase todavía no entregó la vela de apertura del contrato actual.");
-    const open=current15.open,elapsed=(now-start)/60,remaining=15-elapsed;
-    $("price").textContent=money(price);$("change").textContent=(price-open>=0?"+":"")+money(price-open);
-    $("change").className="price "+(price>=open?"up":"down");
-    $("contract").textContent=`Contrato ${labelTime(start)} – ${labelTime(start+period)} · Apertura BTC ${money(open)} · Faltan ${remaining.toFixed(1)} min`;
-    $("window").textContent=elapsed>=2&&elapsed<=9.5?"VENTANA DE ANÁLISIS":elapsed<2?"ESPERANDO MINUTO 2":"VENTANA CERRADA";
-    const model=scoreModel(c1,c5,c15,price,relativeVolume(c1));
-    lastData=model;
-    $("ema1").textContent=`${fmt(model.e91)} / ${fmt(model.e211)}`;
-    $("ema5").textContent=`${fmt(model.e95)} / ${fmt(model.e215)}`;
-    $("ema15").textContent=`${fmt(model.e915)} / ${fmt(model.e2115)}`;
-    $("rsi").textContent=`${model.r1.toFixed(1)} / ${model.r5.toFixed(1)}`;
-    $("macd").textContent=fmt(model.m.hist);$("structure").textContent=model.st;
-    $("support").textContent=money(model.support);$("resistance").textContent=money(model.resistance);
-    $("confidence").textContent=model.confidence+" / 100";$("votes").textContent=model.votes+" confirmaciones";
-    $("atr").textContent=money(model.a);$("volume").textContent=Number.isFinite(model.volume)?model.volume.toFixed(2)+"x":"--";
-    $("confidenceBar").style.width=model.confidence+"%";
-    const existing=readSignals()[String(start)];
-    if(existing){
-      setSignal(existing.signal,`Decisión fija para este contrato. ${existing.reason}`,existing.range);
-    }else if(elapsed<2){
-      setSignal("ESPERANDO","El bot espera al menos 2 minutos de datos del contrato antes de decidir.","Rango estimado: --");
-    }else if(elapsed>9.5){
-      setSignal("NO OPERAR","La ventana de entrada terminó. Se espera el próximo contrato.","No se genera una señal tardía.");
-    }else{
-      const dataOk=Number.isFinite(model.volume)&&model.volume>=MIN_VOLUME&&model.a>0;
-      const aligned=model.votes>=MIN_VOTES;
-      let signal=model.direction;
-      let reason=`Puntuación ${model.confidence}/100; ${model.votes} confirmaciones; volumen ${model.volume.toFixed(2)}x.`;
-      if(!dataOk){signal="NO OPERAR";reason+=" Volumen insuficiente o ATR no válido."}
-      else if(!aligned){signal="NO OPERAR";reason+=" Faltan confirmaciones independientes."}
-      else if(model.confidence<MIN_SCORE){signal="NO OPERAR";reason+=" La puntuación no alcanza el umbral mínimo."}
-      else if(model.r1>74||model.r1<26){signal="NO OPERAR";reason+=" RSI extremo: riesgo de reversión."}
-      else if(model.direction==="NO OPERAR"){signal="NO OPERAR";reason+=" Indicadores sin dirección clara."}
-      const rangeText=`Rango orientativo de cierre: ${money(price-model.a)} a ${money(price+model.a)} (ATR 1M).`;
-      writeSignal(String(start),{signal,reason,range:rangeText,confidence:model.confidence,open,created:now});
-      addPending(String(start),signal,start,open,model.confidence);
-      setSignal(signal,reason,rangeText);
-    }
-    settleContracts(c15);updateHistoryUI();$("connection").textContent="DATOS OK";$("connection").className="pill good";
-  }catch(e){
-    $("connection").textContent="ERROR DE DATOS";$("connection").className="pill bad";
-    setSignal("NO OPERAR",e.message+" No se inventa una señal.","Rango de cierre no disponible.");
-  }finally{busy=false}
+
+if(busy)return;
+busy=true;
+
+$("connection").textContent="ACTUALIZANDO";
+
+try{
+
+const now=Math.floor(Date.now()/1000);
+
+const [raw1,raw5,raw15,price]=await Promise.all([
+fetchCandles(60),
+fetchCandles(300),
+fetchCandles(900),
+fetchTicker()
+]);
+
+const c1=closed(raw1,60,now);
+const c5=closed(raw5,300,now);
+const c15=closed(raw15,900,now);
+
+if(c1.length<60||c5.length<50||c15.length<30){
+throw new Error("Velas insuficientes para un análisis fiable.");
 }
-updateHistoryUI();refreshNow();setInterval(refreshNow,REFRESH_MS);
+
+const start=contractStart(now);
+const current15=raw15.find(c=>c.t===start);
+
+if(!current15){
+throw new Error("No se encontró la vela de apertura del contrato.");
+}
+
+const open=current15.open;
+const elapsed=(now-start)/60;
+const remaining=15-elapsed;
+
+$("price").textContent=money(price);
+$("change").textContent=(price-open>=0?"+":"")+money(price-open);
+$("change").className="price "+(price>=open?"up":"down");
+
+$("contract").textContent=
+`Contrato ${labelTime(start)} – ${labelTime(start+period)} · Apertura BTC ${money(open)} · Faltan ${remaining.toFixed(1)} min`;
+
+$("window").textContent=
+elapsed>=MINUTE_START&&elapsed<=MINUTE_END?
+"VENTANA DE ANÁLISIS":
+elapsed<MINUTE_START?"ESPERANDO MINUTO 2":"VENTANA CERRADA";
+
+const volume=relativeVolume(c1);
+const model=scoreModel(c1,c5,c15,price,volume);
+
+lastData=model;
+updateTechnical(model);
+
+const existing=readSignals()[String(start)];
+
+if(existing){
+
+setSignal(
+existing.signal,
+`Decisión fija para este contrato. ${existing.reason}`,
+existing.range
+);
+
+}else if(elapsed<MINUTE_START){
+
+setSignal(
+"ESPERANDO",
+"El bot espera al menos 2 minutos de datos del contrato.",
+"Rango estimado: esperando ventana de análisis."
+);
+
+}else if(elapsed>MINUTE_END){
+
+const reason="Ventana de análisis terminada sin condiciones suficientes. No se fuerza una operación.";
+
+const rangeText="No se confirma un rango de cierre fiable.";
+
+writeSignal(String(start),{
+signal:"NO OPERAR",
+reason,
+range:rangeText,
+confidence:model.confidence,
+open,
+created:now
+});
+
+setSignal("NO OPERAR",reason,rangeText);
+
+}else{
+
+/* Validación de calidad */
+
+const atrValid=
+Number.isFinite(model.a)&&
+model.a>0&&
+model.a<price*0.02;
+
+const volumeValid=
+Number.isFinite(model.volume)&&
+model.volume>=MIN_VOLUME;
+
+const votesValid=model.votes>=MIN_VOTES;
+const scoreValid=model.confidence>=MIN_SCORE;
+
+const rsiValid=
+Number.isFinite(model.r1)&&
+model.r1<=74&&model.r1>=26;
+
+const directionValid=model.direction!=="NO OPERAR";
+
+const rangeText=
+Number.isFinite(model.a)?
+`Rango orientativo de cierre: ${money(price-model.a)} a ${money(price+model.a)} (ATR 1M).`:
+"Rango estimado pendiente de datos válidos.";
+
+let blockers=[];
+
+if(!volumeValid)blockers.push("volumen todavía insuficiente");
+if(!atrValid)blockers.push("ATR no válido");
+if(!votesValid)blockers.push("faltan confirmaciones");
+if(!scoreValid)blockers.push("puntuación inferior a 80");
+if(!rsiValid)blockers.push("RSI extremo o inválido");
+if(!directionValid)blockers.push("dirección sin confirmar");
+
+const valid=
+volumeValid&&
+atrValid&&
+votesValid&&
+scoreValid&&
+rsiValid&&
+directionValid;
+
+if(valid){
+
+const reason=
+`Señal confirmada: ${model.confidence}/100; ${model.votes} confirmaciones; volumen ${model.volume.toFixed(2)}x. Decisión fija para este contrato.`;
+
+const signal=model.direction;
+
+/* Guardar únicamente la primera señal válida */
+
+writeSignal(String(start),{
+signal,
+reason,
+range:rangeText,
+confidence:model.confidence,
+open,
+created:now
+});
+
+addPending(
+String(start),
+signal,
+start,
+open,
+model.confidence
+);
+
+setSignal(signal,reason,rangeText);
+
+}else{
+
+/* No guardar NO OPERAR todavía.
+   Seguir analizando hasta el límite de la ventana. */
+
+setSignal(
+"ESPERANDO",
+`Reevaluando el contrato. Puntuación ${model.confidence}/100; ${model.votes} confirmaciones; volumen ${Number.isFinite(model.volume)?model.volume.toFixed(2):"--"}x. Pendiente: ${blockers.join(", ")}.`,
+rangeText
+);
+
+}
+
+}
+
+settleContracts(c15);
+updateHistoryUI();
+
+$("connection").textContent="DATOS OK";
+$("connection").className="pill good";
+
+}catch(e){
+
+$("connection").textContent="ERROR DE DATOS";
+$("connection").className="pill bad";
+
+setSignal(
+"ESPERANDO",
+e.message+" Se conserva la protección contra datos incompletos.",
+"Rango de cierre no disponible."
+);
+
+}finally{
+busy=false;
+}
+}
+
+updateHistoryUI();
+refreshNow();
+setInterval(refreshNow,REFRESH_MS);
+
 </script>
 </body>
 </html>
