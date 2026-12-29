@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>KALSHI QUANT AI COMBO 15M ELITE · WORKER</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#122238;--line:#263c56;--text:#eaf2ff;--muted:#91a5bd;--green:#19d99b;--yellow:#ffc85a;--red:#ff7b7b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+main{max-width:950px;margin:auto;padding:18px}h1{font-size:22px}.muted,.small{color:var(--muted);font-size:13px;line-height:1.5}
+.panel,.item{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button{background:#205b9b;color:white;border:0;border-radius:10px;padding:13px 17px;font-weight:bold}
+button.alt{background:#26394f}button:disabled{opacity:.5}
+input{width:100%;background:#091727;color:white;border:1px solid var(--line);border-radius:9px;padding:12px}
+a{color:#8ec5ff;overflow-wrap:anywhere}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.tag{color:var(--yellow);font-weight:bold}.ok{color:var(--green)}.bad{color:var(--red)}
+.item h3{font-size:16px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1>⚡ KALSHI QUANT AI COMBO 15M ELITE</h1>
+<p class="muted">Escáner de contratos · Tres candidatos · Compra manual · Datos públicos de Kalshi</p>
+<section class="panel">
+<h3>Conexión con Kalshi</h3>
+<label class="small" for="worker">Cloudflare Worker</label>
+<input id="worker" value="https://kalshi-combo-15m-worker.iyor-cordoba.workers.dev">
+<p class="small">La página consulta Kalshi a través de tu Worker para evitar el bloqueo CORS de Safari.</p>
+<div class="row"><button id="scan">BUSCAR MERCADOS</button><button class="alt" id="clear">LIMPIAR</button></div>
+<p id="status" class="small">Listo para consultar.</p>
+<div id="diag" class="small"></div>
+</section>
+<section class="panel">
+<h3>Combo candidato · 3 contratos</h3>
+<p class="small">Se ordenan por actividad disponible. Son candidatos para revisar, no predicciones ni garantía de ganancia. Una selección de tres contratos no significa que Kalshi ofrezca una cotización conjunta.</p>
+<div id="combo" class="small">Pulsa «Buscar mercados».</div>
+</section>
+<section class="panel">
+<h3>Mercados encontrados</h3>
+<div id="results" class="grid"></div>
+</section>
+<section class="panel">
+<h3>Compra manual en Kalshi</h3>
+<p class="small">Abre cada contrato, revisa reglas y precios. Si tu cuenta ofrece Combos/RFQ, solicita allí una cotización. Esta página no crea RFQ ni envía órdenes.</p>
+<a href="https://kalshi.com" target="_blank" rel="noopener">Abrir Kalshi</a>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function price(v){if(v==null||v==="")return "N/D";const n=Number(v);return Number.isFinite(n)?(n<=1?(n*100).toFixed(1)+"¢":n.toFixed(1)+"¢"):"N/D";}
+function volume(m){return Number(m.volume_24h_fp??m.volume_24h??m.volume_fp??m.volume??0)||0;}
+function interest(m){return Number(m.open_interest_fp??m.open_interest??0)||0;}
+function activity(m){return volume(m)+interest(m)*.25;}
+function contractUrl(t){return "https://kalshi.com/markets/"+encodeURIComponent(t);}
+function render(markets,candidates){
+ const a=(markets||[]).slice().sort((x,y)=>activity(y)-activity(x));
+ $("results").innerHTML=a.map(m=>`<article class="item"><h3>${esc(m.title||m.ticker||"Contrato")}</h3><p class="small">${esc(m.ticker||"Sin ticker")} · ${esc(m.status||"")}</p><p>YES ask: <b>${price(m.yes_ask_dollars??m.yes_ask??m.last_price_dollars??m.last_price)}</b> · NO ask: <b>${price(m.no_ask_dollars??m.no_ask)}</b></p><p class="small">Volumen 24h: ${esc(m.volume_24h_fp??m.volume_24h??m.volume??"—")} · Interés abierto: ${esc(m.open_interest_fp??m.open_interest??"—")}</p><a href="${contractUrl(m.ticker)}" target="_blank" rel="noopener">Abrir contrato en Kalshi</a></article>`).join("")||'<p class="small">No hay contratos para mostrar.</p>';
+ const c=(candidates&&candidates.length?candidates:a.slice(0,3)).slice(0,3);
+ $("combo").innerHTML=c.length===3?c.map((m,i)=>`<p><b>${i+1}. ${esc(m.title||m.ticker)}</b><br><span class="small">${esc(m.ticker)}</span><br><a href="${contractUrl(m.ticker)}" target="_blank" rel="noopener">Abrir contrato ${i+1} en Kalshi</a></p>`).join("")+"<p class='tag'>Tres contratos candidatos encontrados. Revisa cada contrato y confirma manualmente en Kalshi.</p>":`Solo se recibieron ${c.length} contratos. No se completa un combo de tres.`;
+}
+async function scan(){
+ const btn=$("scan");btn.disabled=true;$("status").textContent="Consultando Worker…";$("diag").innerHTML="";$("combo").textContent="Esperando respuesta…";$("results").innerHTML="";
+ try{
+  const base=$("worker").value.trim().replace(/\/+$/,"");
+  const r=await fetch(base+"/api/markets",{method:"GET",headers:{Accept:"application/json"},cache:"no-store"});
+  if(!r.ok)throw new Error("Worker HTTP "+r.status);
+  const data=await r.json();
+  if(!data||!Array.isArray(data.markets))throw new Error(data.error||"Respuesta del Worker sin markets[]");
+  render(data.markets,data.combo_candidates||[]);
+  $("status").innerHTML=`<b class="${data.failed_series?"bad":"ok"}">${Number(data.total_markets??data.markets.length)} contratos · ${Number(data.successful_series??0)}/5 series correctas · ${Number(data.failed_series??0)} fallidas.</b>`;
+  $("diag").innerHTML=(data.series_results||[]).map(x=>x.ok?`<p class="ok">✓ ${esc(x.series)}: ${esc(x.count)} contratos</p>`:`<p class="bad">✖ ${esc(x.series)}: ${esc(x.error||"Error")}</p>`).join("");
+ }catch(e){
+  $("status").innerHTML=`<b class="bad">Error al consultar el Worker: ${esc(e.message||e)}</b>`;
+  $("combo").textContent="No se pudo generar el combo. Comprueba la dirección del Worker.";
+ }finally{btn.disabled=false;}
+}
+$("scan").addEventListener("click",scan);
+$("clear").addEventListener("click",()=>{$("results").innerHTML="";$("combo").textContent="Pulsa «Buscar mercados».";$("status").textContent="Limpio.";$("diag").innerHTML="";});
+</script></body></html>
