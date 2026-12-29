@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>KALSHI QUANT AI COMBO 15M ELITE · FIX</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#122238;--line:#263c56;--text:#eaf2ff;--muted:#91a5bd;--green:#19d99b;--yellow:#ffc85a;--red:#ff7b7b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+main{max-width:950px;margin:auto;padding:18px}h1{font-size:22px}.muted,.small{color:var(--muted);font-size:13px;line-height:1.5}
+.panel,.item{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button{background:#205b9b;color:white;border:0;border-radius:10px;padding:13px 17px;font-weight:bold}
+button.alt{background:#26394f}button:disabled{opacity:.5}
+input,select{width:100%;background:#091727;color:white;border:1px solid var(--line);border-radius:9px;padding:12px}
+a{color:#8ec5ff;overflow-wrap:anywhere}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.tag{color:var(--yellow);font-weight:bold}.ok{color:var(--green)}.bad{color:var(--red)}
+.item h3{font-size:16px}.hint{border-left:3px solid var(--yellow);padding-left:10px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1>⚡ KALSHI QUANT AI COMBO 15M ELITE</h1>
+<p class="muted">Escáner público de mercados · Combo candidato de 3 contratos · Compra manual</p>
+
+<section class="panel">
+<h3>Conexión con Kalshi</h3>
+<label class="small" for="api">API pública</label>
+<input id="api" value="https://external-api.kalshi.com/trade-api/v2">
+<p class="small">La página prueba la conexión directa desde Safari. Si el navegador bloquea CORS, el diagnóstico lo indicará; no confundirá ese error con “cero contratos”.</p>
+<div class="row"><button id="scan">BUSCAR MERCADOS</button><button class="alt" id="clear">LIMPIAR</button></div>
+<p id="status" class="small">Listo para consultar.</p>
+<div id="diagnostics" class="small"></div>
+</section>
+
+<section class="panel">
+<h3>Combo candidato · 3 contratos</h3>
+<p class="small">Ordenados por actividad pública. Son candidatos para revisar, no predicciones ni una garantía de ganancia. No se completa el combo si no hay tres contratos.</p>
+<div id="combo" class="small">Pulsa «Buscar mercados».</div>
+</section>
+
+<section class="panel">
+<h3>Mercados encontrados</h3>
+<div id="results" class="grid"></div>
+</section>
+
+<section class="panel">
+<h3>Compra manual en Kalshi</h3>
+<p class="small">Abre cada contrato, revisa sus reglas y precio. Si tu cuenta ofrece Combos/RFQ, solicita allí una cotización de las tres selecciones. Esta página no crea RFQ ni envía órdenes.</p>
+<a href="https://kalshi.com" target="_blank" rel="noopener">Abrir Kalshi</a>
+</section>
+</main>
+<script>
+const SERIES=["KXBTC15M","KXETH15M","KXDOGE15M","KXSOL15M","KXXRP15M"];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function cents(v){if(v==null)return "N/D";let n=Number(v);return Number.isFinite(n)?(n>1?n.toFixed(1)+"¢":(n*100).toFixed(1)+"¢"):"N/D";}
+function link(t){return "https://kalshi.com/markets/"+encodeURIComponent(t);}
+function rank(m){return Number(m.volume_24h||m.volume||0)+Number(m.open_interest||0)*.25;}
+function endpoint(base,series){
+ const u=new URL(base.replace(/\/+$/,"")+"/markets");
+ u.searchParams.set("series_ticker",series);
+ u.searchParams.set("status","open");
+ u.searchParams.set("limit","100");
+ return u.toString();
+}
+async function getSeries(base,s){
+ const url=endpoint(base,s);
+ let r;
+ try{r=await fetch(url,{method:"GET",headers:{Accept:"application/json"},mode:"cors",cache:"no-store"});}
+ catch(e){throw Error(s+": fallo de red/CORS ("+(e.message||"fetch failed")+")");}
+ if(!r.ok)throw Error(s+": HTTP "+r.status+" "+r.statusText);
+ let j;try{j=await r.json()}catch(e){throw Error(s+": respuesta no es JSON");}
+ if(!Array.isArray(j.markets))throw Error(s+": la respuesta no contiene markets[]");
+ return j.markets;
+}
+function render(ms){
+ const a=ms.slice().sort((x,y)=>rank(y)-rank(x));
+ $("results").innerHTML=a.map(m=>`<article class="item"><h3>${esc(m.title||m.ticker||"Contrato")}</h3><p class="small">${esc(m.ticker||"Sin ticker")}</p><p>YES: <b>${cents(m.yes_ask??m.last_price??m.yes_bid)}</b> · NO: <b>${cents(m.no_ask??m.last_price??m.no_bid)}</b></p><p class="small">Volumen 24h: ${esc(m.volume_24h??"—")} · Interés abierto: ${esc(m.open_interest??"—")}</p><a href="${link(m.ticker)}" target="_blank" rel="noopener">Abrir contrato en Kalshi</a></article>`).join("")||'<p class="small">No se devolvieron contratos abiertos en las series consultadas.</p>';
+ const c=a.slice(0,3);
+ $("combo").innerHTML=c.length===3?c.map((m,i)=>`<p><b>${i+1}. ${esc(m.title||m.ticker)}</b><br><a href="${link(m.ticker)}" target="_blank" rel="noopener">Abrir ${esc(m.ticker)}</a></p>`).join("")+"<p class='tag'>Tres candidatos encontrados. No es una orden ni una cotización RFQ confirmada.</p>":`Solo se encontraron ${c.length} contratos válidos. No se completa un combo de tres.`;
+}
+async function scan(){
+ $("scan").disabled=true;$("status").textContent="Consultando cinco series en paralelo…";$("diagnostics").innerHTML="";
+ $("results").innerHTML="";$("combo").textContent="Esperando respuestas…";
+ const base=$("api").value.trim().replace(/\/+$/,"");
+ if(!/^https:\/\/[a-z0-9.-]+\/trade-api\/v2$/i.test(base)){
+  $("status").textContent="Dirección inválida. Usa la URL base terminada en /trade-api/v2.";
+  $("scan").disabled=false;return;
+ }
+ const outcomes=await Promise.all(SERIES.map(async s=>{
+  try{const markets=await getSeries(base,s);return {series:s,markets};}
+  catch(e){return {series:s,error:e.message};}
+ }));
+ const all=outcomes.flatMap(x=>x.markets||[]);
+ const unique=[...new Map(all.filter(m=>m&&m.ticker).map(m=>[m.ticker,m])).values()];
+ render(unique);
+ const failures=outcomes.filter(x=>x.error);
+ $("status").innerHTML=`<b class="${failures.length?"bad":"ok"}">${unique.length} contratos recibidos · ${5-failures.length}/5 series consultadas correctamente.</b>`;
+ $("diagnostics").innerHTML=outcomes.map(x=>x.error?`<p class="bad">✖ ${esc(x.error)}</p>`:`<p class="ok">✓ ${esc(x.series)}: ${x.markets.length} contratos devueltos</p>`).join("");
+ if(failures.length===5){
+  $("combo").innerHTML="<p class='hint'>Las cinco consultas fallaron desde este navegador. Esto suele indicar bloqueo de red/CORS o una respuesta del servidor. La prueba individual de una URL en Safari no demuestra que JavaScript pueda leerla.</p>";
+ }else if(unique.length===0){
+  $("combo").textContent="Las consultas respondieron, pero no devolvieron contratos abiertos para estas series.";
+ }
+ $("scan").disabled=false;
+}
+$("scan").addEventListener("click",scan);
+$("clear").addEventListener("click",()=>{$("results").innerHTML="";$("combo").textContent="Pulsa «Buscar mercados».";$("status").textContent="Limpio.";$("diagnostics").innerHTML="";});
+</script></body></html>
