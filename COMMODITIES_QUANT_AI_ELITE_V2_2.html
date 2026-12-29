@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>COMMODITIES QUANT AI ELITE V2.2</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#122238;--line:#263c56;--text:#eaf2ff;--muted:#91a5bd;--green:#19d99b;--red:#ff6477;--yellow:#ffc85a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+main{max-width:1050px;margin:auto;padding:17px}
+header{padding:15px 0 22px}
+h1{font-size:22px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.5}
+.panel,.market{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:15px}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:14px 20px;font-weight:bold;background:#205b9b;color:white}
+button.stop{background:#27394f}
+.stats,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid{grid-template-columns:repeat(2,1fr)}
+.stat{background:#091727;border:1px solid var(--line);padding:14px;border-radius:12px}
+.stat strong{font-size:23px;display:block;margin-bottom:7px}
+.market h2{font-size:18px;margin:0}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.price{font-size:25px;font-weight:bold;margin:18px 0 8px}
+.signal{font-size:22px;font-weight:bold;margin:14px 0}
+.up{color:var(--green)}.down{color:var(--red)}.wait{color:var(--yellow)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px}
+.metric{background:#091727;padding:10px;border-radius:9px;font-size:12px;color:var(--muted)}
+.metric b{display:block;color:var(--text);font-size:15px;margin-top:5px}
+.small{font-size:12px;color:var(--muted)}
+.status{padding:10px;border-radius:9px;background:#091727;margin-top:12px;color:var(--muted)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<h1>⚡ COMMODITIES QUANT AI ELITE V2.2</h1>
+<p>RADAR MULTI-MERCADO · CICLOS DE 15 MINUTOS</p>
+<p>Yahoo Finance · Worker propio · Sin Twelve Data · Manual only</p>
+</header>
+
+<section class="panel">
+<h3>Conexión de mercado</h3>
+<div class="controls">
+<button onclick="startRadar()">INICIAR RADAR</button>
+<button class="stop" onclick="stopRadar()">DETENER</button>
+</div>
+<div id="connection" class="status">Esperando conexión...</div>
+<p class="small">Actualización cada 60 segundos. Solo se analizan velas cerradas. Si faltan datos, no se inventa ninguna señal.</p>
+</section>
+
+<section class="panel">
+<h3>Resumen del radar</h3>
+<div class="stats">
+<div class="stat"><strong id="received">0/8</strong><span class="small">Datos recibidos</span></div>
+<div class="stat"><strong id="strong">0/2</strong><span class="small">Señales fuertes</span></div>
+<div class="stat"><strong id="updated">--</strong><span class="small">Última consulta</span></div>
+<div class="stat"><strong id="wins">0</strong><span class="small">Aciertos registrados</span></div>
+<div class="stat"><strong id="losses">0</strong><span class="small">Fallos registrados</span></div>
+<div class="stat"><strong id="accuracy">--</strong><span class="small">Porcentaje histórico</span></div>
+</div>
+</section>
+
+<section class="panel">
+<h3>Los 8 mercados</h3>
+<div id="markets" class="grid"></div>
+</section>
+
+<section class="panel">
+<h3>Registro manual de resultados</h3>
+<p class="small">Registra el resultado después de comprobar el cierre real del ciclo.</p>
+<div class="controls">
+<button onclick="recordResult(true)">REGISTRAR ACIERTO</button>
+<button class="stop" onclick="recordResult(false)">REGISTRAR FALLO</button>
+<button class="stop" onclick="clearHistory()">BORRAR HISTORIAL</button>
+</div>
+<p id="historyInfo" class="small"></p>
+</section>
+
+<p class="small">Las señales son estimaciones técnicas, no probabilidades calibradas ni garantías de resultado. No se ejecutan órdenes.</p>
+</main>
+
+<script>
+const WORKER =
+"https://commoditiesquantaiworkerv21.iyor-cordoba.workers.dev";
+
+const ASSETS=[
+{name:"GOLD",symbol:"GC=F"},
+{name:"WTI OIL",symbol:"CL=F"},
+{name:"SILVER",symbol:"SI=F"},
+{name:"BRENT OIL",symbol:"BZ=F"},
+{name:"NATURAL GAS",symbol:"NG=F"},
+{name:"COPPER",symbol:"HG=F"},
+{name:"PLATINUM",symbol:"PL=F"},
+{name:"PALLADIUM",symbol:"PA=F"}
+];
+
+const KEY="commodities_elite_v22_history";
+let running=false;
+let timer=null;
+let latest={};
+
+function loadHistory(){
+try{return JSON.parse(localStorage.getItem(KEY))||{wins:0,losses:0}}
+catch(e){return {wins:0,losses:0}}
+}
+
+function saveHistory(h){
+localStorage.setItem(KEY,JSON.stringify(h));
+updateHistory();
+}
+
+function updateHistory(){
+const h=loadHistory();
+document.getElementById("wins").textContent=h.wins;
+document.getElementById("losses").textContent=h.losses;
+const total=h.wins+h.losses;
+document.getElementById("accuracy").textContent=
+total?Math.round(h.wins/total*100)+"%":"--";
+document.getElementById("historyInfo").textContent=
+"Resultados registrados: "+total;
+}
+
+function recordResult(win){
+const h=loadHistory();
+if(win)h.wins++;
+else h.losses++;
+saveHistory(h);
+}
+
+function clearHistory(){
+if(!confirm("¿Borrar todo el historial?"))return;
+saveHistory({wins:0,losses:0});
+}
+
+function ema(values,period){
+if(values.length<period)return null;
+const k=2/(period+1);
+let result=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+for(let i=period;i<values.length;i++)
+result=values[i]*k+result*(1-k);
+return result;
+}
+
+function rsi(values,period=14){
+if(values.length<=period)return null;
+let gains=0,losses=0;
+for(let i=values.length-period;i<values.length;i++){
+const d=values[i]-values[i-1];
+if(d>0)gains+=d;
+else losses-=d;
+}
+if(losses===0)return 100;
+return 100-(100/(1+gains/losses));
+}
+
+function candlesFromYahoo(json){
+const result=json?.chart?.result?.[0];
+if(!result)throw Error(json?.chart?.error?.description||"Sin datos");
+
+const q=result.indicators?.quote?.[0];
+if(!q)throw Error("Sin velas");
+
+const candles=result.timestamp.map((t,i)=>({
+time:t,
+open:q.open[i],
+high:q.high[i],
+low:q.low[i],
+close:q.close[i],
+volume:q.volume?.[i]||0
+})).filter(c=>
+Number.isFinite(c.close)&&
+Number.isFinite(c.high)&&
+Number.isFinite(c.low)&&
+Number.isFinite(c.open)
+);
+
+// La última vela puede estar todavía formándose.
+if(candles.length>1)candles.pop();
+return candles;
+}
+
+function aggregate(candles,size){
+const out=[];
+for(let i=0;i+size<=candles.length;i+=size){
+const group=candles.slice(i,i+size);
+out.push({
+open:group[0].open,
+close:group[group.length-1].close,
+high:Math.max(...group.map(x=>x.high)),
+low:Math.min(...group.map(x=>x.low))
+});
+}
+return out;
+}
+
+function analyze(candles){
+if(candles.length<80)throw Error("Historial insuficiente");
+
+const closes=candles.map(c=>c.close);
+const last=closes.at(-1);
+const e9=ema(closes,9);
+const e21=ema(closes,21);
+const e50=ema(closes,50);
+const rv=rsi(closes);
+
+const five=aggregate(candles,5);
+const fifteen=aggregate(candles,15);
+
+if(five.length<10||fifteen.length<5)
+throw Error("Faltan velas para confirmar tendencia");
+
+const c5=five.map(x=>x.close);
+const c15=fifteen.map(x=>x.close);
+const e5=ema(c5,5);
+const e15=ema(c15,9);
+
+let votes=0;
+let score=0;
+
+if(e9>e21){votes++;score+=20}
+else{votes--;score-=20}
+
+if(e21>e50){votes++;score+=20}
+else{votes--;score-=20}
+
+if(last>e9){votes++;score+=15}
+else{votes--;score-=15}
+
+if(e5>ema(c5,10)){votes++;score+=20}
+else{votes--;score-=20}
+
+if(c15.at(-1)>e15){votes++;score+=15}
+else{votes--;score-=15}
+
+if(rv>=52&&rv<=72){score+=10}
+else if(rv<=48&&rv>=28){score-=10}
+
+const momentum=last-closes.at(-6);
+if(momentum>0)score+=10;
+else if(momentum<0)score-=10;
+
+const strength=Math.min(95,Math.round(50+Math.abs(score)/2));
+
+let signal="NO OPERAR";
+if(votes>=4&&score>=45&&strength>=75)
+signal="SUBE";
+else if(votes<=-4&&score<=-45&&strength>=75)
+signal="BAJA";
+
+return {
+price:last,e9,e21,e50,rsi:rv,
+votes,score,strength,signal,
+timestamp:candles.at(-1).time
+};
+}
+
+function fmt(n){
+return Number(n).toLocaleString("en-US",{
+minimumFractionDigits:2,maximumFractionDigits:4
+});
+}
+
+function card(asset,data,error){
+const id=asset.symbol;
+const signal=data?.signal||"SIN DATOS";
+const cls=signal==="SUBE"?"up":
+signal==="BAJA"?"down":"wait";
+
+return `
+<div class="market">
+<div class="top">
+<h2>${asset.name}</h2>
+<span class="small">15M RADAR</span>
+</div>
+<div class="small">${asset.symbol}</div>
+<div class="price">${data?fmt(data.price):"—"}</div>
+<div class="small">${error||"Última vela cerrada"}</div>
+<div class="signal ${cls}">${signal}</div>
+<div>Fuerza técnica: ${data?data.strength+"%":"—"}</div>
+<div>Confirmaciones: ${data?Math.abs(data.votes)+"/6":"—"}</div>
+<div class="metrics">
+<div class="metric">RSI<b>${data?data.rsi.toFixed(1):"—"}</b></div>
+<div class="metric">EMA 9<b>${data?fmt(data.e9):"—"}</b></div>
+<div class="metric">EMA 21<b>${data?fmt(data.e21):"—"}</b></div>
+<div class="metric">EMA 50<b>${data?fmt(data.e50):"—"}</b></div>
+<div class="metric">Momentum<b>${data?data.score:"—"}</b></div>
+<div class="metric">Votos<b>${data?data.votes:"—"}</b></div>
+</div>
+</div>`;
+}
+
+async function getMarket(asset){
+const url=WORKER+"/?symbol="+
+encodeURIComponent(asset.symbol)+"&interval=1m";
+
+const response=await fetch(url,{cache:"no-store"});
+if(!response.ok)throw Error("HTTP "+response.status);
+const json=await response.json();
+const candles=candlesFromYahoo(json);
+const result=analyze(candles);
+
+const age=Date.now()/1000-result.timestamp;
+if(age>240)throw Error("Velas atrasadas");
+
+return result;
+}
+
+async function refresh(){
+if(!running)return;
+
+document.getElementById("connection").textContent=
+"Consultando mercados...";
+
+const results=await Promise.all(ASSETS.map(async asset=>{
+try{
+const data=await getMarket(asset);
+latest[asset.symbol]=data;
+return {asset,data};
+}catch(e){
+return {asset,error:e.message};
+}
+}));
+
+let received=0;
+let strong=0;
+
+document.getElementById("markets").innerHTML=
+results.map(item=>{
+if(item.data){
+received++;
+if(item.data.signal!=="NO OPERAR")strong++;
+}
+return card(item.asset,item.data,item.error);
+}).join("");
+
+document.getElementById("received").textContent=received+"/8";
+document.getElementById("strong").textContent=strong+"/2";
+document.getElementById("updated").textContent=
+new Date().toLocaleTimeString();
+
+document.getElementById("connection").textContent=
+received+" de 8 mercados recibidos · "+(strong>0?
+"Señales técnicas detectadas":"Esperando confirmaciones");
+
+if(running)timer=setTimeout(refresh,60000);
+}
+
+function startRadar(){
+if(running)return;
+running=true;
+document.getElementById("connection").textContent="Iniciando...";
+refresh();
+}
+
+function stopRadar(){
+running=false;
+clearTimeout(timer);
+document.getElementById("connection").textContent="Radar detenido";
+}
+
+function initialize(){
+document.getElementById("markets").innerHTML=
+ASSETS.map(a=>card(a,null,"Esperando datos")).join("");
+updateHistory();
+}
+
+initialize();
+</script>
+</body>
+</html>
