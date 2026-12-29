@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>COMMODITIES QUANT AI ELITE V2</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101d2e;--panel2:#0c1726;--line:#24364c;--text:#edf4ff;--muted:#8ea3bd;--green:#35d39a;--red:#ff657a;--amber:#f4c66a;--blue:#70aaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% -10%,#17304b 0,transparent 36%),var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1050px;margin:auto;padding:18px 14px 40px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.brand{font-size:19px;font-weight:850;letter-spacing:.3px}.sub{color:var(--muted);font-size:12px}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--muted);font-size:11px}
+.panel{background:linear-gradient(145deg,#122238,#0d1929);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 10px 30px #0002}
+h2{font-size:14px;margin:0 0 10px}p{margin:7px 0;color:var(--muted)}label{display:block;color:var(--muted);font-size:12px;margin:8px 0 5px}
+input,button{font:inherit;border-radius:10px}input{width:100%;background:#081321;color:var(--text);border:1px solid var(--line);padding:12px;outline:none}button{border:0;background:#2879df;color:white;padding:11px 14px;font-weight:750;cursor:pointer}button.secondary{background:#1a2b40;border:1px solid var(--line);color:var(--text)}button:disabled{opacity:.5}
+.controls{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:end}.small{font-size:11px;color:var(--muted)}.status{margin-top:9px;color:var(--amber);font-size:12px;min-height:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0a1625;border:1px solid var(--line);padding:10px;border-radius:12px}.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.asset{background:#0b1726;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}.asset.best{border-color:#d5a94e;box-shadow:inset 0 0 0 1px #d5a94e33}.assethead{display:flex;justify-content:space-between;gap:8px;align-items:center}.name{font-weight:800}.symbol{font-size:10px;color:var(--muted)}.price{font-size:20px;font-weight:800;margin:12px 0 2px}.change{font-size:12px}.signal{font-weight:900;font-size:16px;margin:10px 0 4px}.up{color:var(--green)}.down{color:var(--red)}.wait{color:var(--amber)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px}.metric{background:#101f32;border-radius:8px;padding:7px}.metric span{display:block;color:var(--muted);font-size:10px}.metric b{font-size:12px}.foot{font-size:11px;color:var(--muted);margin-top:10px}.besttag{color:var(--amber);font-size:10px;font-weight:800}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.history{max-height:220px;overflow:auto;font-size:12px}.history div{padding:7px 0;border-bottom:1px solid #24364c}.warning{border-left:3px solid var(--amber);padding-left:10px;font-size:12px;color:#c7d3e2}
+@media(max-width:560px){.controls{grid-template-columns:1fr 1fr}.controls button{width:100%}.controls .keywrap{grid-column:1/-1}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.brand{font-size:16px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="brand">⚡ COMMODITIES QUANT AI ELITE</div><div class="sub">RADAR MULTI-MERCADO · CICLOS 15 MIN</div></div><div class="pill">V2 · SIN API · MANUAL ONLY</div></header>
+
+<section class="panel">
+<h2>Datos públicos de mercado</h2>
+<div class="controls"><button id="startBtn">Iniciar radar</button><button class="secondary" id="stopBtn" disabled>Detener</button></div>
+<div class="status" id="status">Listo. No necesitas API Key.</div>
+<p class="small">Fuente pública: Yahoo Finance (futuros). Consulta un mercado por turno cada 2 minutos. La disponibilidad de velas de 1 minuto depende del proveedor; si bloquea la consulta o no entrega datos, el mercado aparecerá sin datos, nunca como señal inventada.</p>
+</section>
+
+<section class="panel">
+<div class="row"><h2>Resumen del radar</h2><span class="pill" id="cycle">Ciclo: --:--</span></div>
+<div class="stats">
+ <div class="stat"><b id="activeCount">0/8</b><span>Datos recibidos</span></div>
+ <div class="stat"><b id="topCount">0/2</b><span>Selecciones fuertes</span></div>
+ <div class="stat"><b id="lastUpdate">--</b><span>Última consulta</span></div>
+</div>
+<p class="warning">Las selecciones son estimaciones técnicas, no resultados seguros. No se envían órdenes ni se garantiza el cierre del contrato.</p>
+</section>
+
+<section class="panel"><div class="row"><h2>Los 8 mercados</h2><span class="small">Los 2 mejores se resaltan</span></div><div class="grid" id="assets"></div></section>
+
+<section class="panel"><div class="row"><h2>Registro de señales</h2><button class="secondary" id="clearHistory">Borrar historial</button></div><div class="history" id="history">Todavía no hay señales registradas.</div><p class="small">El historial guarda cuándo se emitió cada señal. V2 todavía no verifica automáticamente el resultado final del contrato.</p></section>
+</main>
+<script>
+const ASSETS = [
+ {name:"Gold",symbol:"GC=F"},
+ {name:"WTI Oil",symbol:"CL=F"},
+ {name:"Silver",symbol:"SI=F"},
+ {name:"Brent Oil",symbol:"BZ=F"},
+ {name:"Natural Gas",symbol:"NG=F"},
+ {name:"Copper",symbol:"HG=F"},
+ {name:"Platinum",symbol:"PL=F"},
+ {name:"Palladium",symbol:"PA=F"}
+];
+let timer=null, cursor=0, busy=false, results={}, lastSignalKey={}, history=[];
+const $=id=>document.getElementById(id);
+const fmt=n=>Number.isFinite(n)?n.toLocaleString("en-US",{maximumFractionDigits:4}):"—";
+function setStatus(s){$("status").textContent=s}
+function aggregate(candles,size){
+ const out=[];
+ for(let i=0;i+size<=candles.length;i+=size){
+  const chunk=candles.slice(i,i+size);
+  out.push({open:Number(chunk[0].open),close:Number(chunk[size-1].close),high:Math.max(...chunk.map(x=>Number(x.high))),low:Math.min(...chunk.map(x=>Number(x.low))),volume:chunk.reduce((a,x)=>a+Number(x.volume||0),0)});
+ }
+ return out;
+}
+function ema(values,period){
+ if(values.length<period)return NaN;
+ const k=2/(period+1);let e=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+ for(let i=period;i<values.length;i++)e=values[i]*k+e*(1-k);
+ return e;
+}
+function rsi(values,period=14){
+ if(values.length<period+1)return NaN;let gains=0,losses=0;
+ for(let i=values.length-period;i<values.length;i++){let d=values[i]-values[i-1];if(d>0)gains+=d;else losses-=d;}
+ if(losses===0)return 100;return 100-100/(1+(gains/period)/(losses/period));
+}
+function analyze(candles){
+ const bars1=candles.slice().reverse();
+ const bars5=aggregate(bars1,5),bars15=aggregate(bars1,15);
+ const c1=bars1.map(x=>Number(x.close)),c5=bars5.map(x=>x.close),c15=bars15.map(x=>x.close);
+ if(c1.length<30||c5.length<8||c15.length<3)throw Error("Historial insuficiente");
+ const e9=ema(c1,9),e21=ema(c1,21),e50=ema(c1,50),r=rsi(c1);
+ const m5=ema(c5,5)-ema(c5,10),m15=ema(c15,3)-ema(c15,6);
+ const last=c1[c1.length-1],prev=c1[c1.length-2],momentum=(last-prev)/prev*100;
+ let votes=0;votes+=e9>e21?1:-1;votes+=e21>e50?1:-1;votes+=m5>0?1:-1;votes+=m15>0?1:-1;votes+=momentum>0?1:-1;
+ let direction=votes>=3?"SUBE":votes<=-3?"BAJA":"ESPERAR";
+ let conf=Math.min(94,Math.round(50+Math.abs(votes)*7+Math.min(8,Math.abs(momentum)*3)));
+ if((direction==="SUBE"&&r>76)||(direction==="BAJA"&&r<24))conf-=12;
+ if(direction==="ESPERAR")conf=Math.min(conf,59);
+ return {price:last,change:momentum,rsi:r,e9,e21,e50,votes,conf,direction,score:direction==="ESPERAR"?0:conf,updated:Date.now()};
+}
+async function fetchAsset(asset){
+ const url="https://query1.finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(asset.symbol)+"?range=1d&interval=1m&includePrePost=true";
+ const res=await fetch(url,{cache:"no-store"});
+ if(!res.ok)throw Error("Proveedor público HTTP "+res.status);
+ const json=await res.json();
+ const result=json?.chart?.result?.[0],err=json?.chart?.error;
+ if(err)throw Error(err.description||"Proveedor sin datos");
+ const q=result?.indicators?.quote?.[0],times=result?.timestamp||[];
+ if(!q||!times.length)throw Error("No hay velas de 1 minuto disponibles");
+ const candles=[];
+ for(let i=0;i<times.length;i++){
+  if(q.open?.[i]==null||q.close?.[i]==null||q.high?.[i]==null||q.low?.[i]==null)continue;
+  candles.push({open:q.open[i],close:q.close[i],high:q.high[i],low:q.low[i],volume:q.volume?.[i]||0,time:times[i]});
+ }
+ if(candles.length<30)throw Error("Historial insuficiente del proveedor");
+ const d=analyze(candles.slice(-100));
+ return {...d,symbol:asset.symbol,marketTime:times[times.length-1]*1000};
+}
+function render(){
+ const ranked=Object.entries(results).filter(([k,v])=>v.direction!=="ESPERAR"&&v.conf>=68).sort((a,b)=>b[1].score-a[1].score).slice(0,2);
+ const best=new Set(ranked.map(x=>x[0]));
+ $("assets").innerHTML=ASSETS.map((a,i)=>{
+  const d=results[i],isBest=best.has(String(i));
+  return `<article class="asset ${isBest?"best":""}"><div class="assethead"><div><div class="name">${a.name}</div><div class="symbol">${a.symbol}</div></div>${isBest?'<span class="besttag">★ TOP '+(ranked.findIndex(x=>x[0]===String(i))+1)+'</span>':'<span class="symbol">15M RADAR</span>'}</div>
+  <div class="price">${d?"$"+fmt(d.price):"—"}</div><div class="small">${a.error?("Diagnóstico: "+a.error):""}</div><div class="change ${d?(d.change>=0?"up":"down"):""}">${d?(d.change>=0?"+":"")+d.change.toFixed(3)+"% desde vela anterior":"Esperando datos"}</div>
+  <div class="signal ${d?(d.direction==="SUBE"?"up":d.direction==="BAJA"?"down":"wait"):"wait"}">${d?d.direction:"SIN DATOS"}</div>
+  <div class="row"><span class="small">Confianza técnica</span><b>${d?d.conf+"%":"—"}</b></div>
+  <div class="metrics"><div class="metric"><span>RSI 1M</span><b>${d?d.rsi.toFixed(1):"—"}</b></div><div class="metric"><span>EMA 9</span><b>${d?fmt(d.e9):"—"}</b></div><div class="metric"><span>EMA 21</span><b>${d?fmt(d.e21):"—"}</b></div></div>
+  <div class="foot">${d?"Actualizado "+new Date(d.updated).toLocaleTimeString():"Pendiente de consulta"}</div></article>`;
+ }).join("");
+ $("activeCount").textContent=Object.keys(results).length+"/8";$("topCount").textContent=ranked.length+"/2";
+ $("lastUpdate").textContent=Object.keys(results).length?new Date(Math.max(...Object.values(results).map(x=>x.updated))).toLocaleTimeString():"—";
+ $("cycle").textContent="Ciclo: "+new Date().toLocaleTimeString();
+}
+function addHistory(asset,d){
+ const key=asset.symbol+":"+Math.floor(Date.now()/900000)+":"+d.direction;
+ if(lastSignalKey[asset.symbol]===key)return;lastSignalKey[asset.symbol]=key;
+ history.unshift({time:new Date().toLocaleString(),name:asset.name,direction:d.direction,conf:d.conf});
+ history=history.slice(0,80);$("history").innerHTML=history.map(x=>`<div><b>${x.name}</b> · <span class="${x.direction==="SUBE"?"up":"down"}">${x.direction}</span> · ${x.conf}% <span class="small">— ${x.time}</span></div>`).join("");
+}
+async function tick(){
+ if(busy)return;busy=true;
+ const a=ASSETS[cursor];cursor=(cursor+1)%ASSETS.length;
+ setStatus("Consultando "+a.name+" ("+a.symbol+") en fuente pública…");
+ try{const d=await fetchAsset(a);results[ASSETS.indexOf(a)]=d;delete a.error;render();if(d.direction!=="ESPERAR"&&d.conf>=68)addHistory(a,d);setStatus("Correcto: "+a.name+" ("+d.symbol+") actualizado. Siguiente mercado en ~2 minutos.");}
+ catch(e){a.error=e.message;render();setStatus(a.name+": "+e.message+". Comprueba acceso y cuota del plan.");}
+ finally{busy=false;}
+}
+$("startBtn").onclick=()=>{
+ if(timer)clearInterval(timer);cursor=0;$("startBtn").disabled=true;$("stopBtn").disabled=false;
+ setStatus("Iniciando radar sin API Key…");
+ tick();timer=setInterval(tick,120000);
+};
+$("stopBtn").onclick=()=>{if(timer)clearInterval(timer);timer=null;$("startBtn").disabled=false;$("stopBtn").disabled=true;setStatus("Radar detenido.");};
+$("clearHistory").onclick=()=>{history=[];$("history").textContent="Todavía no hay señales registradas.";lastSignalKey={};};
+render();
+</script></body></html>
